@@ -1,0 +1,74 @@
+[
+ {
+  "sport": "Football",
+  "clue": "The first World Cup final was played in this city in 1930.",
+  "answer": "Montevideo",
+  "place": "Uruguay",
+  "lat": -34.8945,
+  "lon": -56.1528,
+  "radiusKm": 10
+ },
+ {
+  "sport": "Athletics",
+  "clue": "The run that named the longest Olympic race started here.",
+  "answer": "Marathon",
+  "place": "Greece",
+  "lat": 38.1533,
+  "lon": 23.9619,
+  "radiusKm": 15
+ },
+ {
+  "sport": "Boxing",
+  "clue": "Ali beat Foreman here in 1974, the Rumble in the Jungle.",
+  "answer": "Kinshasa",
+  "place": "DR Congo",
+  "lat": -4.3381,
+  "lon": 15.3222,
+  "radiusKm": 10
+ },
+ {
+  "sport": "Olympics",
+  "clue": "The highest city ever to host the Summer Games, in 1968.",
+  "answer": "Mexico City",
+  "place": "Mexico",
+  "lat": 19.3319,
+  "lon": -99.1922,
+  "radiusKm": 10
+ },
+ {
+  "sport": "Tennis",
+  "clue": "The oldest tennis tournament has been played here since 1877.",
+  "answer": "Wimbledon",
+  "place": "England, UK",
+  "lat": 51.4342,
+  "lon": -0.2144,
+  "radiusKm": 10
+ },
+ {
+  "sport": "Boxing",
+  "clue": "Buster Douglas knocked out unbeaten Mike Tyson in this capital's 'Big Egg' in 1990.",
+  "answer": "Tokyo",
+  "place": "Japan",
+  "lat": 35.7056,
+  "lon": 139.7519,
+  "radiusKm": 10
+ },
+ {
+  "sport": "Formula 1",
+  "clue": "Formula 1's first night race lit up the waterfront streets of this island city-state in 2008.",
+  "answer": "Singapore",
+  "place": "Singapore",
+  "lat": 1.2915,
+  "lon": 103.8638,
+  "radiusKm": 10
+ },
+ {
+  "sport": "Olympics",
+  "clue": "Cathy Freeman lit the cauldron and then won 400 metres gold in this harbour city in 2000.",
+  "answer": "Sydney",
+  "place": "Australia",
+  "lat": -33.8472,
+  "lon": 151.0631,
+  "radiusKm": 15
+ }
+]

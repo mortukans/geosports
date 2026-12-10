@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>GeoSports map options</title>
+<meta name="claude:search" content="A playable phone-sized prototype comparing four ways to aim on a world map in a geography quiz: a whole-world flat map, tap to zoom, a magnifier, and a globe that turns into a flat map. Pick an option, read a sport clue, plant a flag, lock it in and see the score and distance.">
+<style>
+  :root { --chalk:#F3F5EE; --turf:#0C6B37; --ink:#0A1A10; --mute:#55645A; --lime:#D7FF3F; --mint:#E4EFE2; --line:#D8E0D3; --sea:#E1EDEF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #E9EDE6; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; color: var(--ink); }
+  body { display: flex; gap: 28px; align-items: flex-start; justify-content: center; padding: 24px; }
+  .phone { position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: var(--sea); box-shadow: 0 30px 70px rgba(10,26,16,.25); flex: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .top { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+  .chips { display: flex; gap: 6px; pointer-events: auto; }
+  .chip { flex: 1; height: 36px; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; font: 700 11.5px/1.1 inherit; padding: 0 4px; cursor: pointer; color: var(--ink); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .clue { background: #fff; border-radius: 22px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(10,26,16,.12); pointer-events: auto; }
+  .label { font: 700 11px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .13em; color: var(--turf); text-transform: uppercase; }
+  .clue p { margin: 6px 0 0; font-size: 18px; font-weight: 650; line-height: 1.3; }
+  .bottom { position: absolute; left: 14px; right: 14px; bottom: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }
+  .hint { background: rgba(10,26,16,.92); color: #fff; border-radius: 26px; padding: 13px 20px; font-size: 14.5px; font-weight: 600; pointer-events: none; }
+  .sheet { width: 100%; background: #fff; border-radius: 26px; padding: 14px; box-shadow: 0 10px 30px rgba(10,26,16,.14); pointer-events: auto; display: none; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .coords { font: 700 12.5px ui-monospace, Menlo, monospace; }
+  .btn { height: 54px; border: 0; border-radius: 27px; background: var(--turf); color: #fff; font: 900 21px/1 "Arial Narrow", Impact, sans-serif; letter-spacing: .06em; text-transform: uppercase; width: 100%; cursor: pointer; margin-top: 10px; }
+  .btn.ink { background: var(--ink); }
+  .tier { display: inline-block; padding: 5px 10px; font: 900 16px/1 "Arial Narrow", Impact, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+  .score { font: 900 44px/1 "Arial Narrow", Impact, sans-serif; }
+  .worldbtn { position: absolute; right: 14px; top: 196px; width: 46px; height: 46px; border-radius: 23px; border: 0; background: #fff; box-shadow: 0 8px 20px rgba(10,26,16,.16); font-size: 20px; display: none; cursor: pointer; }
+  .panel { width: 420px; flex: none; }
+  .panel h1 { font: 900 40px/1 "Arial Narrow", Impact, sans-serif; text-transform: uppercase; margin: 0 0 6px; letter-spacing: .01em; }
+  .panel .opt { background: #fff; border-radius: 18px; padding: 12px 14px; margin: 10px 0; border: 2px solid transparent; cursor: pointer; }
+  .panel .opt.on { border-color: var(--ink); }
+  .panel .opt b { font-size: 15px; }
+  .panel .opt div { font-size: 13.5px; color: var(--mute); margin-top: 4px; line-height: 1.35; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid #EDF1E9; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .08em; color: var(--mute); text-transform: uppercase; }
+  .small { font-size: 12.5px; color: var(--mute); line-height: 1.4; }
+  @media (max-width: 900px) {
+    body { padding: 0; display: block; background: var(--sea); }
+    .phone { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
+    .panel { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <canvas id="map"></canvas>
+  <div class="top">
+    <div class="chips" id="chips"></div>
+    <div class="clue"><div class="label" id="clueLabel">Clue</div><p id="clueText">Loading…</p></div>
+  </div>
+  <button class="worldbtn" id="worldBtn" aria-label="Back to the whole world">🌍</button>
+  <div class="bottom">
+    <div class="hint" id="hint">Tap the map to plant your flag</div>
+    <div class="sheet" id="plantSheet">
+      <div class="row"><span class="coords" id="coords"></span><span class="small">Tap again to move it</span></div>
+      <button class="btn" id="lockBtn">Lock it in</button>
+    </div>
+    <div class="sheet" id="resultSheet">
+      <div class="row"><span><span class="tier" id="tier">On target</span> <span class="coords" id="kmOff"></span></span></div>
+      <div class="row" style="margin-top:8px"><span class="score" id="score">0</span><span style="text-align:right"><span class="label" style="color:#55645A">The answer</span><br><b id="answer"></b><br><span class="small" id="place"></span></span></div>
+      <button class="btn" id="nextBtn">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h1>Map options</h1>
+  <div class="small">Same eight clues and scoring in every option. Three of them are in Asia and Oceania, the ones the old start view hid. Play a few clues with each, then compare the numbers below.</div>
+  <div id="optList"></div>
+  <table id="metrics"><thead><tr><th>Option</th><th>Clues</th><th>Avg time</th><th>Avg moves</th><th>Avg km off</th><th>Avg score</th></tr></thead><tbody></tbody></table>
+  <p class="small">Moves = pans, pinches, zooms and extra taps before Lock it in.</p>
+</div>
+
+<script>
+'use strict';
+// ---------- Equal Earth (same constants as the app's Geo.swift; unit coords, y up) ----------
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, D2R = Math.PI / 180;
+function ee(lat, lon) {
+  const l = lon * D2R, t = Math.asin(M * Math.sin(lat * D2R)), t2 = t * t, t6 = t2 * t2 * t2;
+  return [l * Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2))), t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))];
+}
+function eeInv(x, y) {
+  let t = y;
+  for (let i = 0; i < 12; i++) { const t2 = t * t, t6 = t2 * t2 * t2; const f = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2)) - y; const fp = A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2); t -= f / fp; }
+  const s = Math.sin(t) / M; if (Math.abs(s) > 1) return null;
+  const t2 = t * t, t6 = t2 * t2 * t2;
+  const lon = x * M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)) / Math.cos(t);
+  if (Math.abs(lon) > Math.PI + 1e-9) return null;
+  return [Math.asin(s) / D2R, lon / D2R];
+}
+const WU = 2 * 2.65544;            // world width in units (for horizontal wrap)
+function dist(a, b) { const dLat = (b[0] - a[0]) * D2R, dLon = (b[1] - a[1]) * D2R; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * D2R) * Math.cos(b[0] * D2R) * Math.sin(dLon / 2) ** 2; return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))); }
+function scoreFor(km, r) { const shown = Math.max(0, km - r); return { shown: Math.round(shown), score: km <= r ? 1000 : Math.round(1000 * Math.exp(-shown / 2000)) }; }
+const TIERS = [[950, 'Top bins', '#F5B400', '#0A1A10'], [700, 'On target', '#1E9A52', '#fff'], [400, 'Off the post', '#D7FF3F', '#0A1A10'], [150, 'Wide', '#FF8A3D', '#0A1A10'], [0, 'Row Z', '#E5484D', '#fff']];
+const tierOf = s => TIERS.find(t => s >= t[0]);
+function greatCircle(a, b, n = 64) {
+  const la1 = a[0] * D2R, lo1 = a[1] * D2R, la2 = b[0] * D2R, lo2 = b[1] * D2R;
+  const d = 2 * Math.asin(Math.min(1, Math.sqrt(Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2)));
+  if (d < 1e-9) return [a, b];
+  const out = [];
+  for (let i = 0; i <= n; i++) { const f = i / n, A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(la1) * Math.cos(lo1) + B * Math.cos(la2) * Math.cos(lo2), y = A * Math.cos(la1) * Math.sin(lo1) + B * Math.cos(la2) * Math.sin(lo2), z = A * Math.sin(la1) + B * Math.sin(la2);
+    out.push([Math.atan2(z, Math.hypot(x, y)) / D2R, Math.atan2(y, x) / D2R]); }
+  return out;
+}
+
+// ---------- Style (AtlasStyle in the app) ----------
+const S = { sea: '#E1EDEF', shadow: '#B3C9B3', tints: ['#CFE5C3', '#E6EDC9', '#BFDDC0', '#DCE8D2', '#EAE3C8', '#C6E0CF'], border: '#fff', coast: '#7FA383',
+  countryLabel: '#8C9C91', cityLabel: '#6F8176', coreCity: '#627469', cityDot: '#8C9C91', stateLabel: '#A6B4AA', seaLabel: '#8DADB3' };
+
+// ---------- Data ----------
+let L110, L50 = null, LABELS, CLUES, GLOBE;
+function buildLayer(raw) {
+  const fills = Array.from({ length: 6 }, () => new Path2D()), all = new Path2D(), lakes = new Path2D(), states = new Path2D();
+  for (const c of raw.countries) {
+    const p = new Path2D();
+    for (const poly of c.p) for (const ring of poly) { addRing(p, ring, true); }
+    fills[c.c % 6].addPath(p); all.addPath(p);
+  }
+  for (const lake of raw.lakes || []) for (const poly of lake) for (const ring of poly) addRing(lakes, ring, true);
+  for (const line of raw.states || []) addRing(states, line, false);
+  return { fills, all, lakes, states, hasStates: !!raw.states };
+}
+function addRing(path, ring, close) {
+  if (!ring.length) return;
+  path.moveTo(ring[0][0], ring[0][1]);
+  let px = ring[0][0];
+  for (let i = 1; i < ring.length; i++) { const q = ring[i]; if (Math.abs(q[0] - px) > 2.5) path.moveTo(q[0], q[1]); else path.lineTo(q[0], q[1]); px = q[0]; }
+  if (close) path.closePath();
+}
+function buildGlobe(raw) {  // 110m outlines as unit vectors for the globe option
+  const countries = [];
+  for (const c of raw.countries) {
+    const rings = [];
+    for (const poly of c.p) for (const ring of poly) {
+      const r = []; for (const q of ring) { const g = eeInv(q[0], q[1]); if (g) r.push(vec(g[0], g[1])); }
+      if (r.length > 2) rings.push(r);
+    }
+    countries.push({ c: c.c % 6, rings });
+  }
+  return countries;
+}
+function vec(lat, lon) { const p = lat * D2R, l = lon * D2R; return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)]; }
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+// ---------- Canvas ----------
+const phone = document.getElementById('phone'), cv = document.getElementById('map'), ctx = cv.getContext('2d');
+let W = 390, H = 844, DPR = Math.max(1, window.devicePixelRatio || 1);
+function resize() { const r = phone.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); needsDraw = true; }
+window.addEventListener('resize', resize);
+
+// ---------- State ----------
+const OPTIONS = {
+  A: { name: 'A · Whole world', short: 'Whole world', desc: 'The whole world fits the screen when a clue opens and scrolls sideways without end. Pinch or double-tap to zoom, tap to plant.' },
+  B: { name: 'B · Tap to zoom', short: 'Tap → zoom', desc: 'Whole world at the start. Your first tap zooms that region in ×4; the next tap plants the flag. 🌍 goes back out.' },
+  C: { name: 'C · Magnifier', short: 'Magnifier', desc: 'Whole world stays in view. Tap to plant, or press and hold: a ×4 magnifier appears above your finger, the crosshair moves at a quarter of your finger speed for fine aim, let go to plant.' },
+  D: { name: 'D · Globe → flat', short: 'Globe→flat', desc: 'Start on a spinnable globe to find the region; pinch in and it turns into the flat map to aim. Pinch out to get the globe back.' },
+};
+let option = (location.hash || '').slice(1) || new URLSearchParams(location.search).get('o') || 'A';
+if (!OPTIONS[option]) option = 'A';
+let clueIndex = 0, phase = 'aiming', flag = null, result = null;
+let cam = { cx: 0, cy: 0, s: 1 };           // flat camera: unit centre and points per unit
+let globe = { lat: 15, lon: 10, R: 170 };  // globe camera
+let mode = 'flat';                          // D: 'globe' | 'flat'
+let fly = null, needsDraw = true;
+let loupe = null;                           // C: {x, y} finger position while magnifying
+let metrics = {}; try { metrics = JSON.parse(localStorage.getItem('gs-map-metrics') || '{}'); } catch (_) { }
+let clueStart = performance.now(), moves = 0;
+window.__test = { get state() { return { option, phase, mode, cam: { ...cam }, globe: { ...globe }, flag, result, loupe, moves, clueIndex }; }, metrics, screenOf: (a, b) => screenOf(a, b), dist, get clue() { return CLUES[clueIndex]; }, setOption: o => setOption(o) };
+
+const MAP_TOP = 200, MAP_BOTTOM_PAD = 110;
+function fitWorld() {
+  // the whole world, 1 px margin each side, centred in the free space between the clue card and the bottom
+  const s = W / WU;
+  const midY = (MAP_TOP + (H - MAP_BOTTOM_PAD)) / 2;
+  return { cx: 0.15, cy: 0.12 - (H / 2 - midY) / s, s };   // world centre (y 0.12) drawn at midY
+}
+function resetView() {
+  fly = null; loupe = null;
+  if (option === 'D') { mode = 'globe'; const spinStart = [10, 120, -70, 40, -100, 150][clueIndex % 6]; globe = { lat: 15, lon: spinStart, R: Math.min(W * 0.44, (H - MAP_TOP - MAP_BOTTOM_PAD) / 2) }; }
+  else { mode = 'flat'; cam = fitWorld(); }
+  document.getElementById('worldBtn').style.display = 'none';
+  needsDraw = true;
+}
+
+// ---------- Flat drawing ----------
+function wrapX(x) { if (option === 'D' && mode === 'flat') return x; let v = ((x + WU / 2) % WU + WU) % WU - WU / 2; return v; }
+function toScreen(c, x, y, ox = W / 2, oy = H / 2) { return [ox + (x - c.cx) * c.s, oy - (y - c.cy) * c.s]; }
+function toUnit(c, px, py, ox = W / 2, oy = H / 2) { return [c.cx + (px - ox) / c.s, c.cy - (py - oy) / c.s]; }
+function drawFlat(g, c, ox, oy, w, h, withLabels) {
+  const z = c.s / 181.8;
+  const layer = (z >= 1.6 && L50) ? L50 : L110;
+  const wrap = option !== 'D';
+  const left = c.cx - (ox) / c.s, right = c.cx + (w - ox) / c.s;
+  const ks = wrap ? [-2, -1, 0, 1, 2].filter(k => right > -WU / 2 + k * WU - 0.1 && left < WU / 2 + k * WU + 0.1) : [0];
+  for (const k of ks) {
+    g.save();
+    g.setTransform(DPR * c.s, 0, 0, -DPR * c.s, DPR * (ox - (c.cx - k * WU) * c.s), DPR * (oy + c.cy * c.s));
+    g.save(); g.translate(0, -2.5 / c.s); g.fillStyle = S.shadow; g.fill(layer.all); g.restore();
+    for (let i = 0; i < 6; i++) { g.fillStyle = S.tints[i]; g.fill(layer.fills[i]); }
+    g.lineJoin = 'round';
+    g.strokeStyle = S.border; g.lineWidth = 1.2 / c.s; g.stroke(layer.all);
+    g.fillStyle = S.sea; g.fill(layer.lakes); g.strokeStyle = S.coast; g.lineWidth = 0.7 / c.s; g.stroke(layer.lakes);
+    if (z >= 1.6 && layer.hasStates) { g.setLineDash([3 / c.s, 2 / c.s]); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 0.8 / c.s; g.stroke(layer.states); g.setLineDash([]); }
+    g.strokeStyle = 'rgba(127,163,131,.55)'; g.lineWidth = 0.6 / c.s; g.stroke(layer.all);
+    g.restore();
+  }
+  if (withLabels) drawLabels(g, c, ox, oy, w, h, ks);
+}
+function drawLabels(g, c, ox, oy, w, h, ks) {
+  const z = c.s / 181.8, U = c.s, gap = z < 1.6 ? 14 : z < 4 ? 10 : 7;
+  const boxes = [];
+  const reserved = [[0, 0, W, MAP_TOP - 6], [0, H - 100, W, 100]];
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.textBaseline = 'middle';
+  function free(x, y, bw, bh) {
+    if (x < 4 || x + bw > w - 4 || y < 4 || y + bh > h - 4) return false;
+    for (const b of boxes) if (x < b[0] + b[2] + gap && x + bw > b[0] - gap && y < b[1] + b[3] + gap && y + bh > b[1] - gap) return false;
+    for (const r of reserved) if (x < r[0] + r[2] && x + bw > r[0] && y < r[1] + r[3] && y + bh > r[1]) return false;
+    boxes.push([x, y, bw, bh]); return true;
+  }
+  function text(t, x, y, size, weight, color, spacing, align = 'center') {
+    g.font = `${weight} ${size}px -apple-system, "SF Pro Text", Inter, sans-serif`; g.letterSpacing = spacing + 'px';
+    g.textAlign = align; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(t, x, y); g.fillStyle = color; g.fillText(t, x, y);
+  }
+  const each = (x, y, fn) => { for (const k of ks) { const p = toScreen(c, x + k * WU, y, ox, oy); if (p[0] > -60 && p[0] < w + 60 && p[1] > -20 && p[1] < h + 20) fn(p); } };
+  for (const s of LABELS.seas) if (s.m <= 0.6) each(s.x, s.y, p => { const tw = s.n.length * 7.4; if (free(p[0] - tw / 2, p[1] - 6, tw, 12)) text(s.n.toUpperCase(), p[0], p[1], 10, 600, S.seaLabel, 1.6); });
+  const city = (ct) => each(ct.x, ct.y, p => {
+    const tw = ct.n.length * 6.9 + 2;
+    const tries = [[p[0] - 3, p[1] - 6, tw + 10, 12, p[0] + 6, p[1], 'left'], [p[0] - 7 - tw, p[1] - 6, tw + 10, 12, p[0] - 6, p[1], 'right'], [p[0] - tw / 2, p[1] - 19, tw, 21, p[0], p[1] - 11, 'center'], [p[0] - tw / 2, p[1] - 3, tw, 22, p[0], p[1] + 12, 'center']];
+    for (const t of tries) if (free(t[0], t[1], t[2], t[3])) { g.fillStyle = S.cityDot; g.beginPath(); g.arc(p[0], p[1], 2, 0, 7); g.fill(); text(ct.n.toUpperCase(), t[4], t[5], ct.t === 0 ? 10 : 9.5, ct.t === 0 ? 700 : 600, ct.t === 0 ? S.coreCity : S.cityLabel, 1, t[6]); return; }
+  });
+  const maxTier = z >= 8 ? 4 : z >= 4 ? 3 : z >= 2.4 ? 2 : z >= 1.4 ? 1 : 0, big = z < 1.4 ? 130 : z < 2.4 ? 90 : 0;
+  for (const ct of LABELS.cities) if (ct.t === 0) city(ct);
+  if (z >= 4) for (const ct of LABELS.cities) if (ct.t === 1 || ct.t === 2) city(ct);
+  for (const co of LABELS.countries) if (co.n !== 'Antarctica') each(co.x, co.y, p => {
+    const bg = z > 3, tw = co.n.length * (bg ? 8.6 : 7.8) + 4;
+    if (co.w * U >= Math.max(tw * 1.1, big) && free(p[0] - tw / 2, p[1] - 6, tw, 12)) text(co.n.toUpperCase(), p[0], p[1], bg ? 11.5 : 10.5, 600, S.countryLabel, 1.3);
+  });
+  for (const s of LABELS.seas) if (s.m > 0.6 && z >= s.m + 0.8) each(s.x, s.y, p => { const tw = s.n.length * 7.4; if (free(p[0] - tw / 2, p[1] - 6, tw, 12)) text(s.n.toUpperCase(), p[0], p[1], 10, 600, S.seaLabel, 1.6); });
+  if (z >= 2.4) for (const st of LABELS.states) each(st.x, st.y, p => { const tw = st.n.length * 6.2 + 2; if (st.w * U >= tw * 1.1 && free(p[0] - tw / 2, p[1] - 6, tw, 12)) text(st.n.toUpperCase(), p[0], p[1], 8.5, 600, S.stateLabel, 0.85); });
+  for (let t = 1; t <= maxTier; t++) for (const ct of LABELS.cities) if (ct.t === t) city(ct);
+  g.letterSpacing = '0px';
+}
+
+// ---------- Globe drawing (option D) ----------
+function gBasis() { const p = globe.lat * D2R, l = globe.lon * D2R; return { c: [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)], e: [-Math.sin(l), Math.cos(l), 0], n: [-Math.sin(p) * Math.cos(l), -Math.sin(p) * Math.sin(l), Math.cos(p)] }; }
+function gCentre() { return [W / 2, (MAP_TOP + H - MAP_BOTTOM_PAD) / 2]; }
+function gProject(v, b, o) { let x = dot3(v, b.e), y = dot3(v, b.n); const z = dot3(v, b.c); if (z < 0) { const m = Math.hypot(x, y) || 1; x /= m; y /= m; } return [o[0] + x * globe.R, o[1] - y * globe.R, z >= 0]; }
+function gCoord(px, py) { const o = gCentre(), b = gBasis(); const x = (px - o[0]) / globe.R, y = (o[1] - py) / globe.R, rr = x * x + y * y; if (rr > 1) return null; const z = Math.sqrt(1 - rr); const v = [b.e[0] * x + b.n[0] * y + b.c[0] * z, b.e[1] * x + b.n[1] * y + b.c[1] * z, b.e[2] * x + b.n[2] * y + b.c[2] * z]; return [Math.asin(v[2]) / D2R, Math.atan2(v[1], v[0]) / D2R]; }
+function drawGlobe(g) {
+  const o = gCentre(), b = gBasis(), R = globe.R;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const grd = g.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 560); grd.addColorStop(0, '#F3F5EE'); grd.addColorStop(1, '#DDE8E3'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  g.save(); g.shadowColor = 'rgba(10,26,16,.16)'; g.shadowBlur = 22; g.shadowOffsetY = 12; g.beginPath(); g.arc(o[0], o[1], R, 0, 7); g.fillStyle = S.sea; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.arc(o[0], o[1], R, 0, 7); g.clip();
+  const paths = Array.from({ length: 6 }, () => new Path2D()), all = new Path2D();
+  for (const c of GLOBE) {
+    const p = new Path2D(); let any = false;
+    for (const r of c.rings) { let first = true; for (const v of r) { const q = gProject(v, b, o); any = any || q[2]; if (first) { p.moveTo(q[0], q[1]); first = false; } else p.lineTo(q[0], q[1]); } p.closePath(); }
+    if (any) { paths[c.c].addPath(p); all.addPath(p); }
+  }
+  for (let i = 0; i < 6; i++) { g.fillStyle = S.tints[i]; g.fill(paths[i]); }
+  g.strokeStyle = '#fff'; g.lineWidth = 0.9; g.stroke(all); g.strokeStyle = 'rgba(127,163,131,.5)'; g.lineWidth = 0.5; g.stroke(all);
+  g.restore();
+  const sh = g.createRadialGradient(o[0] - R * 0.35, o[1] - R * 0.4, 0, o[0] - R * 0.35, o[1] - R * 0.4, R * 1.45);
+  sh.addColorStop(0, 'rgba(255,255,255,.22)'); sh.addColorStop(0.55, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(10,26,16,.13)');
+  g.beginPath(); g.arc(o[0], o[1], R, 0, 7); g.fillStyle = sh; g.fill(); g.strokeStyle = 'rgba(127,163,131,.45)'; g.lineWidth = 1; g.stroke();
+  // 16 core cities
+  g.font = '700 9px -apple-system, Inter, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  for (const ct of LABELS.cities) if (ct.t === 0) { const ll = eeInv(ct.x, ct.y); if (!ll) continue; const v = vec(ll[0], ll[1]); if (dot3(v, b.c) < 0.3) continue; const q = gProject(v, b, o); g.fillStyle = S.cityDot; g.beginPath(); g.arc(q[0], q[1], 2, 0, 7); g.fill(); g.fillStyle = S.coreCity; g.fillText(ct.n.toUpperCase(), q[0] + 5, q[1]); }
+}
+
+// ---------- Markers ----------
+function screenOf(lat, lon) {
+  if (option === 'D' && mode === 'globe') { const q = gProject(vec(lat, lon), gBasis(), gCentre()); return q[2] ? [q[0], q[1]] : null; }
+  let [x, y] = ee(lat, lon);
+  if (option !== 'D') { // nearest wrapped copy to the camera
+    while (x - cam.cx > WU / 2) x -= WU; while (x - cam.cx < -WU / 2) x += WU;
+  }
+  return toScreen(cam, x, y);
+}
+function drawFlag(g, p) {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.strokeStyle = '#0A1A10'; g.lineWidth = 3.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0], p[1] - 44); g.stroke();
+  g.beginPath(); g.moveTo(p[0] + 1, p[1] - 44); g.bezierCurveTo(p[0] + 12, p[1] - 46, p[0] + 20, p[1] - 40, p[0] + 34, p[1] - 41); g.bezierCurveTo(p[0] + 24, p[1] - 36, p[0] + 14, p[1] - 30, p[0] + 1, p[1] - 23); g.closePath();
+  g.fillStyle = '#D7FF3F'; g.fill(); g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fillStyle = '#D7FF3F'; g.fill(); g.lineWidth = 2.5; g.stroke();
+}
+function drawAnswer(g) {
+  if (!result) return;
+  const c = CLUES[clueIndex];
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const pts = greatCircle(flag, [c.lat, c.lon]).map(q => screenOf(q[0], q[1]));
+  g.strokeStyle = '#0A1A10'; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+  let pen = false, prev = null;
+  for (const p of pts) { if (!p || (prev && Math.abs(p[0] - prev[0]) > W * 0.8)) { pen = false; prev = p; continue; } if (!pen) { g.moveTo(p[0], p[1]); pen = true; } else g.lineTo(p[0], p[1]); prev = p; }
+  g.stroke();
+  const a = screenOf(c.lat, c.lon);
+  if (a) { g.beginPath(); g.arc(a[0], a[1], 12, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3; g.stroke(); g.beginPath(); g.arc(a[0], a[1], 4, 0, 7); g.fillStyle = '#0C6B37'; g.fill(); }
+  const mid = pts[Math.floor(pts.length / 2)];
+  if (mid && result.shown > 0) { const t = result.shown.toLocaleString('en') + ' km'; g.font = '700 12px ui-monospace, Menlo, monospace'; const tw = g.measureText(t).width + 16; g.fillStyle = '#0A1A10'; roundRect(g, mid[0] - tw / 2, mid[1] - 28, tw, 22, 8); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, mid[0], mid[1] - 17); }
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function drawLoupe(g) {
+  if (!loupe) return;
+  const lx = loupe.x, ly = loupe.y - 120, r = 64, k = 4;
+  const aim = aimPoint();
+  if (!aim) return;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.save(); g.beginPath(); g.arc(lx, ly, r, 0, 7); g.closePath(); g.fillStyle = S.sea; g.fill(); g.clip();
+  const u = toUnit(cam, loupe.ax, loupe.ay);
+  drawFlat(g, { cx: u[0], cy: u[1], s: cam.s * k }, lx, ly, W, H, false);
+  g.restore();
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.beginPath(); g.arc(lx, ly, r, 0, 7); g.lineWidth = 3; g.strokeStyle = '#0A1A10'; g.stroke();
+  g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx - 12, ly); g.lineTo(lx + 12, ly); g.moveTo(lx, ly - 12); g.lineTo(lx, ly + 12); g.stroke();
+  g.beginPath(); g.arc(loupe.ax, loupe.ay, 3, 0, 7); g.fillStyle = '#0A1A10'; g.fill();
+}
+function aimPoint() { if (!loupe) return null; const u = toUnit(cam, loupe.ax, loupe.ay); return eeInv(wrapX(u[0]), u[1]); }
+
+function draw(now) { step(now); requestAnimationFrame(draw); }
+// Background tabs get no animation frames: a slow timer still finishes camera moves.
+setInterval(() => { if (fly || needsDraw) step(performance.now()); }, 60);
+function step(now) {
+  if (fly) {
+    const t = Math.min(1, (now - fly.start) / fly.dur), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    if (fly.kind === 'flat') { const a = fly.from, b = fly.to; const ls = Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * e; cam = { cx: a.cx + (b.cx - a.cx) * e, cy: a.cy + (b.cy - a.cy) * e, s: Math.exp(ls) }; }
+    else { const a = fly.from, b = fly.to; let dl = b.lon - a.lon; while (dl > 180) dl -= 360; while (dl < -180) dl += 360; globe = { lat: a.lat + (b.lat - a.lat) * e, lon: a.lon + dl * e, R: Math.exp(Math.log(a.R) + (Math.log(b.R) - Math.log(a.R)) * e) }; }
+    if (t >= 1) fly = null;
+    needsDraw = true;
+  }
+  if (needsDraw && L110) {
+    needsDraw = false;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = S.sea; ctx.fillRect(0, 0, W, H);
+    if (option === 'D' && mode === 'globe') drawGlobe(ctx); else drawFlat(ctx, cam, W / 2, H / 2, W, H, !fly);
+    if (result) drawAnswer(ctx);
+    if (flag) { const p = screenOf(flag[0], flag[1]); if (p) drawFlag(ctx, p); }
+    drawLoupe(ctx);
+  }
+}
+
+// ---------- Camera helpers ----------
+function clampFlat(c) {
+  const minS = option === 'D' ? 120 : W / WU;
+  c.s = Math.min(22000, Math.max(minS, c.s));
+  c.cy = Math.max(-1.35, Math.min(1.35, c.cy));
+  if (option === 'D') c.cx = Math.max(-2.7, Math.min(2.7, c.cx)); else c.cx = wrapX(c.cx);
+  return c;
+}
+function zoomAt(f, px, py, animate) {
+  const u = toUnit(cam, px, py), ns = Math.min(22000, cam.s * f);
+  const to = clampFlat({ cx: u[0] - (px - W / 2) / ns, cy: u[1] + (py - H / 2) / ns, s: ns });
+  if (animate) fly = { kind: 'flat', from: { ...cam }, to, start: performance.now(), dur: 350 }; else cam = to;
+  needsDraw = true;
+}
+function toFlatFromGlobe() {
+  const [x, y] = ee(globe.lat, globe.lon);
+  mode = 'flat'; cam = clampFlat({ cx: x, cy: y - (gCentre()[1] - H / 2) / Math.max(globe.R, 300), s: Math.max(globe.R, 300) }); needsDraw = true;
+}
+function toGlobeFromFlat() {
+  const u = toUnit(cam, W / 2, gCentre()[1]), ll = eeInv(u[0], u[1]) || [15, 10];
+  mode = 'globe'; globe = { lat: Math.max(-70, Math.min(70, ll[0])), lon: ll[1], R: 300 }; needsDraw = true;
+}
+
+// ---------- Input ----------
+const pointers = new Map();
+function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+let gesture = null, lastTap = null, holdTimer = null;
+cv.addEventListener('pointerdown', e => {
+  try { cv.setPointerCapture(e.pointerId); } catch (_) { }
+  const [ex, ey] = pos(e);
+  pointers.set(e.pointerId, { x: ex, y: ey, sx: ex, sy: ey, t: performance.now() });
+  fly = null;
+  if (pointers.size === 1) {
+    gesture = { kind: 'maybe-tap', cam: { ...cam }, globe: { ...globe } };
+    if (option === 'C' && phase !== 'revealed' && !(option === 'D')) {
+      holdTimer = setTimeout(() => { if (gesture && gesture.kind === 'maybe-tap') { gesture.kind = 'loupe'; const p = [...pointers.values()][0]; loupe = { x: p.x, y: p.y, fx: p.x, fy: p.y, ax: p.x, ay: p.y - 36 }; needsDraw = true; } }, 260);
+    }
+  } else if (pointers.size === 2) {
+    clearTimeout(holdTimer); loupe = null;
+    const [a, b] = [...pointers.values()];
+    gesture = { kind: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y), mid: [(a.x + b.x) / 2, (a.y + b.y) / 2], cam: { ...cam }, globe: { ...globe } };
+    moves++;
+  }
+});
+cv.addEventListener('pointermove', e => {
+  const p = pointers.get(e.pointerId); if (!p) return;
+  [p.x, p.y] = pos(e);
+  if (!gesture) return;
+  // precision mode: the crosshair moves a quarter as far as the finger
+  if (gesture.kind === 'loupe') { loupe = { ...loupe, x: p.x, y: p.y, ax: loupe.ax + (p.x - loupe.fx) / 4, ay: loupe.ay + (p.y - loupe.fy) / 4, fx: p.x, fy: p.y }; needsDraw = true; return; }
+  if (gesture.kind === 'maybe-tap' && Math.hypot(p.x - p.sx, p.y - p.sy) > 6) { clearTimeout(holdTimer); gesture.kind = 'pan'; moves++; }
+  if (gesture.kind === 'pan') {
+    const dx = p.x - p.sx, dy = p.y - p.sy;
+    if (option === 'D' && mode === 'globe') { const k = 180 / (Math.PI * gesture.globe.R); globe = { ...globe, lat: Math.max(-80, Math.min(80, gesture.globe.lat + dy * k)), lon: gesture.globe.lon - dx * k / Math.max(0.25, Math.cos(gesture.globe.lat * D2R)) }; }
+    else cam = clampFlat({ cx: gesture.cam.cx - dx / gesture.cam.s, cy: gesture.cam.cy + dy / gesture.cam.s, s: gesture.cam.s });
+    needsDraw = true;
+  } else if (gesture.kind === 'pinch' && pointers.size === 2) {
+    const [a, b] = [...pointers.values()]; const f = Math.hypot(a.x - b.x, a.y - b.y) / gesture.d0;
+    pinchTo(f, gesture);
+  }
+});
+function pinchTo(f, g0) {
+  if (option === 'D' && mode === 'globe') {
+    globe = { ...globe, R: Math.max(110, g0.globe.R * f) };
+    if (globe.R > 520) { toFlatFromGlobe(); gesture = null; }
+  } else {
+    const c = g0.cam, u = toUnit(c, g0.mid[0], g0.mid[1]), ns = c.s * f;
+    cam = clampFlat({ cx: u[0] - (g0.mid[0] - W / 2) / ns, cy: u[1] + (g0.mid[1] - H / 2) / ns, s: ns });
+    if (option === 'D' && cam.s < 160 && f < 1) { toGlobeFromFlat(); gesture = null; }
+  }
+  needsDraw = true;
+}
+function endPointer(e) {
+  const p = pointers.get(e.pointerId); pointers.delete(e.pointerId); clearTimeout(holdTimer);
+  if (!gesture) return;
+  if (gesture.kind === 'loupe') { const aim = aimPoint(); loupe = null; gesture = null; if (aim) plant(aim); needsDraw = true; return; }
+  if (gesture.kind === 'maybe-tap' && p && performance.now() - p.t < 450) tap(p.x, p.y);
+  if (pointers.size === 0) gesture = null;
+}
+cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointercancel', endPointer);
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); moves++;
+  const f = Math.exp(-e.deltaY * 0.0022);
+  if (option === 'D' && mode === 'globe') { pinchTo(f, { globe: { ...globe } }); return; }
+  const g0 = { cam: { ...cam }, mid: pos(e) }; pinchTo(f, g0);
+}, { passive: false });
+
+function tap(x, y) {
+  if (phase === 'revealed') return;
+  const now = performance.now();
+  if (lastTap && now - lastTap.t < 300 && Math.hypot(x - lastTap.x, y - lastTap.y) < 40 && option !== 'B') {   // double tap: zoom in
+    lastTap = null; moves++;
+    if (option === 'D' && mode === 'globe') { pinchTo(2.2, { globe: { ...globe } }); return; }
+    zoomAt(2.4, x, y, true); return;
+  }
+  lastTap = { t: now, x, y };
+  if (option === 'B' && cam.s < (W / WU) * 2.5) {     // first tap: zoom that region in ×4
+    moves++; zoomAt(4, x, y, true); document.getElementById('worldBtn').style.display = 'block'; return;
+  }
+  let ll;
+  if (option === 'D' && mode === 'globe') ll = gCoord(x, y);
+  else { const u = toUnit(cam, x, y); ll = eeInv(wrapX(u[0]), u[1]); }
+  if (ll) { if (flag) moves++; plant(ll); }
+}
+function plant(ll) {
+  flag = ll; phase = 'planted';
+  document.getElementById('hint').style.display = 'none';
+  document.getElementById('plantSheet').style.display = 'block';
+  document.getElementById('coords').textContent = `${Math.abs(ll[0]).toFixed(2)}°${ll[0] >= 0 ? 'N' : 'S'} ${Math.abs(ll[1]).toFixed(2)}°${ll[1] >= 0 ? 'E' : 'W'}`;
+  needsDraw = true;
+}
+document.getElementById('worldBtn').onclick = () => { fly = { kind: 'flat', from: { ...cam }, to: fitWorld(), start: performance.now(), dur: 400 }; document.getElementById('worldBtn').style.display = 'none'; moves++; };
+document.getElementById('lockBtn').onclick = () => {
+  const c = CLUES[clueIndex], km = dist(flag, [c.lat, c.lon]), r = scoreFor(km, c.radiusKm);
+  result = r; phase = 'revealed';
+  const t = tierOf(r.score);
+  document.getElementById('plantSheet').style.display = 'none';
+  const sheet = document.getElementById('resultSheet'); sheet.style.display = 'block';
+  const tier = document.getElementById('tier'); tier.textContent = t[1]; tier.style.background = t[2]; tier.style.color = t[3];
+  document.getElementById('kmOff').textContent = r.shown ? r.shown.toLocaleString('en') + ' km off' : 'spot on';
+  document.getElementById('score').textContent = r.score;
+  document.getElementById('answer').textContent = c.answer; document.getElementById('place').textContent = c.place;
+  document.getElementById('nextBtn').textContent = clueIndex === CLUES.length - 1 ? 'Start again' : 'Next';
+  // record
+  const m = metrics[option] || (metrics[option] = []);
+  m.push({ clue: clueIndex, ms: Math.round(performance.now() - clueStart), moves, km: Math.round(km), score: r.score });
+  try { localStorage.setItem('gs-map-metrics', JSON.stringify(metrics)); } catch (_) { } renderMetrics();
+  revealCamera();
+};
+function revealCamera() {
+  const c = CLUES[clueIndex];
+  if (option === 'D' && mode === 'globe') {
+    const a = vec(flag[0], flag[1]), b = vec(c.lat, c.lon); let m = [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; const l = Math.hypot(...m) || 1; m = m.map(v => v / l);
+    const d = Math.acos(Math.max(-1, Math.min(1, dot3(a, b)))), half = Math.min(W - 80, H - MAP_TOP - 380) / 2 * 0.86;
+    fly = { kind: 'globe', from: { ...globe }, to: { lat: Math.asin(m[2]) / D2R, lon: Math.atan2(m[1], m[0]) / D2R, R: Math.max(100, Math.min(4000, half / Math.max(0.05, Math.sin(Math.min(d / 2, 1.5))))) }, start: performance.now(), dur: 1100 };
+    return;
+  }
+  let [ax, ay] = ee(c.lat, c.lon), [fx, fy] = ee(flag[0], flag[1]);
+  if (option !== 'D') { while (ax - fx > WU / 2) ax -= WU; while (ax - fx < -WU / 2) ax += WU; }
+  const rect = { x: 50, y: MAP_TOP + 50, w: W - 100, h: Math.max(140, H - MAP_TOP - 50 - 330) };
+  let s = Math.min(rect.w / Math.max(0.0005, Math.abs(ax - fx)), rect.h / Math.max(0.0005, Math.abs(ay - fy)));
+  s = Math.min(2900, Math.max(option === 'D' ? 120 : W / WU, s));
+  const midX = (ax + fx) / 2, midY = (ay + fy) / 2, cy = rect.y + rect.h / 2;
+  fly = { kind: 'flat', from: { ...cam }, to: clampFlat({ cx: midX, cy: midY + (cy - H / 2) / s, s }), start: performance.now(), dur: 1100 };
+}
+document.getElementById('nextBtn').onclick = () => {
+  clueIndex = (clueIndex + 1) % CLUES.length; startClue();
+};
+function startClue() {
+  const c = CLUES[clueIndex];
+  phase = 'aiming'; flag = null; result = null; moves = 0; clueStart = performance.now();
+  document.getElementById('clueLabel').textContent = `Clue ${clueIndex + 1} of ${CLUES.length} · ${c.sport}`;
+  document.getElementById('clueText').textContent = c.clue;
+  document.getElementById('hint').style.display = 'block';
+  document.getElementById('hint').textContent = option === 'B' ? 'Tap a region to zoom in, tap again to plant' : option === 'C' ? 'Tap to plant · press and hold to magnify' : option === 'D' ? 'Spin the globe · pinch in to aim' : 'Tap the map to plant your flag';
+  document.getElementById('plantSheet').style.display = 'none';
+  document.getElementById('resultSheet').style.display = 'none';
+  resetView();
+}
+function setOption(o) {
+  option = o; try { history.replaceState(null, '', '#' + o); } catch (_) { }
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.o === o));
+  document.querySelectorAll('.opt').forEach(c => c.classList.toggle('on', c.dataset.o === o));
+  startClue();
+}
+function renderMetrics() {
+  const tb = document.querySelector('#metrics tbody'); tb.innerHTML = '';
+  for (const o of Object.keys(OPTIONS)) {
+    const m = metrics[o] || []; const n = m.length, avg = k => n ? m.reduce((s, r) => s + r[k], 0) / n : 0;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${OPTIONS[o].name}</td><td>${n}</td><td>${n ? (avg('ms') / 1000).toFixed(1) + ' s' : '–'}</td><td>${n ? avg('moves').toFixed(1) : '–'}</td><td>${n ? Math.round(avg('km')).toLocaleString('en') : '–'}</td><td>${n ? Math.round(avg('score')) : '–'}</td>`;
+    tb.appendChild(tr);
+  }
+}
+
+// ---------- Boot ----------
+(async function boot() {
+  const chips = document.getElementById('chips'), list = document.getElementById('optList');
+  for (const o of Object.keys(OPTIONS)) {
+    const b = document.createElement('button'); b.className = 'chip'; b.dataset.o = o; b.textContent = o + ' · ' + OPTIONS[o].short; b.onclick = () => setOption(o); chips.appendChild(b);
+    const d = document.createElement('div'); d.className = 'opt'; d.dataset.o = o; d.innerHTML = `<b>${OPTIONS[o].name}</b><div>${OPTIONS[o].desc}</div>`; d.onclick = () => setOption(o); list.appendChild(d);
+  }
+  resize();
+  const [a110, labels, clues] = await Promise.all(['atlas-110m.json', 'labels.json', 'clues.json'].map(f => fetch(f).then(r => r.json())));
+  L110 = buildLayer(a110); LABELS = labels; CLUES = clues; GLOBE = buildGlobe(a110);
+  renderMetrics(); setOption(option);
+  requestAnimationFrame(draw);
+  fetch('atlas-50m.json').then(r => r.json()).then(j => { L50 = buildLayer(j); needsDraw = true; });
+  window.__test.ready = true;
+})();
+</script>
+</body>
+</html>
