@@ -23,7 +23,7 @@ final class ScreensUITests: XCTestCase {
 
     private func launch(_ extra: [String] = [], seed: String = "demo", onboarded: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uitest", "-now", "2026-12-24T10:00", "-seed", seed, "-onboarded", onboarded ? "YES" : "NO"] + extra
+        app.launchArguments = ["-uitest", "-now", "2026-12-24T10:00", "-seed", seed, "-gsOnboarded", onboarded ? "YES" : "NO"] + extra
         app.launch()
         return app
     }
@@ -102,9 +102,9 @@ final class ScreensUITests: XCTestCase {
         settle(1.2)
         Shot.save(app, "08_share")
         app.buttons["share.copy"].tap()
-        app.swipeDown(velocity: .fast); settle(1.0)
+        tap(app.buttons["share.close"]); settle(1.0)
         tap(app.buttons["fulltime.close"])
-        XCTAssertTrue(app.otherElements["today.fulltime"].waitForExistence(timeout: 8) || app.buttons["today.share"].waitForExistence(timeout: 2),
+        XCTAssertTrue(app.buttons["today.share"].waitForExistence(timeout: 8),
                       "Today shows the Full time card after playing")
         settle(1.2)
         Shot.save(app, "02_today_after_full_time")
@@ -139,7 +139,7 @@ final class ScreensUITests: XCTestCase {
         Shot.save(app, "10_table_world")
         tap(app.buttons["table.howScoring"]); settle(1.0)
         Shot.save(app, "09b_how_scoring_works")
-        app.swipeDown(velocity: .fast); settle(1.0)
+        tap(app.buttons["scoring.close"]); settle(1.0)
 
         tap(app.buttons["tab.archive"]); settle(1.0)
         Shot.save(app, "11_archive")

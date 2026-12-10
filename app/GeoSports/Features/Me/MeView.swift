@@ -83,7 +83,7 @@ struct MeView: View {
         return VStack(alignment: .leading, spacing: 0) {
             GSLabel(L("me.flags", guesses.count), color: GS.Palette.ink).padding(14)
             GeometryReader { geo in
-                let cam = MapCamera(center: CGPoint(x: 0.1, y: 0.12), scale: geo.size.width / 5.5)
+                let cam = MapCamera.wholeWorld(width: geo.size.width)
                 ZStack {
                     Canvas { ctx, size in AtlasRenderer.drawMap(&ctx, size: size, cam: cam, data: AtlasData.shared) }
                     Canvas { ctx, size in

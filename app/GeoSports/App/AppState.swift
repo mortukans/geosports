@@ -61,7 +61,7 @@ final class AppState {
             default: seed = Database()
             }
             if LaunchConfig.value("-pro") == "YES" { seed?.isProOverride = true }
-            if let o = LaunchConfig.value("-onboarded") { UserDefaults.standard.set(o == "YES", forKey: "onboarded") }
+            if let o = LaunchConfig.value("-gsOnboarded") { UserDefaults.standard.set(o == "YES", forKey: "onboarded") }
         }
         let app = AppState(content: content, store: LocalStore(persistent: !testing, seed: seed), shop: Shop())
         if let t = LaunchConfig.value("-tab"), let tab = Tab(rawValue: t) { app.tab = tab }
@@ -108,7 +108,11 @@ final class AppState {
         if isPro { activeRound = api.newRandomRound() } else { paywallSource = "random" }
     }
 
-    func playSpecial(_ id: String) { openSpecial = nil; activeRound = .special(id) }
+    /// The detail sheet has to be gone before the round cover can come up.
+    func playSpecial(_ id: String) {
+        openSpecial = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.activeRound = .special(id) }
+    }
 
     // MARK: specials
 

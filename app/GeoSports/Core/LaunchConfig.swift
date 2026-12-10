@@ -1,6 +1,6 @@
 //  LaunchConfig.swift — launch arguments for UI tests and screenshots. None of them do anything in a normal launch.
 //    -uitest                 in-memory database, no animations that loop forever in the way of screenshots
-//    -onboarded YES|NO       skip or force the onboarding
+//    -gsOnboarded YES|NO       skip or force the onboarding
 //    -now 2026-12-24T10:00   pin the clock
 //    -seed demo|done|fresh   demo = two weeks of played Matchdays; done = demo + today finished; fresh = empty
 //    -pro YES                Season Ticket on

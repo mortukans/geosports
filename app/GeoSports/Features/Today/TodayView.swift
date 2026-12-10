@@ -139,7 +139,6 @@ struct TodayView: View {
         }
         .background(TurfStripes())
         .clipShape(RoundedRectangle(cornerRadius: 28))
-        .accessibilityIdentifier("today.fulltime")
     }
 
     // MARK: yesterday + best day

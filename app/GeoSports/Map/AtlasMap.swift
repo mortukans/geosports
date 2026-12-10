@@ -27,10 +27,13 @@ struct MapCamera: Equatable {
     /// The design measures zoom in "world px" (1000 px = whole map); 1 world px = 1/181.8 units.
     var worldZoom: CGFloat { scale / 181.8026 }
 
-    /// The home view: the whole world fitted to the width of the screen.
+    /// The home view of a round, as on the design canvas: the Atlantic in the middle, the world 1,000 pt wide on a
+    /// 390 pt screen. Pan or pinch out to see the rest.
     static func world(fitting width: CGFloat) -> MapCamera {
-        MapCamera(center: CGPoint(x: 0.12, y: 0.18), scale: max(minScale, width / 5.3))
+        MapCamera(center: EqualEarth.project(CLLocationCoordinate2D(latitude: 8, longitude: -35)), scale: max(minScale, 181.8026 * width / 390))
     }
+    /// The whole world in one view (Me, small previews).
+    static func wholeWorld(width: CGFloat) -> MapCamera { MapCamera(center: CGPoint(x: 0.1, y: 0.12), scale: max(20, width / 5.5)) }
 
     static func fit(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D, in rect: CGRect, viewSize: CGSize) -> MapCamera {
         let pa = EqualEarth.project(a), pb = EqualEarth.project(b)
@@ -123,7 +126,7 @@ final class AtlasData {
     }
     private struct Raw: Decodable {
         struct Country: Decodable { let n: String; let c: Int; let p: [[[[Double]]]] }
-        let countries: [Country]; let states: [[[Double]]]?; let lakes: [[[[Double]]]]?
+        let countries: [Country]; let states: [[[Double]]]?; let lakes: [[[[[Double]]]]]?   // lake → polygon → ring → point
     }
 
     private init() {
@@ -144,7 +147,7 @@ final class AtlasData {
             layer.countries.append(Country(name: country.n, colour: max(0, min(5, country.c)), path: p, box: p.boundingRect))
         }
         for line in raw.states ?? [] { add(line, to: &layer.states, close: false) }
-        for lake in raw.lakes ?? [] { for ring in lake { add(ring, to: &layer.lakes, close: true) } }
+        for lake in raw.lakes ?? [] { for polygon in lake { for ring in polygon { add(ring, to: &layer.lakes, close: true) } } }
         return layer
     }
     private static func add(_ pts: [[Double]], to path: inout Path, close: Bool) {
