@@ -212,10 +212,18 @@ struct AtlasMap<Overlay: View>: View {
                 ZStack {
                     Canvas(rendersAsynchronously: false) { ctx, size in
                         AtlasRenderer.drawMap(&ctx, size: size, cam: cam, data: data)
-                        if labels { AtlasRenderer.drawLabels(&ctx, size: size, cam: cam, data: data, reserved: reserved) }
+                    }
+                    // Labels hide while the camera flies and fade back in at the new zoom (300 ms).
+                    if labels {
+                        Canvas(rendersAsynchronously: false) { ctx, size in
+                            AtlasRenderer.drawLabels(&ctx, size: size, cam: cam, data: data, reserved: reserved)
+                        }
+                        .allowsHitTesting(false)
+                        .transition(.opacity.animation(.easeOut(duration: 0.3)))
                     }
                     overlay(cam, geo.size)
                 }
+                .animation(.easeOut(duration: 0.15), value: flying)
             }
             .contentShape(Rectangle())
             .gesture(panZoom(size: geo.size), including: interactive ? .all : .subviews)

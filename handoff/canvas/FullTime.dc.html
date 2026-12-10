@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports full time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes beamL{0%{transform:rotate(-38deg);opacity:0}30%{opacity:1}100%{transform:rotate(8deg);opacity:.0}}
+@keyframes beamR{0%{transform:rotate(38deg);opacity:0}30%{opacity:1}100%{transform:rotate(-8deg);opacity:0}}
+@keyframes flap{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes slide{from{transform:translateX(-24px);opacity:0}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+@keyframes tally{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F5EE; color: #0A1A10; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+<div aria-hidden="true" style="position: absolute; left: -40px; top: -60px; width: 220px; height: 520px; transform-origin: 20px 0; background: linear-gradient(180deg, rgba(215,255,63,.65), rgba(215,255,63,0)); clip-path: polygon(0 0, 40px 0, 100% 100%, 30% 100%); animation: beamL 2.2s .2s ease-in-out both"></div>
+<div aria-hidden="true" style="position: absolute; right: -40px; top: -60px; width: 220px; height: 520px; transform-origin: 200px 0; background: linear-gradient(180deg, rgba(215,255,63,.65), rgba(215,255,63,0)); clip-path: polygon(calc(100% - 40px) 0, 100% 0, 70% 100%, 0 100%); animation: beamR 2.2s .2s ease-in-out both"></div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .12em">FULL TIME · MATCHDAY 214</span>
+<span style="display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 16px; background: #D7FF3F; font-size: 13px; font-weight: 700">
+<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 1v12M6 1v12M10 1v12M14 1v12" stroke="#0A1A10" stroke-width="2" stroke-linecap="round"></path><path d="M1 11L19 3" stroke="#0A1A10" stroke-width="2" stroke-linecap="round" stroke-dasharray="20" style="animation: tally .5s 1.6s ease-out both"></path></svg>14-day run</span>
+</div>
+
+<div style="position: absolute; left: 18px; right: 18px; top: 100px">
+<div style="display: flex; align-items: flex-end; gap: 8px">
+<div style="display: flex; perspective: 400px" role="img" aria-label="4,215 points out of 5,000">
+<sc-for list="{{total}}" as="d" hint-placeholder-count="5">
+<span style="display: inline-block; font: 900 124px/.86 'Big Shoulders Display', Impact, sans-serif; letter-spacing: -.01em; animation: flap .4s {{d.delay}} cubic-bezier(.3,1.3,.5,1) both">{{d.c}}</span>
+</sc-for>
+</div>
+<span style="font: 800 26px/1 'Big Shoulders Display', Impact, sans-serif; color: #55645A; padding-bottom: 8px">/5,000</span>
+</div>
+<div style="font-size: 17px; font-weight: 600; margin-top: 10px">Better than 81% of players today.</div>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 262px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<a href="Story.dc.html" style="display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 14px 0 6px; border-radius: 16px; background: #FFFFFF; border: 1px solid #D8E0D3; color: #0A1A10; text-decoration: none; animation: slide .45s {{r.delay}} cubic-bezier(.2,.8,.2,1) both">
+<span style="width: 58px; height: 42px; border-radius: 11px; background: {{r.bg}}; color: {{r.fg}}; display: flex; align-items: center; justify-content: center; font: 900 24px 'Big Shoulders Display', Impact, sans-serif; flex: none">{{r.pts}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 16px; font-weight: 700">{{r.place}}</span>
+<span style="display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #55645A; margin-top: 1px">{{r.meta}}</span>
+</span>
+<svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" stroke="#55645A" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+</a>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 562px; animation: rise .5s 1.4s both">
+<a href="Share.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border-radius: 29px; background: #0C6B37; color: #FFFFFF; font: 900 25px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .05em; text-decoration: none">
+<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 14V2M5 6l5-5 5 5M2 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>SHARE THE SCORE</a>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #D8E0D3">
+<span style="font-size: 14px"><b>2nd</b> of 6 in your friends' table</span>
+<a href="Table.dc.html" style="font-size: 14px; font-weight: 700; color: #0C6B37; text-decoration: none">Table →</a>
+</div>
+<div style="text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #55645A; margin-top: 12px">NEXT MATCHDAY IN 11:24:06</div>
+</div>
+
+<div style="position: absolute; left: 20px; bottom: 26px">
+<dc-import name="TabBar" active="today" hint-size="350px,64px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const total = '4,215'.split('').map((c, i) => ({ c, delay: (0.3 + i * 0.12) + 's' }));
+const T = { bins: ['#F5B400', '#0A1A10'], on: ['#1E9A52', '#FFFFFF'], post: ['#D7FF3F', '#0A1A10'] };
+const R = [
+['903', 'on', 'Montevideo', 'FOOTBALL · 204 KM'],
+['985', 'bins', 'Marathon', 'ATHLETICS · 31 KM'],
+['812', 'on', 'Kinshasa', 'BOXING · 417 KM'],
+['610', 'post', 'Mexico City', 'OLYMPICS · 988 KM'],
+['905', 'on', 'Wimbledon', 'TENNIS · 199 KM']
+];
+const rows = R.map((r, i) => ({ pts: r[0], bg: T[r[1]][0], fg: T[r[1]][1], place: r[2], meta: r[3], delay: (0.8 + i * 0.08) + 's' }));
+return { total, rows };
+}
+}
+</script>
+</body>
+</html>

@@ -86,13 +86,7 @@ struct MeView: View {
                 let cam = MapCamera.wholeWorld(width: geo.size.width)
                 ZStack {
                     Canvas { ctx, size in AtlasRenderer.drawMap(&ctx, size: size, cam: cam, data: AtlasData.shared) }
-                    Canvas { ctx, size in
-                        for g in guesses {
-                            let p = cam.point(for: CLLocationCoordinate2D(latitude: g.lat, longitude: g.lon), in: size)
-                            ctx.fill(Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)), with: .color(GS.Palette.ink))
-                            ctx.fill(Path(ellipseIn: CGRect(x: p.x - 2.2, y: p.y - 2.2, width: 4.4, height: 4.4)), with: .color(GS.Palette.floodlight))
-                        }
-                    }
+                    FlagDots(guesses: guesses, cam: cam)
                 }
             }
             .frame(height: 170)
@@ -117,13 +111,14 @@ struct MeView: View {
         let best = bySport.max { $0.value < $1.value }
         return VStack(alignment: .leading, spacing: 10) {
             GSLabel(text: "me.tiers", color: GS.Palette.ink)
-            ForEach(Array(counts.enumerated()), id: \.offset) { _, c in
+            ForEach(Array(counts.enumerated()), id: \.offset) { i, c in
                 HStack(spacing: 10) {
                     Text(verbatim: c.0.name.uppercased()).font(GS.Font.display(17, .extraBold)).frame(width: 104, alignment: .leading)
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
                             Capsule().fill(GS.Palette.hairline)
                             Capsule().fill(c.0.fill).frame(width: max(c.1 > 0 ? 10 : 0, g.size.width * CGFloat(c.1) / CGFloat(top)))
+                                .modifier(GrowX(delay: 0.2 + Double(i) * 0.08))
                         }
                     }
                     .frame(height: 12)
@@ -191,5 +186,41 @@ struct MeView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("me.ticket")
+    }
+}
+
+/// Every flag the player planted, as lime dots that blink slowly out of step (2.6 s).
+private struct FlagDots: View {
+    let guesses: [GuessRecord]
+    let cam: MapCamera
+    @State private var start = Date()
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 20, paused: !MotionEnv.loops(reduce))) { t in
+            let e = t.date.timeIntervalSince(start)
+            Canvas { ctx, size in
+                for (i, g) in guesses.enumerated() {
+                    let p = cam.point(for: CLLocationCoordinate2D(latitude: g.lat, longitude: g.lon), in: size)
+                    var c = ctx
+                    if MotionEnv.loops(reduce) {
+                        let phase = (e + Double(i % 9) * 0.29) / 2.6 * 2 * .pi
+                        c.opacity = 1 - 0.65 * (1 - cos(phase)) / 2
+                    }
+                    c.fill(Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)), with: .color(GS.Palette.ink))
+                    c.fill(Path(ellipseIn: CGRect(x: p.x - 2.2, y: p.y - 2.2, width: 4.4, height: 4.4)), with: .color(GS.Palette.floodlight))
+                }
+            }
+        }
+    }
+}
+
+/// grow: scaleX 0 → 1 from the leading edge.
+private struct GrowX: ViewModifier {
+    let delay: Double
+    @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    func body(content: Content) -> some View {
+        content.scaleEffect(x: on || reduce ? 1 : 0.001, anchor: .leading)
+            .onAppear { withAnimation(Curve.out(0.7).delay(delay)) { on = true } }
     }
 }

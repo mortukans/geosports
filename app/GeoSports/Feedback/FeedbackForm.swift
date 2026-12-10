@@ -160,9 +160,20 @@ struct FeedbackForm: View {
     private func sent(_ ticket: String) -> some View {
         VStack(spacing: 14) {
             Spacer()
-            FlagPin(plantID: 1, flutter: !LaunchConfig.isUITest).scaleEffect(1.8).padding(.bottom, 30)
+            ZStack(alignment: .bottomLeading) {
+                RingPulse(size: 30, color: GS.Palette.turf, delay: 0.5, scale: 3)
+                MiniFlag(height: 92, pennant: CGSize(width: 60, height: 40), delay: 0.2, dropFrom: -70)
+                    .overlay(alignment: .topLeading) {
+                        // the tick draws itself in the pennant
+                        TickDraw(delay: 0.75)
+                    }
+                    .offset(x: 12)
+            }
+            .frame(height: 110).padding(.bottom, 20)
             Text("fb.sent.title").font(GS.Font.display(46)).textCase(.uppercase).multilineTextAlignment(.center)
+                .popIn(0.6, from: 0.6)
             Text("fb.sent.body").font(GS.Font.body).foregroundStyle(GS.Palette.mute).multilineTextAlignment(.center)
+                .riseIn(0.8)
             Text(verbatim: L("fb.sent.ticket", ticket).uppercased()).font(GS.Font.data.weight(.bold)).padding(.horizontal, 10).padding(.vertical, 6)
                 .background(.white, in: RoundedRectangle(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(GS.Palette.line, lineWidth: 1))
@@ -226,6 +237,20 @@ struct FlowLayout: Layout {
 }
 
 @MainActor
+/// The tick in the Sent flag's pennant, drawn in 0.3 s after a delay.
+struct TickDraw: View {
+    let delay: Double
+    @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    var body: some View {
+        Path { p in p.move(to: CGPoint(x: 16, y: 19)); p.addLine(to: CGPoint(x: 24, y: 26)); p.addLine(to: CGPoint(x: 40, y: 10)) }
+            .trim(from: 0, to: on || reduce ? 1 : 0)
+            .stroke(GS.Palette.ink, style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
+            .frame(width: 60, height: 40)
+            .onAppear { withAnimation(.easeOut(duration: 0.3).delay(delay)) { on = true } }
+    }
+}
+
 enum DeviceInfo {
     static var summary: String {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"

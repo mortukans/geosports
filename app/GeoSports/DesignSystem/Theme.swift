@@ -144,9 +144,11 @@ enum ScoreTier: CaseIterable {
 struct GSButtonStyle: ButtonStyle {
     var fill: Color = GS.Palette.turf
     var text: Color = .white
+    var size: CGFloat = 24
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(GS.Font.button)
+            .font(GS.Font.display(size, relativeTo: .headline))
+            .lineLimit(1).minimumScaleFactor(0.7)
             .tracking(1.2)
             .textCase(.uppercase)
             .frame(maxWidth: .infinity, minHeight: 58)
@@ -295,16 +297,30 @@ struct TierTile: View {
 struct RunChipView: View {
     let days: Int
     var lime = false
+    /// When set, the number flips from `from` to `days` after `flipDelay` (Full time), with a success haptic.
+    var from: Int? = nil
+    var flipDelay: Double = 1.6
+    @State private var shown: Int?
+    @Environment(\.accessibilityReduceMotion) private var reduce
     var body: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "flag.fill").font(.system(size: 12, weight: .bold))
-            Text(verbatim: L("today.run", days)).font(.system(size: 14, weight: .bold))
+        HStack(spacing: 7) {
+            TallyMark(draw: from != nil, delay: flipDelay)
+            Text(verbatim: L("today.run", shown ?? days)).font(.system(size: 14, weight: .bold))
+                .contentTransition(.numericText(value: Double(shown ?? days)))
         }
         .foregroundStyle(GS.Palette.ink)
         .padding(.horizontal, 12).frame(height: 34)
         .background(lime ? GS.Palette.floodlight : .white, in: Capsule())
         .overlay(Capsule().stroke(lime ? .clear : GS.Palette.line, lineWidth: 1))
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text(verbatim: L("today.run", days)))
+        .sensoryFeedback(.success, trigger: shown) { old, new in old != nil && new == days && from != nil && Haptics.enabled }
+        .task(id: days) {
+            guard let from, from != days, !reduce else { shown = nil; return }
+            shown = from
+            try? await Task.sleep(for: .seconds(flipDelay))
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { shown = days }
+        }
     }
 }
 

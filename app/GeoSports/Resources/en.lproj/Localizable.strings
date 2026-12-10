@@ -17,7 +17,7 @@
 "tab.me" = "Me";
 
 /* Onboarding */
-"onb.splash.tagline" = "Plant your flag on the world of sport. Five places a day, about a minute.";
+"onb.splash.tagline" = "Plant your flag on the world of sport.";
 "onb.getStarted" = "Get started";
 "onb.alreadyPlaying" = "Already playing?";
 "onb.signIn" = "Sign in";
@@ -98,6 +98,8 @@
 "round.answer" = "The answer";
 "round.readStory" = "Read the story";
 "round.nextClue" = "Next clue";
+"round.next" = "Next";
+"round.next.fullTime" = "Full time";
 "round.seeFullTime" = "See full time";
 "round.source" = "Source: %@";
 "round.reportQuestion" = "Report this question";
@@ -136,14 +138,14 @@
 "fullTime.outOf" = "/5,000";
 "fullTime.best" = "Best flag: %@, %@ km off.";
 "fullTime.bestSpotOn" = "Best flag: %@, spot on.";
-"fullTime.share" = "Share the score";
+"fullTime.share" = "Share score";
 "fullTime.share.short" = "Share";
+"fullTime.newBest" = "New best";
 "fullTime.back" = "Back to Today";
-"share.title" = "Share Matchday %lld";
-"share.note" = "No place names, so nobody's game is spoiled.";
-"share.copy" = "Copy text";
-"share.copied" = "Copied";
-"share.image" = "Share image";
+"share.challenge" = "Think you know sports geography better than me? Beat my GeoSports score.";
+"share.cta" = "Five sport clues a day. GeoSports for iPhone.";
+"share.outOf" = "out of %@";
+"share.stamp" = "Full time";
 
 /* Table */
 "table.title" = "Table";
@@ -179,6 +181,7 @@
 "archive.a11y.locked" = "missed, needs a Season Ticket";
 "archive.a11y.missed" = "missed, free to play";
 "archive.extraTime" = "Extra time";
+"archive.extraTime.sub" = "Bonus rounds outside the daily game. Featured packs come with the Season Ticket; the free sample is open to everyone.";
 "archive.featured" = "Featured: %@";
 "archive.sample" = "Free sample";
 "archive.random.label" = "Pro · Unlimited";

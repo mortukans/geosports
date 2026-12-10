@@ -1,0 +1,384 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T12:27:12Z"
+ },
+ "title": "GeoSports \u2014 brand and app",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 1800,
+   "title": "B1 \u00b7 Brand: idea and logo"
+  },
+  "BrandColour.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 1200,
+   "h": 1180,
+   "title": "B2 \u00b7 Colour and score tiers"
+  },
+  "BrandType.dc.html": {
+   "x": 2560,
+   "y": 0,
+   "w": 1200,
+   "h": 1320,
+   "title": "B3 \u00b7 Type, numbers and voice"
+  },
+  "BrandMotion.dc.html": {
+   "x": 3840,
+   "y": 0,
+   "w": 1200,
+   "h": 1380,
+   "title": "B4 \u00b7 Map, markers and motion",
+   "is_interactive": true
+  },
+  "Today.dc.html": {
+   "x": 0,
+   "y": 3464,
+   "w": 390,
+   "h": 1310,
+   "title": "02 \u00b7 Today (full scroll) with Specials",
+   "radius": 48
+  },
+  "Round.dc.html": {
+   "x": 940,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "03 \u00b7 Round: play it (interactive)",
+   "is_interactive": true,
+   "radius": 48
+  },
+  "RoundAim.dc.html": {
+   "x": 1410,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "03a \u00b7 Clue: aiming",
+   "radius": 48
+  },
+  "RoundPlanted.dc.html": {
+   "x": 1880,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "04 \u00b7 Flag planted",
+   "radius": 48
+  },
+  "Reveal.dc.html": {
+   "x": 2350,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "05 \u00b7 Reveal",
+   "radius": 48
+  },
+  "Story.dc.html": {
+   "x": 2820,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "06 \u00b7 Story",
+   "radius": 48
+  },
+  "FullTime.dc.html": {
+   "x": 3290,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "07 \u00b7 Full time (day summary)",
+   "radius": 48
+  },
+  "Share.dc.html": {
+   "x": 3760,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "08 \u00b7 Share sheet",
+   "radius": 48
+  },
+  "Table.dc.html": {
+   "x": 0,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "09 \u00b7 Table: friends",
+   "radius": 48
+  },
+  "TableWorld.dc.html": {
+   "x": 470,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "10 \u00b7 Table: world (Pro)",
+   "radius": 48
+  },
+  "Archive.dc.html": {
+   "x": 940,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "11 \u00b7 Archive and extra rounds",
+   "radius": 48
+  },
+  "Paywall.dc.html": {
+   "x": 1410,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "12 \u00b7 Season Ticket (paywall)",
+   "radius": 48
+  },
+  "Me.dc.html": {
+   "x": 1880,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "13 \u00b7 Me: stats",
+   "radius": 48
+  },
+  "Settings.dc.html": {
+   "x": 2350,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "14 \u00b7 Settings",
+   "radius": 48
+  },
+  "SaveProgress.dc.html": {
+   "x": 2820,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "15 \u00b7 Save your run",
+   "radius": 48
+  },
+  "Reminder.dc.html": {
+   "x": 3290,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "16 \u00b7 Daily reminder",
+   "radius": 48
+  },
+  "Offline.dc.html": {
+   "x": 3760,
+   "y": 5144,
+   "w": 390,
+   "h": 844,
+   "title": "17 \u00b7 States: offline",
+   "radius": 48
+  },
+  "Widgets.dc.html": {
+   "x": 4230,
+   "y": 5144,
+   "w": 860,
+   "h": 844,
+   "title": "18 \u00b7 Widgets (v1.1)"
+  },
+  "TabBar.dc.html": {
+   "x": 1280,
+   "y": 1400,
+   "w": 350,
+   "h": 64,
+   "title": "Component \u00b7 Tab bar"
+  },
+  "Feedback.dc.html": {
+   "x": 0,
+   "y": 6348,
+   "w": 390,
+   "h": 844,
+   "title": "14b \u00b7 Report a bug",
+   "radius": 48
+  },
+  "RequestFeature.dc.html": {
+   "x": 470,
+   "y": 6348,
+   "w": 390,
+   "h": 844,
+   "title": "14c \u00b7 Request a feature",
+   "radius": 48
+  },
+  "FeedbackSent.dc.html": {
+   "x": 940,
+   "y": 6348,
+   "w": 390,
+   "h": 844,
+   "title": "14d \u00b7 Feedback sent",
+   "radius": 48
+  },
+  "ShakeReport.dc.html": {
+   "x": 1410,
+   "y": 6348,
+   "w": 390,
+   "h": 844,
+   "title": "14e \u00b7 Shake to report",
+   "radius": 48
+  },
+  "Special.dc.html": {
+   "x": 470,
+   "y": 3464,
+   "w": 390,
+   "h": 844,
+   "title": "02b \u00b7 Special: World Cup 2026",
+   "radius": 48
+  },
+  "Onboarding.dc.html": {
+   "x": 0,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01 \u00b7 Onboarding: kick-off (interactive, tap through)",
+   "radius": 48,
+   "is_interactive": true
+  },
+  "OnbClue.dc.html": {
+   "x": 470,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01a \u00b7 Onboarding: read the clue",
+   "radius": 48
+  },
+  "OnbFlag.dc.html": {
+   "x": 940,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01b \u00b7 Onboarding: plant your flag (6 s loop)",
+   "radius": 48
+  },
+  "OnbStory.dc.html": {
+   "x": 1410,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01c \u00b7 Onboarding: get the story",
+   "radius": 48
+  },
+  "OnbSports.dc.html": {
+   "x": 1880,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01d \u00b7 Onboarding: your sports",
+   "radius": 48
+  },
+  "Login.dc.html": {
+   "x": 2350,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01e \u00b7 Sign in",
+   "radius": 48
+  },
+  "LoginEmail.dc.html": {
+   "x": 2820,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01f \u00b7 Sign in with email (interactive)",
+   "radius": 48,
+   "is_interactive": true
+  },
+  "LoginCode.dc.html": {
+   "x": 3290,
+   "y": 2260,
+   "w": 390,
+   "h": 844,
+   "title": "01g \u00b7 Email code",
+   "radius": 48
+  },
+  "MapOptions.dc.html": {
+   "x": 4230,
+   "y": 3464,
+   "w": 1400,
+   "h": 1240,
+   "title": "Map style: C Atlas chosen (A Paper \u00b7 B Pitch for reference)"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "BrandColour.dc.html",
+  "BrandType.dc.html",
+  "BrandMotion.dc.html",
+  "TabBar.dc.html",
+  "Onboarding.dc.html",
+  "OnbClue.dc.html",
+  "OnbFlag.dc.html",
+  "OnbStory.dc.html",
+  "OnbSports.dc.html",
+  "Login.dc.html",
+  "LoginEmail.dc.html",
+  "LoginCode.dc.html",
+  "MapOptions.dc.html",
+  "Today.dc.html",
+  "Special.dc.html",
+  "Round.dc.html",
+  "RoundAim.dc.html",
+  "RoundPlanted.dc.html",
+  "Reveal.dc.html",
+  "Story.dc.html",
+  "FullTime.dc.html",
+  "Share.dc.html",
+  "Table.dc.html",
+  "TableWorld.dc.html",
+  "Archive.dc.html",
+  "Paywall.dc.html",
+  "Me.dc.html",
+  "Settings.dc.html",
+  "SaveProgress.dc.html",
+  "Reminder.dc.html",
+  "Offline.dc.html",
+  "Widgets.dc.html",
+  "Feedback.dc.html",
+  "RequestFeature.dc.html",
+  "FeedbackSent.dc.html",
+  "ShakeReport.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Brand book",
+   "kind": "title1",
+   "maxW": 5040
+  },
+  "t2": {
+   "x": 0,
+   "y": 3164,
+   "text": "The daily game",
+   "kind": "title1",
+   "maxW": 4150
+  },
+  "t3": {
+   "x": 0,
+   "y": 4834,
+   "text": "Around the game",
+   "kind": "title1",
+   "maxW": 5090
+  },
+  "t4": {
+   "x": 0,
+   "y": 6048,
+   "text": "Help and feedback",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t5": {
+   "x": 0,
+   "y": 1960,
+   "text": "Onboarding and sign in",
+   "kind": "title1",
+   "maxW": 3700
+  }
+ },
+ "designSystems": []
+}

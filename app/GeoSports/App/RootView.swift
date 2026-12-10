@@ -7,6 +7,7 @@ struct RootView: View {
     @AppStorage("onboarded") private var onboarded = false
     @State private var testSaveRun = false
     @State private var testReminder = false
+    @State private var testShareCard = false
 
     var body: some View {
         @Bindable var app = app
@@ -36,6 +37,10 @@ struct RootView: View {
         }
         .sheet(isPresented: $testSaveRun) { SaveRunSheet(score: 4215).environment(app).presentationDetents([.height(560)]).presentationCornerRadius(GS.Radius.sheet) }
         .sheet(isPresented: $testReminder) { ReminderSheet().environment(app).presentationDetents([.height(520)]).presentationCornerRadius(GS.Radius.sheet) }
+        .fullScreenCover(isPresented: $testShareCard) {
+            ShareCard(data: .matchday(15, day: "2026-12-24", scores: [903, 985, 812, 610, 905], run: 14))
+                .frame(maxWidth: .infinity, maxHeight: .infinity).background(GS.Palette.ink.ignoresSafeArea())
+        }
         .feedbackHost(app.feedback, level: 0)
         .overlay(alignment: .bottom) { ToastView(text: app.toast).padding(.bottom, 110) }
         .onAppear { handleLaunchOpen() }
@@ -55,6 +60,7 @@ struct RootView: View {
             case "round": app.playToday()
             case "savearun": testSaveRun = true
             case "reminder": testReminder = true
+            case "sharecard": testShareCard = true
             default: break
             }
         }
@@ -74,8 +80,11 @@ struct MainTabs: View {
                 case .me: NavigationStack { MeView() }
                 }
             }
+            .id(app.tab)
+            .transition(.opacity)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(GS.Palette.chalk)
+            .animation(.easeInOut(duration: 0.15), value: app.tab)
             GSTabBar()
         }
         .overlay(alignment: .top) { GS.Palette.chalk.frame(height: 0).background(GS.Palette.chalk.ignoresSafeArea(edges: .top)) }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes flicker{0%,100%{opacity:.22}8%{opacity:.6}10%{opacity:.18}55%{opacity:.3}57%{opacity:.55}60%{opacity:.22}}
+@keyframes wave{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F5EE; color: #0A1A10; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+<div style="position: absolute; left: -120px; top: 40px; width: 640px; animation: flicker 3s linear infinite">
+<img src="/_blob/700b0f6e15a07a6b392a0157896cb593" alt="" style="width: 640px; filter: grayscale(1)">
+</div>
+<div style="position: absolute; left: 22px; right: 22px; top: 240px">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #B4232A">OFFLINE</div>
+<h1 style="margin: 8px 0 0; font: 900 46px/.9 'Big Shoulders Display', Impact, sans-serif">THE FLOODLIGHTS ARE OUT.</h1>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #55645A">Connect to play today's five. We'll keep trying in the background.</p>
+<button style="margin-top: 16px; height: 50px; padding: 0 24px; border-radius: 25px; border: 1.5px solid #0A1A10; background: #FFFFFF; font: 600 16px -apple-system, BlinkMacSystemFont, Inter, sans-serif; color: #0A1A10">Try again</button>
+</div>
+
+<div style="position: absolute; left: 14px; right: 14px; top: 490px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: #55645A">OTHER STATES</div>
+<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D8E0D3; border-radius: 18px; padding: 12px 14px">
+<span style="font: 900 28px/1 'Big Shoulders Display', Impact, sans-serif; color: #B4232A; width: 34px; text-align: center">0</span>
+<span><span style="display: block; font-size: 15px; font-weight: 700">Run ended at 14 days</span><span style="display: block; font-size: 13px; color: #55645A">No rain delay left. Your best stays 31. Kick off a new one today.</span></span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D8E0D3; border-radius: 18px; padding: 12px 14px">
+<span style="width: 34px; display: flex; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1A10" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 700">Your flag didn't reach us</span><span style="display: block; font-size: 13px; color: #55645A">It's still planted. Tap Lock it in to send it again.</span></span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D8E0D3; border-radius: 18px; padding: 12px 14px" aria-label="Loading">
+<span style="width: 34px; display: grid; grid-template-columns: repeat(3, 6px); gap: 4px; justify-content: center">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="9"><span style="width: 6px; height: 6px; border-radius: 3px; background: #0C6B37; animation: wave 1.2s {{d}} ease-in-out infinite"></span></sc-for>
+</span>
+<span><span style="display: block; font-size: 15px; font-weight: 700">Loading</span><span style="display: block; font-size: 13px; color: #55645A">Dots ripple. No spinners anywhere in the app.</span></span>
+</div>
+</div>
+<div style="position: absolute; left: 20px; bottom: 26px">
+<dc-import name="TabBar" active="today" hint-size="350px,64px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const dots = [0, 1, 2, 1, 2, 3, 2, 3, 4].map((k) => (k * 0.12) + 's');
+return { dots };
+}
+}
+</script>
+</body>
+</html>

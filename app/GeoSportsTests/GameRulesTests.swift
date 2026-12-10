@@ -242,9 +242,52 @@ final class RoundFlowTests: XCTestCase {
         XCTAssertTrue(Set(random.clues.map(\.id)).isDisjoint(with: seen))
     }
 
-    func testShareTextHasNoPlaceNames() {
-        let share = ShareData(number: 214, scores: [903, 985, 812, 610, 905], run: 14)
-        XCTAssertEqual(share.text, "GeoSports Matchday 214 · 4,215/5,000\n🟩🎯🟩🟨🟩  14-day run\ngeosports.app")
+    func testShareTextHasNoPlaceNamesAndNoDeadLink() {
+        let share = ShareData.matchday(214, day: "2026-12-10", scores: [903, 985, 812, 610, 905], run: 14)
+        XCTAssertEqual(share.total, 4215)
+        XCTAssertTrue(share.text.hasPrefix("Think you know sports geography better than me?"))
+        XCTAssertTrue(share.text.contains("GeoSports Matchday 214 · 4,215/5,000"))
+        XCTAssertTrue(share.text.contains("🟩🎯🟩🟨🟩  14-day run"))
+        XCTAssertFalse(share.text.contains("geosports.app"), "no placeholder domain in shared text")
+        for place in ["Montevideo", "Marathon", "Kinshasa", "Mexico City", "Wimbledon"] { XCTAssertFalse(share.text.contains(place)) }
+    }
+
+    func testShareCardRenders() {
+        let data = ShareData.matchday(15, day: "2026-12-24", scores: [903, 985, 812, 610, 905], run: 14)
+        let renderer = ImageRenderer(content: ShareCard(data: data))
+        renderer.scale = 3
+        let image = renderer.uiImage
+        XCTAssertNotNil(image)
+        XCTAssertEqual(image?.size.width ?? 0, 360, accuracy: 1)
+        XCTAssertEqual((image?.size.height ?? 0) / (image?.size.width ?? 1), 16.0 / 9.0, accuracy: 0.01, "story format 9:16")
+    }
+
+    func testNextSkipsTheStoryAndRepeatedTapsMoveOnlyOnce() async {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-10")
+        let (api, store) = makeAPI()
+        let model = RoundModel(context: .daily(DayClock.today), api: api)
+        await model.load()
+        model.plant(at: Coordinate(lat: 0, lon: 0)); await model.lockIn()
+        XCTAssertEqual(model.phase, .revealed)
+        model.next(); model.next(); model.next()          // a fast triple tap on Next
+        XCTAssertEqual(model.current, 1)
+        XCTAssertEqual(model.phase, .aiming)
+        // play the rest with Next only: the last Next goes to Full time and the day is saved
+        for _ in 1..<5 { model.plant(at: Coordinate(lat: 1, lon: 1)); await model.lockIn(); model.next() }
+        XCTAssertEqual(model.phase, .fullTime)
+        model.next()
+        XCTAssertEqual(model.phase, .fullTime, "Next after Full time does nothing")
+        XCTAssertEqual(store.db.dayResults["2026-12-10"]?.scores.count, 5)
+    }
+
+    func testTickerSteps() {
+        XCTAssertEqual(ClueStage.tickerPosition(elapsed: 0).0, 0)
+        XCTAssertEqual(ClueStage.tickerPosition(elapsed: 1.0).0, 0, "holds on FOOTBALL")
+        XCTAssertEqual(ClueStage.tickerPosition(elapsed: 1.55).0, 84, accuracy: 0.5, "TENNIS after the first step")
+        XCTAssertEqual(ClueStage.tickerPosition(elapsed: 8.99).0, 504, accuracy: 1, "the duplicate FOOTBALL at the end")
+        XCTAssertEqual(ClueStage.tickerPosition(elapsed: 9.2).0, 0, accuracy: 0.5, "loops without a jump")
+        let mid = ClueStage.tickerPosition(elapsed: 1.5 - 0.0366 * 9 / 2).0
+        XCTAssertTrue(mid > 0 && mid < 84, "moves smoothly between rows")
     }
 
     func testUsernameRule() {

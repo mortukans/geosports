@@ -26,11 +26,14 @@ struct OnboardingView: View {
                         default: SportsPicker(picked: $picked)
                         }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .id(page)
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                                       removal: .move(edge: .leading).combined(with: .opacity)))
-                    Spacer(minLength: 0)
-                    if page < 4 { OnboardingCopy(page: page).id("copy\(page)") }
+                    if page < 4 {
+                        OnboardingCopy(page: page).id("copy\(page)")
+                            .transition(.opacity)
+                    }
                     Button { if page < 4 { go(page + 1) } else { finish(picked) } } label: { Text(verbatim: L(page < 4 ? "onb.next" : "onb.continue")) }
                         .buttonStyle(GSButtonStyle())
                         .accessibilityIdentifier("onb.primary")
@@ -99,6 +102,7 @@ struct KickOffSplash: View {
                 Spacer()
                 Button("onb.getStarted", action: start)
                     .buttonStyle(GSButtonStyle(fill: GS.Palette.floodlight, text: GS.Palette.ink))
+                    .shine(delay: 2.0, period: 2.6)
                     .accessibilityIdentifier("onb.getStarted")
                     .padding(.horizontal, 20).rise(shown, delay: 1.6)
                 Button(action: signIn) { Text("onb.alreadyPlaying") + Text(verbatim: " ") + Text("onb.signIn").bold() }
@@ -122,18 +126,28 @@ struct PitchStripes: View {
     }
 }
 
-/// Two floodlight beams sweeping slowly from the top corners.
+/// Two floodlight beams swaying from the top corners (canvas swayL/swayR: −24° ↔ −6°, 3.2 s and 3.6 s, alternate).
 struct Floodlights: View {
-    @State private var swing = false
+    var wide: Double = 24
+    var narrow: Double = 6
+    var left: Double = 3.2
+    var right: Double = 3.6
+    @State private var swingL = false
+    @State private var swingR = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
     var body: some View {
         GeometryReader { g in
             ZStack {
-                beam.rotationEffect(.degrees(swing ? -6 : -24), anchor: .top).position(x: 40, y: g.size.height / 2)
-                beam.rotationEffect(.degrees(swing ? 6 : 24), anchor: .top).position(x: g.size.width - 40, y: g.size.height / 2)
+                beam.rotationEffect(.degrees(swingL ? -narrow : -wide), anchor: .top).position(x: 40, y: g.size.height / 2)
+                beam.rotationEffect(.degrees(swingR ? narrow : wide), anchor: .top).position(x: g.size.width - 40, y: g.size.height / 2)
             }
         }
         .allowsHitTesting(false).ignoresSafeArea()
-        .onAppear { withAnimation(.easeInOut(duration: 3.4).repeatForever(autoreverses: true)) { swing = true } }
+        .onAppear {
+            guard MotionEnv.loops(reduce) else { return }
+            withAnimation(.easeInOut(duration: left).repeatForever(autoreverses: true)) { swingL = true }
+            withAnimation(.easeInOut(duration: right).repeatForever(autoreverses: true)) { swingR = true }
+        }
     }
     private var beam: some View {
         Triangle().fill(LinearGradient(colors: [.white.opacity(0.34), .clear], startPoint: .top, endPoint: .init(x: 0.5, y: 0.72)))
@@ -178,54 +192,156 @@ struct RippleRings: View {
     }
 }
 
-// MARK: - 01a · Read the clue
+// MARK: - 01a · Read the clue (canvas Onboarding step 1)
 
-struct ClueStage: View {
-    private let sports = ["FOOTBALL", "TENNIS", "FORMULA 1", "BOXING", "CRICKET", "ATHLETICS"]
-    private let clue = "The oldest tennis tournament in the world has been played here since 1877."
-    @State private var index = 0
-    @State private var wordsShown = 0
+/// Lays out a fixed design-size stage (canvas coordinates) and scales it to fit the space it gets,
+/// so animated pieces keep their designed distance from each other and never drift over the copy below.
+struct DesignStage<Content: View>: View {
+    let size: CGSize
+    var maxScale: CGFloat = 1.1
+    @ViewBuilder var content: () -> Content
     var body: some View {
-        VStack(spacing: 18) {
-            GSLabel(text: "onb.clue.kicker").padding(.top, 34)
-            Text(verbatim: sports[index])                                  // split-flap ticker
-                .font(GS.Font.display(54)).foregroundStyle(GS.Palette.floodlight)
-                .lineLimit(1).minimumScaleFactor(0.5)
-                .id(index)
-                .transition(.asymmetric(insertion: .move(edge: .bottom), removal: .move(edge: .top)))
-                .frame(width: 300, height: 84).clipped()
-                .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 16))
-                .overlay { Rectangle().fill(GS.Palette.chalk).frame(height: 2) }
-                .shadow(color: GS.Palette.ink.opacity(0.22), radius: 17, y: 16)
-            VStack(alignment: .leading, spacing: 8) {
-                GSLabel(text: "onb.clue.label")
-                WrappingWords(words: clue.split(separator: " ").map(String.init), shown: wordsShown)
-            }
-            .padding(18).frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: GS.Radius.card))
-            .padding(.horizontal, 24)
+        GeometryReader { g in
+            let k = max(0.4, min(g.size.width / size.width, g.size.height / size.height, maxScale))
+            content()
+                .frame(width: size.width, height: size.height, alignment: .topLeading)
+                .scaleEffect(k, anchor: .top)
+                .frame(width: g.size.width, height: g.size.height, alignment: .top)
         }
-        .task {
-            for i in 1...14 { try? await Task.sleep(for: .milliseconds(i == 1 ? 800 : 90)); withAnimation(.easeOut(duration: 0.35)) { wordsShown = i } }
-        }
-        .task {
-            while !Task.isCancelled { try? await Task.sleep(for: .seconds(1.5)); withAnimation(.timingCurve(0.7, 0, 0.3, 1, duration: 0.35)) { index = (index + 1) % sports.count } }
-        }
-        .sensoryFeedback(.selection, trigger: index) { _, _ in Haptics.enabled }
     }
 }
 
-/// Words fade up one by one (blur 3 → 0, y 8 → 0).
-struct WrappingWords: View {
-    let words: [String]; let shown: Int
+struct ClueStage: View {
+    /// Canvas order; the last FOOTBALL repeats the first so the strip loops without a jump.
+    static let ticker = ["FOOTBALL", "TENNIS", "FORMULA 1", "BOXING", "CRICKET", "ATHLETICS", "FOOTBALL"]
+    private let clue = "The oldest tennis tournament in the world has been played here since 1877."
+    /// Corner floaters (canvas: 52 pt white discs, pop then bob ±10 pt with a small tilt, 3.4 s, desynchronised).
+    private let floaters: [(x: CGFloat, y: CGFloat, icon: String, tilt: Double, pop: Double, bob: Double)] = [
+        (24, 19, "soccerball", -8, 0.2, 0), (314, 19, "tennisball", 6, 0.3, 0.6),
+        (36, 392, "figure.boxing", 7, 0.6, 0.9), (302, 392, "figure.run", -5, 0.7, 1.5)]
+    @State private var start = Date()
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
     var body: some View {
-        FlowLayout(spacing: 5) {
-            ForEach(Array(words.enumerated()), id: \.offset) { i, w in
-                Text(verbatim: w).font(.system(size: 21, weight: .semibold))
-                    .opacity(i < shown ? 1 : 0).blur(radius: i < shown ? 0 : 3).offset(y: i < shown ? 0 : 8)
+        DesignStage(size: CGSize(width: 390, height: 450)) {
+            ZStack(alignment: .topLeading) {
+                ForEach(floaters.indices, id: \.self) { i in
+                    let f = floaters[i]
+                    Floater(symbol: f.icon, tilt: f.tilt, bobDelay: f.bob)
+                        .popIn(f.pop)
+                        .offset(x: f.x, y: f.y)
+                }
+                VStack(spacing: 10) {
+                    GSLabel(text: "onb.clue.kicker")
+                    ticker
+                }
+                .frame(width: 300)
+                .offset(x: 45, y: 57)
+                .riseIn(0.1, distance: 18)
+                VStack(alignment: .leading, spacing: 8) {
+                    GSLabel(text: "onb.clue.label")
+                    FlowLayout(spacing: 5.5) {
+                        ForEach(Array(clue.split(separator: " ").enumerated()), id: \.offset) { i, w in
+                            Text(verbatim: String(w)).font(.system(size: 21, weight: .semibold)).foregroundStyle(GS.Palette.ink)
+                                .modifier(WordIn(delay: 0.8 + Double(i) * 0.09))
+                        }
+                    }
+                    .accessibilityElement().accessibilityLabel(Text(verbatim: clue))
+                }
+                .padding(.horizontal, 20).padding(.vertical, 18)
+                .frame(width: 342, alignment: .leading)
+                .background(.white, in: RoundedRectangle(cornerRadius: GS.Radius.card))
+                .shadow(color: GS.Palette.ink.opacity(0.12), radius: 17, y: 14)
+                .offset(x: 24, y: 207)
+                .riseIn(0.4, distance: 18)
+                HStack(spacing: 8) {
+                    Image(systemName: "mappin").font(.system(size: 13, weight: .bold))
+                    Text("onb.clue.chip").font(.system(size: 13.5, weight: .semibold))
+                }
+                .foregroundStyle(GS.Palette.turf)
+                .padding(.horizontal, 14).frame(height: 34)
+                .background(GS.Palette.mint, in: Capsule())
+                .frame(width: 390)
+                .offset(y: 352)
+                .popIn(2.2)
             }
         }
-        .accessibilityElement().accessibilityLabel(Text(verbatim: words.joined(separator: " ")))
+    }
+
+    /// The split-flap board: a strip of names that steps up one row every 1.5 s (canvas keyframes "ticker",
+    /// 9 s loop from 1 s, each step 0.33 s on cubic-bezier(.7,0,.3,1)). Clipped to the board, so it never overlaps anything.
+    private var ticker: some View {
+        TimelineView(.animation(paused: !MotionEnv.loops(reduce))) { t in
+            let (offset, step) = Self.tickerPosition(elapsed: t.date.timeIntervalSince(start) - 1)
+            ZStack(alignment: .top) {
+                VStack(spacing: 0) {
+                    ForEach(Self.ticker.indices, id: \.self) { i in
+                        Text(verbatim: Self.ticker[i]).font(GS.Font.display(54)).tracking(2).foregroundStyle(GS.Palette.floodlight)
+                            .lineLimit(1).minimumScaleFactor(0.6).frame(width: 300, height: 84)
+                    }
+                }
+                .offset(y: MotionEnv.loops(reduce) ? -offset : 0)
+                Rectangle().fill(GS.Palette.chalk.opacity(0.9)).frame(height: 2).offset(y: 41)
+            }
+            .frame(width: 300, height: 84, alignment: .top)
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 3).fill(GS.Palette.chalk).frame(width: 10, height: 12).offset(x: -5) }
+            .overlay(alignment: .trailing) { RoundedRectangle(cornerRadius: 3).fill(GS.Palette.chalk).frame(width: 10, height: 12).offset(x: 5) }
+            .shadow(color: GS.Palette.ink.opacity(0.22), radius: 17, y: 16)
+            .sensoryFeedback(.selection, trigger: step) { _, _ in Haptics.enabled }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text(verbatim: "Football, Tennis, Formula 1, Boxing, Cricket, Athletics"))
+    }
+
+    /// Strip offset (pt) and completed step count at `elapsed` seconds into the loop.
+    static func tickerPosition(elapsed: Double) -> (CGFloat, Int) {
+        guard elapsed > 0 else { return (0, 0) }
+        let cycle = 9.0, row: CGFloat = 84
+        let loops = Int(elapsed / cycle)
+        let p = elapsed.truncatingRemainder(dividingBy: cycle) / cycle
+        let ease = CubicBezier(x1: 0.7, y1: 0, x2: 0.3, y2: 1)
+        for k in 1...6 {
+            let end = Double(k) / 6, begin = end - 0.0366
+            if p < begin { return (row * CGFloat(k - 1), loops * 6 + k - 1) }
+            if p < end { return (row * (CGFloat(k - 1) + CGFloat(ease((p - begin) / 0.0366))), loops * 6 + k - 1) }
+        }
+        return (row * 6, loops * 6 + 6)
+    }
+}
+
+/// A sport icon in a white disc that bobs ±10 pt and tilts between ±tilt (3.4 s).
+private struct Floater: View {
+    let symbol: String
+    let tilt: Double
+    let bobDelay: Double
+    @State private var start = Date()
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    var body: some View {
+        TimelineView(.animation(paused: !MotionEnv.loops(reduce))) { t in
+            let e = max(0, t.date.timeIntervalSince(start) - bobDelay)
+            let k = MotionEnv.loops(reduce) ? (1 - cos(e / 3.4 * 2 * .pi)) / 2 : 0      // 0 → 1 → 0
+            Image(systemName: symbol).font(.system(size: 22, weight: .medium)).foregroundStyle(GS.Palette.turf)
+                .frame(width: 52, height: 52)
+                .background(.white, in: Circle())
+                .overlay(Circle().stroke(GS.Palette.line, lineWidth: 1.5))
+                .rotationEffect(.degrees(tilt * (1 - 2 * k)))
+                .offset(y: -10 * k)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// A word that fades up from blur (canvas keyframes "word": 8 pt, blur 3 → 0, 0.35 s).
+struct WordIn: ViewModifier {
+    let delay: Double
+    @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    func body(content: Content) -> some View {
+        content
+            .opacity(on || reduce ? 1 : 0).blur(radius: on || reduce ? 0 : 3).offset(y: on || reduce ? 0 : 8)
+            .onAppear { withAnimation(.easeOut(duration: 0.35).delay(delay)) { on = true } }
     }
 }
 
@@ -243,6 +359,11 @@ struct FlagStage: View {
                 Path { $0.move(to: flag); $0.addLine(to: answer) }
                     .trim(from: 0, to: ramp(p, 0.46, 0.58)).stroke(GS.Palette.ink, style: .init(lineWidth: 3, lineCap: .round))
                 AnswerSpot().scaleEffect(pop(p, at: 0.38)).position(answer)
+                // finger tap at the flag spot (0–13 %): scale 1.7 → 1 → 0.7 while it flashes in and out
+                Circle().stroke(GS.Palette.ink.opacity(0.7), lineWidth: 2.5).frame(width: 34, height: 34)
+                    .scaleEffect(p < 0.07 ? 1.7 - 0.7 * p / 0.07 : 1 - 0.3 * min(1, (p - 0.07) / 0.06))
+                    .opacity(p < 0.07 ? 0.95 * p / 0.07 : max(0, 0.95 * (1 - (p - 0.07) / 0.06)))
+                    .position(flag)
                 FlagPin(plantID: Int(t.date.timeIntervalSinceReferenceDate / 6), flutter: false).offset(x: flag.x - 2, y: flag.y - 46)
                     .opacity(p > 0.13 && p < 0.95 ? 1 : 0)
                 Text(verbatim: "328 KM").font(GS.Font.data.weight(.bold)).foregroundStyle(.white)
@@ -253,14 +374,21 @@ struct FlagStage: View {
             }
             .frame(width: 390, height: 520).clipped()
         }
-        .frame(width: 390, height: 520)
         .clipShape(RoundedRectangle(cornerRadius: 28))
-        .scaleEffect(0.74, anchor: .top).frame(height: 520 * 0.74)
-        .frame(maxWidth: .infinity).padding(.top, 10)
+        .modifier(StageFit(size: CGSize(width: 390, height: 520)))
+        .padding(.top, 8)
         .accessibilityElement().accessibilityLabel(Text("onb.flag.a11y"))
     }
     private func ramp(_ p: Double, _ a: Double, _ b: Double) -> Double { p > 0.95 ? 0 : min(1, max(0, (p - a) / (b - a))) }
     private func pop(_ p: Double, at a: Double) -> Double { let q = ramp(p, a, a + 0.1); return q < 0.6 ? q / 0.6 * 1.35 : 1.35 - (q - 0.6) / 0.4 * 0.35 }
+}
+
+/// DesignStage as a modifier for a view that already has its design size.
+struct StageFit: ViewModifier {
+    let size: CGSize
+    func body(content: Content) -> some View {
+        DesignStage(size: size, maxScale: 1) { content }
+    }
 }
 
 struct ScoreCardMini: View {
@@ -291,17 +419,19 @@ struct ScoreCardMini: View {
 
 struct StoryStage: View {
     @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            FullTimeTicketMini().rotationEffect(.degrees(-7)).offset(x: on ? 22 : -420, y: 118)
-                .animation(.spring(response: 0.7, dampingFraction: 0.8).delay(0.1), value: on)
-            StoryCardMini().rotationEffect(.degrees(3)).offset(x: 34, y: on ? 262 : 900)
-                .animation(.spring(response: 0.8, dampingFraction: 0.75).delay(0.55), value: on)
-            RunChip(days: 14).scaleEffect(on ? 1 : 0).offset(x: 260, y: 104)
-                .animation(.spring(response: 0.45, dampingFraction: 0.55).delay(1.4), value: on)
+        DesignStage(size: CGSize(width: 390, height: 440)) {
+            ZStack(alignment: .topLeading) {
+                // ticket slides in from the left, tilted −7° (0.7 s at 0.1 s)
+                FullTimeTicketMini().rotationEffect(.degrees(-7)).offset(x: on || reduce ? 22 : -420, y: 48)
+                    .animation(Curve.out(0.7).delay(0.1), value: on)
+                // story card rises with a small overshoot, tilted 3° (0.8 s at 0.55 s)
+                StoryCardMini().rotationEffect(.degrees(3)).offset(x: 34, y: on || reduce ? 192 : 760)
+                    .animation(.spring(response: 0.62, dampingFraction: 0.74).delay(0.55), value: on)
+                RunChip(days: 14).offset(x: 252, y: 32).popIn(1.4)
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: 430, alignment: .topLeading)
-        .offset(y: -70)
         .onAppear { on = true }
         .sensoryFeedback(.success, trigger: on) { _, _ in Haptics.enabled }
     }
@@ -352,9 +482,11 @@ struct OnboardingCopy: View {
     let page: Int
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            GSLabel(L("onb.\(page).kicker"))
-            Text(verbatim: L("onb.\(page).title")).font(GS.Font.display(52)).textCase(.uppercase)
+            GSLabel(L("onb.\(page).kicker")).riseIn(0.05, duration: 0.45)
+            Text(verbatim: L("onb.\(page).title")).font(GS.Font.display(52)).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.7)
+                .riseIn(0.12, duration: 0.45)
             Text(verbatim: L("onb.\(page).body")).font(.system(size: 16)).foregroundStyle(GS.Palette.mute).fixedSize(horizontal: false, vertical: true)
+                .riseIn(0.2, duration: 0.45)
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 24).padding(.bottom, 24)
     }
@@ -378,7 +510,7 @@ struct FullTimeTicketMini: View {
                 Text(verbatim: "/5,000").font(GS.Font.display(18, .bold)).foregroundStyle(.white.opacity(0.7))
             }
             .padding(.vertical, -8)
-            HStack(spacing: 5) { ForEach(scores.indices, id: \.self) { i in TierTile(tier: ScoreTier(score: scores[i]), size: 24) } }
+            HStack(spacing: 5) { ForEach(scores.indices, id: \.self) { i in TierTile(tier: ScoreTier(score: scores[i]), size: 24).flapIn(0.7 + Double(i) * 0.12, duration: 0.35) } }
         }
         .padding(18).frame(width: 290, height: 140, alignment: .topLeading)
         .background(TurfStripes()).clipShape(RoundedRectangle(cornerRadius: 20))
@@ -390,10 +522,12 @@ struct StoryCardMini: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(verbatim: "ON TARGET · 849").font(GS.Font.tier).tracking(0.8).foregroundStyle(.white)
                 .padding(.horizontal, 10).frame(height: 28).background(GS.Palette.pitch).offset(x: -18)
+                .wipeIn(1.3)
             GSLabel("Tennis · Wimbledon · 1877")
             Text(verbatim: "STARTED TO PAY FOR A ROLLER").font(GS.Font.display(28)).foregroundStyle(GS.Palette.ink)
             Text(verbatim: "The club held its first lawn tennis championship in 1877 to buy a pony-drawn roller for its lawns. About 200 people paid a shilling each.")
                 .font(.system(size: 13.5)).foregroundStyle(GS.Palette.ink).fixedSize(horizontal: false, vertical: true)
+                .wipeIn(1.5, duration: 0.9)
         }
         .padding(18).frame(width: 320, alignment: .topLeading)
         .background(.white, in: RoundedRectangle(cornerRadius: 24))
