@@ -21,3 +21,6 @@ design-review/*.zip
 design-review/*/screens/
 design-review/*/contact-sheet.png
 handoff/earlier-draft/design-geosport.zip
+handoff/device-test-1/*.mp4
+handoff/device-test-1/*.wav
+handoff/device-test-1/frames/
