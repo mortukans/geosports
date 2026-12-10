@@ -278,9 +278,10 @@ struct ShareCard: View {
             }
             Spacer(minLength: 30)
             Text(verbatim: "\(data.title) · \(data.dateLabel)".uppercased()).font(GS.Font.label).tracking(1.4).foregroundStyle(GS.Palette.floodlight)
-            Text(verbatim: data.total.grouped).font(GS.Font.display(150)).foregroundStyle(.white)
-                .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -22)
+            Text(verbatim: data.total.grouped).font(GS.Font.display(132)).foregroundStyle(.white)
+                .lineLimit(1).minimumScaleFactor(0.5).padding(.top, 2)
             Text(verbatim: L("share.outOf", data.maxTotal.grouped).uppercased()).font(GS.Font.label).tracking(1.4).foregroundStyle(.white.opacity(0.8))
+                .padding(.top, 2)
             HStack(spacing: 8) {
                 ForEach(Array(data.scores.prefix(10).enumerated()), id: \.offset) { _, s in TierTile(tier: ScoreTier(score: s), size: data.scores.count > 5 ? 28 : 40) }
             }

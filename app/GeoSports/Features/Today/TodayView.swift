@@ -46,7 +46,7 @@ struct TodayView: View {
                 .font(GS.Font.display(168)).foregroundStyle(GS.Palette.ink)
                 .minimumScaleFactor(0.5).lineLimit(1)
                 // a lime flag planted on the number (drops at 0.3 s, then flutters)
-                .overlay(alignment: .topTrailing) { MiniFlag(height: 46, delay: 0.3).offset(x: 30, y: -14) }
+                .overlay(alignment: .topTrailing) { MiniFlag(height: 46, delay: 0.3).offset(x: 26, y: 22) }
                 .padding(.top, -34).padding(.bottom, -30)
                 .accessibilityIdentifier("today.number")
         }
