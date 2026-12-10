@@ -11,6 +11,7 @@ struct RoundScreen: View {
     @State private var confirmLeave = false
     /// Markers of the reveal appear once the camera has landed.
     @State private var revealShown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Bumped when a lock-in fails: the button shakes.
     @State private var failTick = 0
 
@@ -60,16 +61,17 @@ struct RoundScreen: View {
             let top = geo.safeAreaInsets.top
             let interactive = model.phase == .aiming || model.phase == .planted
             ZStack(alignment: .top) {
-                AtlasMap(model: model.map, interactive: interactive, showLabels: true,
-                         reserved: reserved(size: size, top: top),
-                         onTap: { c in model.plant(at: Coordinate(c)) }) { cam, mapSize in
+                GlobeView(model: model.globe, interactive: interactive,
+                          reserved: reserved(size: size, top: top),
+                          onTap: { c in model.globe.stop(); model.plant(at: Coordinate(c)) }) { cam, mapSize in
                     markers(cam: cam, size: mapSize)
                 }
                 .ignoresSafeArea()
                 .accessibilityElement()
                 .accessibilityLabel(Text(verbatim: mapLabel))
                 .accessibilityAction(named: Text("a11y.plantCentre")) {
-                    if let c = model.map.camera.coordinate(at: CGPoint(x: size.width / 2, y: size.height / 2), in: size) { model.plant(at: Coordinate(c)) }
+                    let cam = model.globe.camera
+                    if let c = cam.coordinate(at: cam.centre(in: size), in: size) { model.plant(at: Coordinate(c)) }
                 }
                 .accessibilityIdentifier("round.map")
 
@@ -95,14 +97,26 @@ struct RoundScreen: View {
     }
 
     private func fly(size: CGSize) {
+        let top: CGFloat = 54 + 200                       // under the clue card
         switch model.camera {
         case .world:
             revealShown = false
-            model.map.fly(to: .world(fitting: size.width), duration: model.current == 0 ? 0 : 1.1)
+            // the whole globe between the clue card and the hint, a different side of the world for each clue
+            let bottom = size.height - 110
+            var cam = GlobeCamera.world(size: size, lat: 18, lon: [0, -75, 100, 20, -150, 140, -40, 60, -110, 170][model.current % 10])
+            cam.radius = min(cam.radius, (bottom - top) / 2 * 0.98)
+            cam.offsetY = (top + bottom) / 2 - size.height / 2
+            model.globe.fly(to: cam, duration: model.current == 0 && model.finished.isEmpty ? 0 : 1.1)
+            if !LaunchConfig.isUITest && !reduceMotion {
+                DispatchQueue.main.asyncAfter(deadline: .now() + (model.current == 0 ? 0.2 : 1.2)) {
+                    if model.phase == .aiming && model.flag == nil && !model.globe.isFlying { model.globe.startSpin() }
+                }
+            }
         case .fit(let a, let b):
             revealShown = false
-            let rect = CGRect(x: 60, y: 300, width: size.width - 120, height: max(110, size.height - 300 - 430))
-            model.map.fly(to: .fit(a.coordinate, b.coordinate, in: rect, viewSize: size))
+            let bottom = max(top + 160, size.height - 410)
+            let rect = CGRect(x: 40, y: top + 8, width: size.width - 80, height: bottom - top - 8)
+            model.globe.fly(to: .fit(a.coordinate, b.coordinate, in: rect, size: size))
             Task {
                 try? await Task.sleep(for: .milliseconds(1150))
                 revealShown = true
@@ -133,14 +147,14 @@ struct RoundScreen: View {
         case .planted, .submitting: r.append(CGRect(x: 0, y: size.height - 170, width: size.width, height: 170))
         default: r.append(CGRect(x: 0, y: size.height - 110, width: size.width, height: 110))
         }
-        let cam = model.map.camera
-        if let f = model.flag {
-            let p = cam.point(for: f.coordinate, in: size)
-            r.append(CGRect(x: p.x - 8, y: p.y - 52, width: 46, height: 60))
+        let cam = model.globe.camera
+        if let f = model.flag ?? model.result?.guess {
+            let (p, visible) = cam.project(f.coordinate, in: size)
+            if visible { r.append(CGRect(x: p.x - 8, y: p.y - 52, width: 46, height: 60)) }
         }
         if revealShown, let a = model.result?.answer {
-            let p = cam.point(for: a.coordinate, in: size)
-            r.append(CGRect(x: p.x - 16, y: p.y - 16, width: 32, height: 32))
+            let (p, visible) = cam.project(a.coordinate, in: size)
+            if visible { r.append(CGRect(x: p.x - 16, y: p.y - 16, width: 32, height: 32)) }
         }
         return r
     }
@@ -148,33 +162,37 @@ struct RoundScreen: View {
     // MARK: markers
 
     @ViewBuilder
-    private func markers(cam: MapCamera, size: CGSize) -> some View {
+    private func markers(cam: GlobeCamera, size: CGSize) -> some View {
         let showAnswer = revealShown && (model.phase == .revealed || model.phase == .story)
         if showAnswer, let r = model.result {
-            let line = GreatCircle.points(from: r.guess.coordinate, to: r.answer.coordinate).map { cam.point(for: $0, in: size) }
-            ChalkLine(points: line)
-            let a = cam.point(for: r.answer.coordinate, in: size)
-            AnswerSpot().position(a)
-            if r.shownKm > 0, line.count > 2 {
-                let mid = line[line.count / 2]
-                Text(verbatim: L("round.kmTag", r.shownKm.grouped)).font(GS.Font.data.weight(.bold)).foregroundStyle(.white)
-                    .padding(.horizontal, 9).padding(.vertical, 4)
-                    .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 8))
-                    .position(x: mid.x, y: mid.y - 16)
-                    .wipeIn(0.5, duration: 0.35)
+            GlobeChalkLine(cam: cam, size: size, from: r.guess.coordinate, to: r.answer.coordinate)
+            let (a, aVisible) = cam.project(r.answer.coordinate, in: size)
+            if aVisible { AnswerSpot().position(a) }
+            if r.shownKm > 0 {
+                let mid = GreatCircle.points(from: r.guess.coordinate, to: r.answer.coordinate, count: 2)[1]
+                let (m, mVisible) = cam.project(mid, in: size)
+                if mVisible {
+                    Text(verbatim: L("round.kmTag", r.shownKm.grouped)).font(GS.Font.data.weight(.bold)).foregroundStyle(.white)
+                        .padding(.horizontal, 9).padding(.vertical, 4)
+                        .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 8))
+                        .position(x: m.x, y: m.y - 16)
+                        .wipeIn(0.5, duration: 0.35)
+                }
             }
         }
         if showAnswer, let r = model.result, r.score == 1000 {
-            let p = cam.point(for: r.guess.coordinate, in: size)
+            let (p, _) = cam.project(r.guess.coordinate, in: size)
             ForEach(0..<3, id: \.self) { i in
                 RingPulse(size: 26, color: GS.Palette.floodlight, delay: 0.3 + Double(i) * 0.25, scale: 3.4).position(p)
             }
         }
         if let f = model.flag ?? model.result?.guess {
-            let p = cam.point(for: f.coordinate, in: size)
-            FlagPin(plantID: model.plantID, flutter: !LaunchConfig.isUITest)
-                .position(x: p.x + 20, y: p.y - 20)
-                .allowsHitTesting(false)
+            let (p, visible) = cam.project(f.coordinate, in: size)
+            if visible {
+                FlagPin(plantID: model.plantID, flutter: !LaunchConfig.isUITest)
+                    .position(x: p.x + 20, y: p.y - 20)
+                    .allowsHitTesting(false)
+            }
         }
     }
 
