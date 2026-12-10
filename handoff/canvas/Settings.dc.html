@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F5EE; color: #0A1A10; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+<div style="position: absolute; left: 12px; right: 18px; top: 58px; display: flex; align-items: center; gap: 4px">
+<a href="Me.dc.html" aria-label="Back to Me" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0C6B37"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<h1 style="margin: 0; font: 900 40px/1 'Big Shoulders Display', Impact, sans-serif">SETTINGS</h1>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 116px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: #55645A; margin: 10px 0 6px 6px">{{g.title}}</div>
+<div style="background: #FFFFFF; border-radius: 18px; border: 1px solid #D8E0D3; overflow: hidden">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<a href="{{r.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-top: {{r.line}}; text-decoration: none; color: {{r.c}}">
+<sc-if value="{{r.hasIcon}}" hint-placeholder-val="{{ false }}"><span style="width: 28px; height: 28px; border-radius: 8px; background: {{r.ib}}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{r.is}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span></sc-if>
+<span style="flex: 1; font-size: 15.5px">{{r.k}}</span>
+<sc-if value="{{r.toggle}}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 10px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #55645A">{{r.v}}</span><span role="switch" aria-checked="true" aria-label="{{r.k}}" style="width: 50px; height: 30px; border-radius: 15px; background: #0C6B37; position: relative; display: inline-block"><span style="position: absolute; right: 2px; top: 2px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.25)"></span></span></span>
+</sc-if>
+<sc-if value="{{r.plain}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 15px; color: #55645A">{{r.v}}</span>
+</sc-if>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="font-size: 12px; line-height: 1.4; color: #55645A; margin: 6px 6px 0">With Shake to report on, shake your phone anywhere in the app to report what's on screen.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (rows) => rows.map((r, i) => ({ k: r[0], v: r[1], toggle: r[2] === 't', plain: r[2] !== 't', href: r[3] || '#', c: r[4] || '#0A1A10', line: i ? '1px solid #EDF1E9' : '0',
+hasIcon: !!r[5], icon: r[5] || '', ib: r[6] || '#E4EFE2', is: r[7] || '#0C6B37' }));
+const BUG = 'M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM12 9v9M4 12h4M16 12h4M5 6l3 2M19 6l-3 2M5 19l3-2M19 19l-3-2';
+const IDEA = 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z';
+const SHAKE = 'M8 3h8v18H8zM4 8l-2 2 2 2M20 8l2 2-2 2M11 18h2';
+const groups = [
+{ title: 'GAME', rows: mk([['Daily reminder', '09:00', 't'], ['Haptics', '', 't']]) },
+{ title: 'ACCOUNT', rows: mk([['Username', 'martins ›'], ['Sign in with Apple', 'Linked'], ['Season Ticket', 'Not active ›', '', 'Paywall.dc.html']]) },
+{ title: 'HELP AND FEEDBACK', rows: mk([
+['Report a bug', '›', '', 'Feedback.dc.html', '', BUG, '#FFE1DC', '#B4232A'],
+['Request a feature', '›', '', 'RequestFeature.dc.html', '', IDEA, '#F4FFD0', '#0A1A10'],
+['Shake to report', '', 't', 'ShakeReport.dc.html', '', SHAKE, '#E4EFE2', '#0C6B37'],
+['How scoring works', '›']]) },
+{ title: 'LEGAL', rows: mk([['Terms of use', '›'], ['Privacy policy', '›'], ['Delete account', '', '', '#', '#B4232A']]) }
+];
+return { groups };
+}
+}
+</script>
+</body>
+</html>

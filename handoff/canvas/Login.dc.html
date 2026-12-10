@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes sweep{0%{clip-path:circle(0% at 50% 50%)}100%{clip-path:circle(75% at 50% 50%)}}
+@keyframes plant{0%,8%{transform:translateY(-40px);opacity:0}16%{transform:translateY(0);opacity:1}19%{transform:scaleY(.8)}23%,86%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+@keyframes ring{0%,15%{transform:scale(.3);opacity:0}16%{opacity:.9}34%,100%{transform:scale(2.8);opacity:0}}
+@keyframes swayL{0%{transform:rotate(-22deg)}100%{transform:rotate(-8deg)}}
+@keyframes swayR{0%{transform:rotate(22deg)}100%{transform:rotate(8deg)}}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes count{from{opacity:0;transform:translateY(6px)}}
+@keyframes cloth{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-6deg) scaleX(.9)}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0C6B37 repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 39px, rgba(255,255,255,.04) 39px 78px); color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+<div aria-hidden="true" style="position: absolute; left: -70px; top: -40px; width: 250px; height: 700px; transform-origin: 40px 0; background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 70%); clip-path: polygon(14% 0, 22% 0, 100% 100%, 0 100%); animation: swayL 3.4s ease-in-out infinite alternate"></div>
+<div aria-hidden="true" style="position: absolute; right: -70px; top: -40px; width: 250px; height: 700px; transform-origin: 210px 0; background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 70%); clip-path: polygon(78% 0, 86% 0, 100% 100%, 0 100%); animation: swayR 3.8s ease-in-out infinite alternate"></div>
+
+<div style="position: absolute; left: 0; right: 0; top: 62px; display: flex; justify-content: center"><img src="/_blob/7da2a6de888ae5196179be22fcc221e8" alt="GeoSports" style="height: 30px"></div>
+
+<div style="position: absolute; left: 0; top: 118px; width: 390px; height: 200px; animation: sweep 1.4s .1s cubic-bezier(.2,.8,.2,1) both">
+<img src="/_blob/52f310a7c840b6ba1b24d90178d2ca71" alt="" style="position: absolute; left: 0; top: 0; width: 1000px; height: 487px; transform-origin: 0 0; transform: matrix(.42,0,0,.42,-26.36,16.22); opacity: .92">
+<sc-for list="{{flags}}" as="f" hint-placeholder-count="10">
+<div aria-hidden="true" style="position: absolute; left: {{f.x}}px; top: {{f.y}}px; width: 0; height: 0">
+<span style="position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 9px; border: 2px solid #D7FF3F; animation: ring 7s {{f.d}} ease-out infinite"></span>
+<div style="position: absolute; left: -1px; top: -22px; width: 22px; height: 24px; transform-origin: 1px 22px; animation: plant 7s {{f.d}} cubic-bezier(.3,.7,.4,1) infinite both">
+<span style="position: absolute; left: 0; top: 0; width: 2.5px; height: 22px; border-radius: 2px; background: #FFFFFF"></span>
+<svg width="16" height="11" viewBox="0 0 40 26" style="position: absolute; left: 2px; top: 0; transform-origin: 0 50%; animation: cloth 1.2s ease-in-out infinite"><path d="M0 1C12 -1 20 5 38 4C26 9 14 14 0 22Z" fill="#D7FF3F" stroke="#0A1A10" stroke-width="3"></path></svg>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 700 12px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; color: #D7FF3F; animation: count .4s 1.2s both">31,408 FLAGS PLANTED TODAY</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 468px; border-radius: 34px 34px 0 0; background: #F3F5EE; color: #0A1A10; padding: 30px 20px 0; box-sizing: border-box; animation: up .6s .35s cubic-bezier(.2,.8,.2,1) both">
+<h1 style="margin: 0; font: 900 46px/.9 'Big Shoulders Display', Impact, sans-serif; animation: wipe .5s .8s cubic-bezier(.2,.8,.2,1) both">YOUR RUN, ON EVERY PHONE.</h1>
+<p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.4; color: #55645A; animation: rise .45s .95s both">Sign in to keep your run, your stats and your friends' table, wherever you play.</p>
+<div style="display: grid; gap: 10px; margin-top: 22px">
+<button style="height: 56px; border: 0; border-radius: 28px; background: #0A1A10; color: #FFFFFF; font-size: 17px; font-weight: 650; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; animation: rise .4s 1.05s both"><svg width="16" height="19" viewBox="0 0 16 19" aria-hidden="true"><path d="M13.2 10c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C3.7 4.8 2.2 5.7 1.4 7.2-.3 10.1 1 14.4 2.6 16.7c.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-4.1zM10.9 3.2c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z" fill="#FFFFFF"></path></svg>Sign in with Apple</button>
+<button style="height: 56px; border: 1.5px solid #D8E0D3; border-radius: 28px; background: #FFFFFF; color: #0A1A10; font-size: 17px; font-weight: 650; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; animation: rise .4s 1.12s both"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #0A1A10; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">G</span>Continue with Google</button>
+<a href="LoginEmail.dc.html" style="height: 56px; border: 1.5px solid #D8E0D3; border-radius: 28px; background: #FFFFFF; color: #0A1A10; font-size: 17px; font-weight: 650; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; animation: rise .4s 1.19s both"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="3" fill="none" stroke="#0A1A10" stroke-width="1.8"></rect><path d="M2 3l8 6 8-6" fill="none" stroke="#0A1A10" stroke-width="1.8" stroke-linejoin="round"></path></svg>Continue with email</a>
+</div>
+<a href="Today.dc.html" style="display: block; text-align: center; margin-top: 18px; font-size: 16px; font-weight: 650; color: #0C6B37; text-decoration: none; animation: rise .4s 1.3s both">Play as a guest</a>
+<div style="text-align: center; font-size: 12px; line-height: 1.4; color: #55645A; margin-top: 6px; animation: rise .4s 1.35s both">Guests keep their run on this phone only. By continuing you accept the <u>Terms</u> and <u>Privacy policy</u>.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const pts = [[205.1, 38.6], [135.9, 153.4], [108.7, 58.4], [329.4, 65.2], [187.5, 108.4], [343.0, 169.3], [265.0, 89.2], [59.1, 67.6], [183.5, 44.8], [122.3, 170.3]];
+const flags = pts.map((p, i) => ({ x: p[0], y: p[1], d: (1 + i * 0.55).toFixed(2) + 's' }));
+return { flags };
+}
+}
+</script>
+</body>
+</html>

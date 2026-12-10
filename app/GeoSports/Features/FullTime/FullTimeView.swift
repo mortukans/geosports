@@ -7,8 +7,9 @@ struct FullTimeView: View {
     let model: RoundModel
     var close: () -> Void
     @Environment(AppState.self) private var app
-    @State private var share: ShareData?
     @State private var story: GuessResult?
+    /// The day's best before this one, read once when Full time opens (for NEW BEST).
+    @State private var previousBest: Int?
     @State private var showSaveRun = false
     @State private var showReminder = false
     @State private var appeared = false
@@ -22,13 +23,27 @@ struct FullTimeView: View {
         }
     }
 
+    private var shareData: ShareData {
+        switch model.context {
+        case .daily(let d), .archive(let d):
+            return .matchday(DayClock.number(for: d), day: d, scores: model.finished.map(\.score), run: isToday ? app.run : 0)
+        default:
+            return ShareData(title: model.title, dateLabel: DayClock.shortLabel(app.today), scores: model.finished.map(\.score), run: 0,
+                             special: model.context.isSpecial)
+        }
+    }
+    private var isNewBest: Bool {
+        guard isToday, let prev = previousBest else { return false }
+        return model.total > prev
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
                     GSLabel(isDailyLike ? L("fullTime.label", dayNumber ?? 0) : L("fullTime.labelOther", model.title), color: GS.Palette.ink)
                     Spacer()
-                    if isToday { RunChipView(days: app.run, lime: true) }
+                    if isToday { RunChipView(days: app.run, lime: true, from: max(0, app.run - 1), flipDelay: 1.6) }
                     Button(action: close) {
                         Image(systemName: "xmark").font(.system(size: 14, weight: .bold)).foregroundStyle(GS.Palette.ink)
                             .frame(width: 40, height: 40).background(.white, in: Circle())
@@ -37,11 +52,23 @@ struct FullTimeView: View {
                     .accessibilityIdentifier("fulltime.close")
                 }
                 HStack(alignment: .lastTextBaseline, spacing: 8) {
-                    CountUpText(target: model.total, font: GS.Font.display(124))
+                    FlapNumber(text: model.total.grouped, font: GS.Font.display(124), startDelay: 0.25)
                         .accessibilityIdentifier("fulltime.total")
                     Text(verbatim: "/" + model.maxTotal.grouped).font(GS.Font.display(30, .bold)).foregroundStyle(GS.Palette.mute)
+                        .riseIn(0.7)
                 }
                 .padding(.vertical, -18)
+                .overlay(alignment: .topTrailing) {
+                    if isNewBest {
+                        Text("fullTime.newBest").font(GS.Font.display(20)).textCase(.uppercase).foregroundStyle(GS.Palette.ink)
+                            .padding(.horizontal, 10).frame(height: 32)
+                            .background(GS.Palette.floodlight, in: RoundedRectangle(cornerRadius: 6))
+                            .overlay(RoundedRectangle(cornerRadius: 6).stroke(GS.Palette.ink, lineWidth: 2))
+                            .rotationEffect(.degrees(-8))
+                            .popIn(1.2, from: 1.6)
+                            .sensoryFeedback(.success, trigger: isNewBest) { _, _ in Haptics.enabled }
+                    }
+                }
                 if let best = model.finished.max(by: { $0.score < $1.score }) {
                     Text(verbatim: best.shownKm == 0 ? L("fullTime.bestSpotOn", best.answerName) : L("fullTime.best", best.answerName, best.shownKm.grouped))
                         .font(.system(size: 17, weight: .semibold)).foregroundStyle(GS.Palette.ink)
@@ -51,16 +78,8 @@ struct FullTimeView: View {
                     ForEach(Array(model.finished.enumerated()), id: \.element.id) { i, r in
                         Button { story = r } label: { ResultRow(result: r) }
                             .buttonStyle(.plain)
-                            .offset(y: appeared ? 0 : 24).opacity(appeared ? 1 : 0)
-                            .animation(.spring(response: 0.45, dampingFraction: 0.8).delay(0.25 + Double(i) * 0.07), value: appeared)
+                            .slideIn(0.55 + Double(i) * 0.07)
                     }
-                }
-                if isDailyLike {
-                    Button { share = ShareData(number: dayNumber ?? 0, scores: model.finished.map(\.score), run: isToday ? app.run : 0) } label: {
-                        Label("fullTime.share", systemImage: "square.and.arrow.up")
-                    }
-                    .buttonStyle(GSButtonStyle())
-                    .accessibilityIdentifier("fulltime.share")
                 }
                 if isToday {
                     TimelineView(.periodic(from: .now, by: 1)) { t in
@@ -77,13 +96,33 @@ struct FullTimeView: View {
             .padding(.horizontal, 16).padding(.top, 10).padding(.bottom, 24)
         }
         .background(GS.Palette.chalk.ignoresSafeArea())
+        .overlay(alignment: .top) { FloodlightSweep(duration: 2.2, delay: 0.2).frame(height: 420).allowsHitTesting(false) }
+        // Share score: always in reach, never below the fold.
+        .safeAreaInset(edge: .bottom) {
+            ShareScoreButton(data: shareData) {
+                HStack(spacing: 10) {
+                    Image(systemName: "square.and.arrow.up").font(.system(size: 20, weight: .bold))
+                    Text("fullTime.share")
+                }
+                .font(GS.Font.display(24)).tracking(1.2).textCase(.uppercase).foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 58)
+                .background(GS.Palette.turf, in: Capsule())
+                .shine(delay: 2.4, period: 3.2)
+            }
+            .accessibilityIdentifier("fulltime.share")
+            .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
+            .background(GS.Palette.chalk.opacity(0.96))
+            .riseIn(1.4)
+        }
         .onAppear {
+            if previousBest == nil {
+                previousBest = app.store.onTimeResults.filter { $0.day != app.today }.map(\.total).max() ?? 0
+            }
             appeared = true
             app.feedback.currentScreen = "fullTime"
             promptIfNeeded()
         }
         .sensoryFeedback(.success, trigger: appeared) { _, new in new && Haptics.enabled }
-        .sheet(item: $share) { ShareSheet(data: $0).presentationDetents([.large]).presentationCornerRadius(GS.Radius.sheet) }
         .sheet(item: $story) { r in
             StoryView(result: r, index: 0, count: 1, isLast: true, report: nil, next: { story = nil }, nextTitle: L("common.done"))
                 .padding(.top, -56)
@@ -96,9 +135,14 @@ struct FullTimeView: View {
     private var stampCard: some View {
         let earned = app.store.db.stamps[model.context.key.replacingOccurrences(of: "special:", with: "")] != nil
         return HStack(spacing: 14) {
-            StampBadge(earned: earned, onLight: true).frame(width: 56, height: 56)
-                .scaleEffect(appeared ? 1 : 1.6).rotationEffect(.degrees(appeared ? -8 : 0))
-                .animation(.spring(response: 0.4, dampingFraction: 0.55).delay(0.5), value: appeared)
+            // The stamp slams on: scale 1.6 → 1 with a −8° turn, a dust ring, a heavy haptic.
+            ZStack {
+                RingPulse(size: 56, color: GS.Palette.ink.opacity(0.4), delay: 0.75, scale: 1.8)
+                StampBadge(earned: earned, onLight: true).frame(width: 56, height: 56)
+                    .scaleEffect(appeared ? 1 : 1.6).rotationEffect(.degrees(appeared ? -8 : 0)).opacity(appeared ? 1 : 0)
+                    .animation(.spring(response: 0.32, dampingFraction: 0.5).delay(0.5), value: appeared)
+            }
+            .sensoryFeedback(.impact(weight: .heavy), trigger: appeared) { _, new in new && Haptics.enabled }
             VStack(alignment: .leading, spacing: 2) {
                 Text("specials.complete").font(GS.Font.display(26)).textCase(.uppercase)
                 Text("specials.stamp.earned").font(.system(size: 14)).foregroundStyle(GS.Palette.mute)
@@ -120,6 +164,30 @@ struct FullTimeView: View {
                 app.store.mutate { $0.askedReminder = true }
                 showReminder = true
             }
+        }
+    }
+}
+
+/// A number whose characters land one by one like split-flap tiles (canvas FullTime "flap"), medium haptic on the last.
+struct FlapNumber: View {
+    let text: String
+    let font: Font
+    var color: Color = GS.Palette.ink
+    var startDelay: Double = 0.2
+    var step: Double = 0.09
+    @State private var landed = false
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(text.enumerated()), id: \.offset) { i, ch in
+                Text(String(ch)).font(font).foregroundStyle(color).flapIn(startDelay + Double(i) * step)
+            }
+        }
+        .lineLimit(1).minimumScaleFactor(0.5)
+        .accessibilityElement().accessibilityLabel(Text(verbatim: text))
+        .sensoryFeedback(.impact(weight: .medium), trigger: landed) { _, new in new && Haptics.enabled }
+        .task {
+            try? await Task.sleep(for: .seconds(startDelay + Double(text.count) * step + 0.3))
+            landed = true
         }
     }
 }
@@ -173,102 +241,116 @@ struct ResultRow: View {
 
 // MARK: - 08 · Share
 
+/// What a shared score shows. No username and no place names, so it spoils nobody's game.
 struct ShareData: Identifiable {
     let id = UUID()
-    let number: Int
-    let scores: [Int]
-    let run: Int
+    var title: String              // "Matchday 15" or a Special's title
+    var dateLabel: String          // "THU 24 DEC"
+    var scores: [Int]
+    var run: Int                   // 0 = not shown
+    var special = false
     var total: Int { scores.reduce(0, +) }
-    /// Spoiler-free: no place names.
+    var maxTotal: Int { scores.count * 1000 }
+
+    static func matchday(_ number: Int, day: String, scores: [Int], run: Int) -> ShareData {
+        ShareData(title: L("round.title.matchday", number), dateLabel: DayClock.shortLabel(day), scores: scores, run: run)
+    }
+
+    /// Text that goes with the image.
     var text: String {
         let tiles = scores.map { ScoreTier(score: $0).shareGlyph }.joined()
         let runPart = run > 0 ? "  " + L("today.run", run) : ""
-        return "GeoSports Matchday \(number) · \(total.grouped)/5,000\n\(tiles)\(runPart)\ngeosports.app"
+        var lines = [L("share.challenge"), "GeoSports \(title) · \(total.grouped)/\(maxTotal.grouped)", tiles + runPart]
+        if let link = Links.appStore { lines.append(link) }
+        return lines.joined(separator: "\n")
     }
 }
 
-/// The ticket that is shared as an image (1080 × 1350 when rendered at scale 3 from 360 × 450).
+/// The shared picture: a 9:16 card (1080 × 1920 at 3×), so it fits Instagram and WhatsApp stories as it is.
 struct ShareCard: View {
     let data: ShareData
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 8) {
-                Image("mark-white").resizable().frame(width: 30, height: 30)
-                Text(verbatim: "GEOSPORTS").font(GS.Font.display(24)).foregroundStyle(.white)
+            HStack(spacing: 10) {
+                Image("mark-white").resizable().frame(width: 34, height: 34)
+                Text(verbatim: "GEOSPORTS").font(GS.Font.display(30)).tracking(1).foregroundStyle(.white)
                 Spacer()
-                Text(verbatim: "MATCHDAY \(data.number)").font(GS.Font.label).tracking(1.3).foregroundStyle(GS.Palette.floodlight)
             }
-            Spacer()
-            Text(verbatim: data.total.grouped).font(GS.Font.display(128)).foregroundStyle(.white).padding(.bottom, -22)
-            Text(verbatim: "OUT OF 5,000").font(GS.Font.label).tracking(1.3).foregroundStyle(GS.Palette.floodlight)
-            HStack(spacing: 8) { ForEach(Array(data.scores.enumerated()), id: \.offset) { _, s in TierTile(tier: ScoreTier(score: s), size: 40) } }
-                .padding(.top, 18)
-            Spacer()
-            HStack {
+            Spacer(minLength: 30)
+            Text(verbatim: "\(data.title) · \(data.dateLabel)".uppercased()).font(GS.Font.label).tracking(1.4).foregroundStyle(GS.Palette.floodlight)
+            Text(verbatim: data.total.grouped).font(GS.Font.display(150)).foregroundStyle(.white)
+                .lineLimit(1).minimumScaleFactor(0.5).padding(.vertical, -22)
+            Text(verbatim: L("share.outOf", data.maxTotal.grouped).uppercased()).font(GS.Font.label).tracking(1.4).foregroundStyle(.white.opacity(0.8))
+            HStack(spacing: 8) {
+                ForEach(Array(data.scores.prefix(10).enumerated()), id: \.offset) { _, s in TierTile(tier: ScoreTier(score: s), size: data.scores.count > 5 ? 28 : 40) }
+            }
+            .padding(.top, 22)
+            Spacer(minLength: 24)
+            HStack(alignment: .center) {
                 if data.run > 0 {
-                    Text(verbatim: L("today.run", data.run).uppercased()).font(GS.Font.display(22)).foregroundStyle(GS.Palette.ink)
-                        .padding(.horizontal, 12).frame(height: 34).background(GS.Palette.floodlight, in: Capsule())
+                    HStack(spacing: 8) {
+                        TallyMark(draw: false)
+                        Text(verbatim: L("today.run", data.run).uppercased()).font(GS.Font.display(24))
+                    }
+                    .foregroundStyle(GS.Palette.ink)
+                    .padding(.horizontal, 14).frame(height: 40).background(GS.Palette.floodlight, in: Capsule())
                 }
                 Spacer()
-                Text(verbatim: "geosports.app").font(GS.Font.data).foregroundStyle(.white.opacity(0.8))
+                CompletionStamp(text: data.special ? L("specials.complete") : L("share.stamp"))
+                    .frame(width: 104, height: 104).rotationEffect(.degrees(-10))
             }
+            Spacer(minLength: 24)
+            Text(verbatim: L("share.challenge")).font(GS.Font.display(34)).textCase(.uppercase).foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: L("share.cta")).font(.system(size: 15, weight: .semibold)).foregroundStyle(GS.Palette.floodlight).padding(.top, 8)
         }
-        .padding(26)
-        .frame(width: 360, height: 450)
+        .padding(30)
+        .frame(width: 360, height: 640)
         .background(TurfStripes())
+        .overlay { Floodlights().opacity(0.55).allowsHitTesting(false) }
+        .clipped()
     }
 }
 
-struct ShareSheet: View {
-    let data: ShareData
-    @Environment(\.dismiss) private var dismiss
-    @State private var copied = false
-
-    @MainActor private var image: Image {
-        let renderer = ImageRenderer(content: ShareCard(data: data))
-        renderer.scale = 3
-        if let ui = renderer.uiImage { return Image(uiImage: ui) }
-        return Image(systemName: "flag.fill")
+/// A round "passport" stamp with the flag and a word on a ring.
+struct CompletionStamp: View {
+    let text: String
+    var body: some View {
+        ZStack {
+            Circle().fill(GS.Palette.floodlight)
+            Circle().strokeBorder(GS.Palette.ink, style: StrokeStyle(lineWidth: 2, dash: [4, 4])).padding(5)
+            VStack(spacing: 2) {
+                Image(systemName: "flag.fill").font(.system(size: 24, weight: .bold))
+                Text(verbatim: text.uppercased()).font(GS.Font.display(15)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
+            }
+            .foregroundStyle(GS.Palette.ink).padding(14)
+        }
+        .accessibilityHidden(true)
     }
+}
+
+/// Renders the card once and hands it, with the challenge text, to the native share sheet.
+struct ShareScoreButton<Label: View>: View {
+    let data: ShareData
+    @ViewBuilder var label: () -> Label
+    @State private var image: Image?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                Text(verbatim: L("share.title", data.number)).font(GS.Font.display(30)).textCase(.uppercase)
-                Spacer()
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.system(size: 13, weight: .bold)).foregroundStyle(GS.Palette.ink)
-                        .frame(width: 36, height: 36).background(.white, in: Circle())
-                }
-                .accessibilityLabel(Text("common.close"))
-                .accessibilityIdentifier("share.close")
-            }
-            ShareCard(data: data).clipShape(RoundedRectangle(cornerRadius: 22)).scaleEffect(0.62).frame(width: 360 * 0.62, height: 450 * 0.62)
-                .rotationEffect(.degrees(-2)).frame(maxWidth: .infinity)
-                .gsFloat()
-            Text(verbatim: data.text).font(GS.Font.data).foregroundStyle(GS.Palette.ink)
-                .padding(16).frame(maxWidth: .infinity, alignment: .leading).gsCard(radius: 18)
-                .accessibilityIdentifier("share.text")
-            Text("share.note").font(.system(size: 13)).foregroundStyle(GS.Palette.mute)
-            Spacer(minLength: 0)
-            HStack(spacing: 10) {
-                Button {
-                    UIPasteboard.general.string = data.text
-                    copied = true
-                } label: {
-                    Text(verbatim: L(copied ? "share.copied" : "share.copy")).font(.system(size: 17, weight: .semibold)).foregroundStyle(GS.Palette.ink)
-                        .frame(maxWidth: .infinity, minHeight: 56).background(.white, in: Capsule()).overlay(Capsule().stroke(GS.Palette.ink, lineWidth: 1.5))
-                }
-                .accessibilityIdentifier("share.copy")
-                ShareLink(item: image, message: Text(verbatim: data.text), preview: SharePreview(Text(verbatim: L("share.title", data.number)), image: image)) {
-                    Text("share.image").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 56).background(GS.Palette.turf, in: Capsule())
-                }
+        Group {
+            if let image {
+                ShareLink(item: image, subject: Text(verbatim: "GeoSports"), message: Text(verbatim: data.text),
+                          preview: SharePreview(Text(verbatim: "GeoSports \(data.title)"), image: image)) { label() }
+            } else {
+                label().opacity(0.6)
             }
         }
-        .padding(20)
-        .background(GS.Palette.chalk)
-        .sensoryFeedback(.success, trigger: copied) { _, new in new && Haptics.enabled }
+        .task(id: data.text) { image = Self.render(data) }
+    }
+
+    @MainActor static func render(_ data: ShareData) -> Image? {
+        let renderer = ImageRenderer(content: ShareCard(data: data))
+        renderer.scale = 3
+        return renderer.uiImage.map { Image(uiImage: $0) }
     }
 }
 
@@ -283,8 +365,8 @@ struct SaveRunSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 5) {
-                ForEach(0..<5, id: \.self) { _ in Capsule().fill(GS.Palette.turf).frame(width: 5, height: 40) }
-                ForEach(0..<3, id: \.self) { _ in Capsule().fill(GS.Palette.floodlight).frame(width: 5, height: 40).padding(.leading, 2) }
+                ForEach(0..<5, id: \.self) { i in Capsule().fill(GS.Palette.turf).frame(width: 5, height: 40).popIn(0.3 + Double(i) * 0.05, from: 0.4) }
+                ForEach(0..<3, id: \.self) { i in Capsule().fill(GS.Palette.floodlight).frame(width: 5, height: 40).padding(.leading, 2).popIn(0.6 + Double(i) * 0.05, from: 0.4) }
             }
             .accessibilityHidden(true)
             Text("save.title").font(GS.Font.display(44)).textCase(.uppercase)
@@ -330,6 +412,16 @@ struct UsernameField: View {
     }
 }
 
+/// The lock-screen notification preview drops in (canvas "note": −40 pt, 0.9 → 1, 0.7 s at 0.4 s).
+private struct NoteDrop: ViewModifier {
+    @State private var on = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    func body(content: Content) -> some View {
+        content.offset(y: on || reduce ? 0 : -40).scaleEffect(on || reduce ? 1 : 0.9).opacity(on || reduce ? 1 : 0)
+            .onAppear { withAnimation(.spring(response: 0.55, dampingFraction: 0.7).delay(0.4)) { on = true } }
+    }
+}
+
 // MARK: - 16 · Daily reminder (after the third finished Matchday)
 
 struct ReminderSheet: View {
@@ -349,6 +441,7 @@ struct ReminderSheet: View {
                 }
             }
             .padding(14).gsCard(radius: 20)
+            .modifier(NoteDrop())
             Text("reminder.title").font(GS.Font.display(42)).textCase(.uppercase).padding(.top, 6)
             Text("reminder.body").font(.system(size: 16)).foregroundStyle(GS.Palette.mute)
             HStack(spacing: 8) {

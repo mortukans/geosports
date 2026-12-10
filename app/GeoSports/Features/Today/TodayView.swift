@@ -4,24 +4,23 @@ import SwiftUI
 
 struct TodayView: View {
     @Environment(AppState.self) private var app
-    @State private var share: ShareData?
     @State private var showAllSpecials = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                header
+                header.riseIn(0.15)
                 if app.store.db.run.justEnded(on: app.today) && app.todayResult == nil { runEnded }
                 if app.todayPlaces.isEmpty {
                     StateCard(title: "state.offline.title", message: "error.load", action: "common.tryAgain") { app.clockTick += 1 }
                 } else if let result = app.todayResult {
-                    fullTimeCard(result)
+                    fullTimeCard(result).riseIn(0.3)
                 } else {
-                    kickOffCard
+                    kickOffCard.riseIn(0.3)
                 }
                 SpecialsShelf(specials: app.shelf, progress: { app.progress($0) }, open: { app.openSpecial = $0 }, seeAll: { showAllSpecials = true })
                     .padding(.horizontal, -16)
-                bottomCards
+                bottomCards.riseIn(0.5)
             }
             .padding(.horizontal, 16).padding(.top, 8)
             .tabBarClearance()
@@ -29,7 +28,6 @@ struct TodayView: View {
         .background(GS.Palette.chalk)
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { app.feedback.currentScreen = "today" }
-        .sheet(item: $share) { ShareSheet(data: $0).presentationDetents([.large]).presentationCornerRadius(GS.Radius.sheet) }
         .sheet(isPresented: $showAllSpecials) { AllSpecialsView().environment(app) }
     }
 
@@ -47,6 +45,8 @@ struct TodayView: View {
             Text(verbatim: "\(app.todayNumber)")
                 .font(GS.Font.display(168)).foregroundStyle(GS.Palette.ink)
                 .minimumScaleFactor(0.5).lineLimit(1)
+                // a lime flag planted on the number (drops at 0.3 s, then flutters)
+                .overlay(alignment: .topTrailing) { MiniFlag(height: 46, delay: 0.3).offset(x: 30, y: -14) }
                 .padding(.top, -34).padding(.bottom, -30)
                 .accessibilityIdentifier("today.number")
         }
@@ -95,6 +95,7 @@ struct TodayView: View {
                 Text(verbatim: progress == 0 ? L("today.cta") : L("today.carryOn", progress + 1))
             }
             .buttonStyle(GSButtonStyle(fill: GS.Palette.floodlight, text: GS.Palette.ink))
+            .shine(delay: 1.2, period: 2.8)
             .accessibilityIdentifier("today.kickoff")
             .padding(20)
         }
@@ -128,7 +129,7 @@ struct TodayView: View {
                     }
                 }
                 Spacer()
-                Button { share = ShareData(number: result.number, scores: result.scores, run: app.run) } label: {
+                ShareScoreButton(data: .matchday(result.number, day: result.day, scores: result.scores, run: app.run)) {
                     Label("fullTime.share.short", systemImage: "square.and.arrow.up").font(GS.Font.display(20)).tracking(1)
                         .textCase(.uppercase).foregroundStyle(GS.Palette.ink)
                         .padding(.horizontal, 20).frame(height: 48).background(GS.Palette.floodlight, in: Capsule())

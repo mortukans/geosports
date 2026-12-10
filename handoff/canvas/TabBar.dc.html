@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports tab bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Tabs" style="width: 350px; height: 64px; box-sizing: border-box; padding: 6px; border-radius: 32px; background: rgba(255,255,255,.82); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border: 1px solid rgba(10,26,16,.08); box-shadow: 0 8px 28px rgba(10,26,16,.10); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<a href="{{t.href}}" aria-current="{{t.cur}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 26px; text-decoration: none; background: {{t.bg}}; color: {{t.fg}}; font-size: 11px; font-weight: 600">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+{{t.label}}
+</a>
+</sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["today","table","archive","me"],"default":"today"},"$preview":{"width":350,"height":64}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active || 'today';
+const T = [
+['today', 'Today', 'Today.dc.html', 'M6 21V3M7 3.5c4-1.5 7 1.5 12 .5-3 2.5-7 5-12 6.5'],
+['table', 'Table', 'Table.dc.html', 'M3 20h18M5 20v-6h4v6M10 20V8h4v12M15 20v-9h4v9'],
+['archive', 'Archive', 'Archive.dc.html', 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h2M14 14h2M8 17h2'],
+['me', 'Me', 'Me.dc.html', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6']
+];
+const tabs = T.map((t) => ({ label: t[1], href: t[2], icon: t[3], cur: t[0] === a ? 'page' : 'false', bg: t[0] === a ? '#E4EFE2' : 'transparent', fg: t[0] === a ? '#0C6B37' : '#55645A' }));
+return { tabs };
+}
+}
+</script>
+</body>
+</html>

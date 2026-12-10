@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports special: World Cup 2026</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes sweep{0%{clip-path:circle(0% at 55% 50%)}100%{clip-path:circle(80% at 55% 50%)}}
+@keyframes drop{0%{transform:translateY(-50px);opacity:0}60%{transform:translateY(0);opacity:1}75%{transform:scaleY(.8)}100%{transform:scaleY(1)}}
+@keyframes cloth{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-6deg) scaleX(.9)}}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3);opacity:0}}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes shine{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F3F5EE; color: #0A1A10; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 350px; background: #E1EDEF; overflow: hidden">
+<div style="position: absolute; left: 0; top: 34px; width: 390px; height: 330px; transform: scale(.88); transform-origin: 50% 0; animation: sweep 1.3s .1s cubic-bezier(.2,.8,.2,1) both">
+<img src="/_blob/2e3a1e707328505110874ff5ece6ce22" alt="" style="position: absolute; inset: 0; width: 390px; height: 330px">
+<sc-for list="{{hosts}}" as="h" hint-placeholder-count="16">
+<div aria-hidden="true" style="position: absolute; left: {{h.x}}px; top: {{h.y}}px; width: 0; height: 0">
+<span style="position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 9px; border: 2px solid #0C6B37; animation: ring .9s {{h.r}} ease-out both"></span>
+<div style="position: absolute; left: -1px; top: -{{h.h}}px; width: 24px; height: {{h.h}}px; transform-origin: 1px 100%; animation: drop .45s {{h.d}} cubic-bezier(.3,.7,.4,1) both">
+<span style="position: absolute; left: 0; top: 0; width: 2.5px; height: {{h.h}}px; border-radius: 2px; background: #0A1A10"></span>
+<svg width="{{h.w}}" height="{{h.fh}}" viewBox="0 0 40 26" style="position: absolute; left: 2px; top: 0; transform-origin: 0 50%; animation: cloth 1.3s {{h.c}} ease-in-out infinite"><path d="M0 1C12 -1 20 5 38 4C26 9 14 14 0 22Z" fill="{{h.fill}}" stroke="#0A1A10" stroke-width="3"></path></svg>
+</div>
+</div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 110px; background: linear-gradient(180deg, #E1EDEF 40%, rgba(225,237,239,0))"></div>
+<a href="Today.dc.html" aria-label="Back" style="position: absolute; left: 20px; top: 60px; width: 36px; height: 36px; border-radius: 18px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="16" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="#0A1A10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<span style="position: absolute; left: 66px; top: 67px; height: 22px; padding: 0 9px; border-radius: 11px; background: #D7FF3F; font: 700 11px/22px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em">SPECIAL · FREE</span>
+<div style="position: absolute; right: 16px; top: 52px; width: 70px; height: 70px; animation: spin 22s linear infinite" aria-hidden="true">
+<svg width="70" height="70" viewBox="0 0 70 70"><defs><path id="sc" d="M35 35m-26 0a26 26 0 1 1 52 0a26 26 0 1 1-52 0"></path></defs><circle cx="35" cy="35" r="33" fill="none" stroke="rgba(10,26,16,.4)" stroke-width="1.5" stroke-dasharray="3 4"></circle><text font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" letter-spacing="1.6" fill="rgba(10,26,16,.6)"><textPath href="#sc">WORLD CUP 2026 · GEOSPORTS STAMP ·</textPath></text></svg>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 322px; bottom: 0; border-radius: 30px 30px 0 0; background: #F3F5EE; padding: 24px 20px 0; box-sizing: border-box; animation: up .55s .35s cubic-bezier(.2,.8,.2,1) both">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #0C6B37">FOOTBALL · JUNE–JULY 2026</div>
+<h1 style="margin: 6px 0 0; font: 900 52px/.88 'Big Shoulders Display', Impact, sans-serif; animation: wipe .5s .7s cubic-bezier(.2,.8,.2,1) both">WORLD CUP 2026</h1>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.42; color: #55645A">Canada, Mexico and the USA hosted the first 48-team World Cup across 16 cities. Find the 8 places that made the summer.</p>
+<div style="display: flex; gap: 14px; margin-top: 12px; font: 700 12px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em"><span>8 CLUES</span><span style="color: #0C6B37">8,000 POINTS</span><span>1 STAMP</span></div>
+<div style="margin-top: 14px; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border-top: {{r.bt}}; animation: rise .35s {{r.d}} both">
+<span style="width: 26px; height: 26px; border-radius: 7px; background: #0A1A10; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 900 17px 'Big Shoulders Display', Impact, sans-serif">{{r.n}}</span>
+<span style="flex: 1; font-size: 15px; font-weight: 600">{{r.t}}</span>
+<span style="font: 700 12px 'JetBrains Mono', ui-monospace, monospace; color: #55645A">{{r.s}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 30px; animation: rise .4s .9s both">
+<a href="Round.dc.html" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 29px; background: #0C6B37; color: #FFFFFF; font: 900 25px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .05em; text-decoration: none"><span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 60px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.35), rgba(255,255,255,0)); animation: shine 2.8s 1.6s ease-in-out infinite"></span>PLAY THE SPECIAL</a>
+<div style="text-align: center; font-size: 12.5px; color: #55645A; margin-top: 8px">Free for everyone. Never changes your run or today's table.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const H = {"NYNJ": [361.1, 128.9], "MEX": [139.6, 318.8], "TOR": [336.9, 106.1], "VAN": [99.4, 62.1], "LA": [53.6, 186.9], "MIA": [282.7, 257.7], "SEA": [94.4, 74.9], "DAL": [188.3, 197.3], "GDL": [112.7, 306.0], "MTY": [146.7, 260.3], "ATL": [274.4, 188.5], "BOS": [382.4, 118.5], "HOU": [190.1, 224.3], "KC": [226.7, 143.5], "PHI": [351.5, 136.5], "SF": [44.8, 157.4]};
+const order = ['MEX', 'TOR', 'LA', 'SEA', 'VAN', 'SF', 'GDL', 'MTY', 'DAL', 'HOU', 'KC', 'ATL', 'MIA', 'BOS', 'PHI', 'NYNJ'];
+const hosts = order.map((k, i) => {
+const big = k === 'NYNJ' || k === 'MEX';
+const p = H[k];
+return { x: p[0], y: p[1] - 70 + 70, h: big ? 30 : 20, w: big ? 22 : 15, fh: big ? 15 : 10, fill: big ? '#D7FF3F' : '#FFFFFF', d: (1 + i * 0.09).toFixed(2) + 's', r: (1.2 + i * 0.09).toFixed(2) + 's', c: (1.6 + i * 0.09).toFixed(2) + 's' };
+});
+const rows = [
+{ n: '1', t: 'Opening night', s: '?' },
+{ n: '2', t: 'Canada kicks off at home', s: '?' },
+{ n: '+', t: 'Five more host cities', s: '3–7' },
+{ n: '8', t: 'Final night', s: '?' }
+].slice(0, 4).map((r, i) => ({ ...r, bt: i ? '1px solid #EDF1E9' : '0', d: (0.8 + i * 0.08).toFixed(2) + 's' }));
+return { hosts, rows };
+}
+}
+</script>
+</body>
+</html>

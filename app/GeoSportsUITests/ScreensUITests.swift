@@ -59,12 +59,12 @@ final class ScreensUITests: XCTestCase {
         Shot.save(app, "02_today_first_day")
     }
 
-    // MARK: 02–08 — the daily game, played through
+    // MARK: 02–08 — the daily game, played through: Next on some clues, Read the story on others
 
     func test02_PlayAMatchday() {
         let app = launch()
         XCTAssertTrue(app.buttons["today.kickoff"].waitForExistence(timeout: 20))
-        settle(1.5)
+        settle(1.8)
         Shot.save(app, "02_today")
         app.swipeUp(); settle(1.0)
         Shot.save(app, "02_today_scrolled")
@@ -82,32 +82,41 @@ final class ScreensUITests: XCTestCase {
             settle(1.0)
             if i == 0 { Shot.save(app, "04_flag_planted") }
             app.buttons["round.lockIn"].tap()
-            XCTAssertTrue(app.buttons["round.readStory"].waitForExistence(timeout: 8), "clue \(i + 1): the reveal sheet")
+            XCTAssertTrue(app.buttons["round.next"].waitForExistence(timeout: 8), "clue \(i + 1): the reveal sheet with Next")
+            XCTAssertTrue(app.buttons["round.readStory"].exists, "clue \(i + 1): Read the story beside Next")
             settle(3.2)
-            if i == 0 { Shot.save(app, "05_reveal") }
-            if i == 3 { Shot.save(app, "05_reveal_clue4") }
-            app.buttons["round.readStory"].tap()
-            XCTAssertTrue(app.buttons["story.next"].waitForExistence(timeout: 6))
-            settle(1.0)
-            if i == 0 { Shot.save(app, "06_story") }
-            app.buttons["story.next"].tap()
+            if i == 0 { Shot.save(app, "05_reveal_next_and_story") }
+            if i == 4 { Shot.save(app, "05_reveal_last_clue") }
+            if i % 2 == 0 {
+                // the fast path: straight on, no story; a double tap must still move only one clue
+                app.buttons["round.next"].doubleTap()
+            } else {
+                app.buttons["round.readStory"].tap()
+                XCTAssertTrue(app.buttons["story.next"].waitForExistence(timeout: 6))
+                settle(1.0)
+                if i == 1 { Shot.save(app, "06_story") }
+                app.buttons["story.next"].tap()
+            }
             settle(1.8)
-            if i == 0 { Shot.save(app, "03a_clue2_aiming") }
+            if i == 0 {
+                Shot.save(app, "03a_clue2_after_next")
+                XCTAssertTrue(app.staticTexts["2/5"].exists, "one tap on Next = one clue on")
+            }
         }
         XCTAssertTrue(app.buttons["fulltime.share"].waitForExistence(timeout: 8), "Full time after five clues")
+        settle(1.0)
+        Shot.save(app, "07_full_time_motion_mid")
         settle(2.0)
         Shot.save(app, "07_full_time")
         app.buttons["fulltime.share"].tap()
-        XCTAssertTrue(app.buttons["share.copy"].waitForExistence(timeout: 6))
-        settle(1.2)
-        Shot.save(app, "08_share")
-        app.buttons["share.copy"].tap()
-        tap(app.buttons["share.close"]); settle(1.0)
-        tap(app.buttons["fulltime.close"])
-        XCTAssertTrue(app.buttons["today.share"].waitForExistence(timeout: 8),
-                      "Today shows the Full time card after playing")
-        settle(1.2)
-        Shot.save(app, "02_today_after_full_time")
+        settle(3.0)
+        Shot.save(app, "08_share_sheet_native")
+    }
+
+    func test02c_ShareCard() {
+        let app = launch(["-open", "sharecard"])
+        settle(3.0)
+        Shot.save(app, "08_share_card_image")
     }
 
     // MARK: 02b — Specials
@@ -143,6 +152,9 @@ final class ScreensUITests: XCTestCase {
 
         tap(app.buttons["tab.archive"]); settle(1.0)
         Shot.save(app, "11_archive")
+        app.swipeUp(); settle(0.8)
+        Shot.save(app, "11_archive_extra_time")
+        app.swipeDown(); settle(0.6)
         tap(app.buttons["archive.random"]); settle(1.5)
         Shot.save(app, "12_season_ticket")
         tap(app.buttons["paywall.close"]); settle(1.0)
@@ -178,7 +190,7 @@ final class ScreensUITests: XCTestCase {
         app.swipeUp(); settle(0.6)
         tap(app.buttons["fb.send"])
         XCTAssertTrue(app.buttons["fb.done"].waitForExistence(timeout: 8), "the Sent screen with a ticket")
-        settle(1.5)
+        settle(2.0)
         Shot.save(app, "14d_feedback_sent")
         app.terminate()
 

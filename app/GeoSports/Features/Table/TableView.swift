@@ -104,6 +104,7 @@ struct TableView: View {
                     GSLabel(text: "table.pts", color: GS.Palette.mute).frame(width: 80, alignment: .trailing)
                 }
                 .padding(.horizontal, 14).frame(height: 38)
+                .riseIn(0.05, distance: 10, duration: 0.35)
                 Divider()
                 HStack {
                     Text(verbatim: "1").font(GS.Font.display(24)).frame(width: 44, alignment: .leading)
@@ -115,9 +116,11 @@ struct TableView: View {
                 }
                 .foregroundStyle(GS.Palette.ink)
                 .padding(.horizontal, 14).frame(height: 56)
-                .background(GS.Palette.floodlight.opacity(0.28))
+                .background(YourRowPulse())
                 .overlay(alignment: .leading) { Rectangle().fill(GS.Palette.floodlight).frame(width: 4) }
                 .accessibilityElement(children: .combine)
+                .riseIn(0.08, distance: 10, duration: 0.35)
+                .id("\(scope)-\(period)")
             }
             .gsCard()
             .clipShape(RoundedRectangle(cornerRadius: GS.Radius.card))
@@ -136,6 +139,20 @@ struct TableView: View {
         }
         .padding(24).frame(maxWidth: .infinity)
         .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: GS.Radius.card))
+    }
+}
+
+/// Your row's lime fill, which pulses once when the table appears or the period changes.
+private struct YourRowPulse: View {
+    @State private var flash = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    var body: some View {
+        GS.Palette.floodlight.opacity(flash ? 0.75 : 0.28)
+            .onAppear {
+                guard !reduce else { return }
+                withAnimation(.easeOut(duration: 0.3).delay(0.35)) { flash = true }
+                withAnimation(.easeInOut(duration: 0.6).delay(0.7)) { flash = false }
+            }
     }
 }
 

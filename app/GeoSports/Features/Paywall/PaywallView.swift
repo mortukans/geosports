@@ -17,6 +17,7 @@ struct PaywallView: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             TurfStripes().ignoresSafeArea()
+            FloodlightSweep(duration: 2.4, delay: 0.1, from: 30, to: -14, endOpacity: 0.35, tint: .white)
             Image("land-white").resizable().scaledToFit().opacity(0.07).padding(.top, 60).frame(maxHeight: .infinity, alignment: .top)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 14) {
@@ -30,7 +31,7 @@ struct PaywallView: View {
                 }
                 .accessibilityElement(children: .combine)
                 VStack(alignment: .leading, spacing: 10) {
-                    benefit("paywall.b1"); benefit("paywall.b2"); benefit("paywall.b3")
+                    benefit("paywall.b1").riseIn(0.3, distance: 16); benefit("paywall.b2").riseIn(0.5, distance: 16); benefit("paywall.b3").riseIn(0.7, distance: 16)
                 }
                 Spacer(minLength: 8)
                 planCard(isYearly: true)
@@ -132,4 +133,6 @@ struct PaywallView: View {
 enum Links {
     static let terms = "https://mortukans.github.io/geosports/terms.html"
     static let privacy = "https://mortukans.github.io/geosports/privacy.html"
+    /// The public App Store link. Nil until the app is live: a shared score never carries a link that doesn't work.
+    static let appStore: String? = nil
 }

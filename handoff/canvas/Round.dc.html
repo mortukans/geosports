@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoSports round</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0C6B37}
+@keyframes drop{0%{transform:translateY(-110px) scale(1.2);opacity:0}55%{transform:translateY(0) scale(1);opacity:1}70%{transform:scaleY(.84)}86%{transform:scaleY(1.05)}100%{transform:scaleY(1)}}
+@keyframes cloth{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-6deg) scaleX(.9)}}
+@keyframes ring{0%{transform:scale(.15);opacity:.95}100%{transform:scale(3.4);opacity:0}}
+@keyframes spot{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes chalk{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes up{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes flap{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.lb{position:absolute;white-space:nowrap;pointer-events:none}
+.lb i{display:none}
+.lb.country{transform:translate(-50%,-50%);font-size:10.5px;font-weight:700;letter-spacing:.09em;color:#4E6656;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+.lb.country.big{font-size:12px;color:#3F5848}
+.lb.state{transform:translate(-50%,-50%);font-size:9px;font-weight:600;letter-spacing:.08em;color:#7C9283;text-shadow:0 0 3px #fff,0 0 2px #fff}
+.lb.sea{transform:translate(-50%,-50%);font-size:11px;font-style:italic;font-weight:500;letter-spacing:.04em;color:#6E9AA3}
+.lb.city{font-size:12px;font-weight:600;color:#0A1A10;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+.lb.city i{display:block;position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #0A1A10;box-sizing:border-box}
+.lb.city.t1{font-size:13px;font-weight:700}
+.lb.city span{position:absolute;top:-9px}
+.lb.city.r span{left:8px}.lb.city.l span{right:8px}.lb.city.a span{left:0;transform:translateX(-50%);top:-25px}.lb.city.b span{left:0;transform:translateX(-50%);top:12px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background-color: #E1EDEF; color: #0A1A10; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif">
+
+<div onClick="{{tapMap}}" style="position: absolute; inset: 0; cursor: crosshair" aria-label="Map. Tap to plant your flag.">
+<div style="position: absolute; left: 0; top: 0; width: 1000px; height: 487px; transform-origin: 0 0; transform: {{layer}}; transition: {{trans}}">
+<img src="/_blob/700b0f6e15a07a6b392a0157896cb593" alt="" style="position: absolute; left: 0; top: 0; width: 1000px; height: 487px; pointer-events: none; opacity: {{wOp}}; transition: opacity .45s .55s">
+<img src="/_blob/7f60f51109f8fadb5bf44ccd30308f08" alt="" style="position: absolute; left: 0; top: 0; width: 1000px; height: 487px; pointer-events: none; opacity: {{rOp}}; transition: opacity .45s .55s">
+<img src="/_blob/7d2770d560623fdac4e42f096439f239" alt="" style="position: absolute; left: 0; top: 0; width: 1000px; height: 487px; pointer-events: none; opacity: {{dOp}}; transition: opacity .45s .55s">
+</div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: {{labOp}}; transition: opacity .35s">
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="12">
+<div style="{{l.st}}"><i style="{{l.is}}"></i><span style="{{l.ss}}">{{l.n}}</span></div>
+</sc-for>
+</div>
+
+<sc-if value="{{showLine}}" hint-placeholder-val="{{ false }}">
+<svg width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: 0; pointer-events: none" aria-hidden="true">
+<line x1="{{fx}}" y1="{{fy}}" x2="{{ax}}" y2="{{ay}}" stroke="#0A1A10" stroke-width="3" stroke-linecap="round" stroke-dasharray="900" style="animation: chalk .6s ease-out both"></line>
+</svg>
+<div style="position: absolute; left: {{mx}}px; top: {{my}}px; transform: translate(-50%, -150%); background: #0A1A10; color: #FFFFFF; border-radius: 8px; padding: 4px 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; white-space: nowrap; animation: wipe .35s .5s both; pointer-events: none">{{kmTag}}</div>
+<sc-for list="{{friends}}" as="f" hint-placeholder-count="2">
+<div style="position: absolute; left: {{f.x}}px; top: {{f.y}}px; width: 0; height: 0; pointer-events: none; animation: rise .4s {{f.d}} both">
+<div style="position: absolute; left: -1px; top: -26px; width: 2px; height: 26px; background: #0A1A10"></div>
+<div style="position: absolute; left: 1px; top: -27px; height: 14px; padding: 0 5px 0 4px; background: #FFFFFF; border: 1.5px solid #0A1A10; border-radius: 0 4px 4px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9px; font-weight: 700; line-height: 12px">{{f.i}}</div>
+</div>
+</sc-for>
+<div style="position: absolute; left: {{ax}}px; top: {{ay}}px; width: 0; height: 0; pointer-events: none">
+<div style="position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 3px solid #0A1A10; box-sizing: border-box; animation: spot .45s cubic-bezier(.3,1.4,.5,1) both"></div>
+<div style="position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #0C6B37; animation: spot .45s .1s both"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasFlag}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: {{fx}}px; top: {{fy}}px; width: 0; height: 0; pointer-events: none; transition: {{flagTrans}}">
+<div style="position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid #0C6B37; animation: ring 1s .25s ease-out both"></div>
+<div style="position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid #0C6B37; animation: ring 1s .45s ease-out both"></div>
+<div style="position: absolute; left: -2px; top: -46px; width: 44px; height: 48px; transform-origin: 2px 46px; animation: drop .6s cubic-bezier(.3,.7,.4,1) both">
+<div style="position: absolute; left: 0; top: 0; width: 4px; height: 46px; border-radius: 2px; background: #0A1A10"></div>
+<svg width="32" height="22" viewBox="0 0 40 26" style="position: absolute; left: 3px; top: 0; transform-origin: 0 50%; animation: cloth 1.2s .6s ease-in-out infinite" aria-hidden="true"><path d="M0 1C12 -1 20 5 38 4C26 9 14 14 0 22Z" fill="#D7FF3F" stroke="#0A1A10" stroke-width="2.2" stroke-linejoin="round"></path></svg>
+<div style="position: absolute; left: -4px; top: 40px; width: 12px; height: 12px; border-radius: 50%; background: #D7FF3F; border: 2.5px solid #0A1A10; box-sizing: border-box"></div>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 56px; display: flex; align-items: center; gap: 12px">
+<a href="Today.dc.html" aria-label="Leave the round" style="width: 44px; height: 44px; flex: none; border-radius: 22px; background: rgba(255,255,255,.88); border: 1px solid rgba(10,26,16,.08); display: flex; align-items: center; justify-content: center; color: #0A1A10"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></a>
+<div style="flex: 1; display: flex; gap: 5px" role="img" aria-label="{{progressLabel}}">
+<sc-for list="{{segs}}" as="g" hint-placeholder-count="5"><div style="flex: 1; height: 6px; border-radius: 3px; background: {{g.c}}"></div></sc-for>
+</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; width: 44px; text-align: right">{{n}}/5</div>
+</div>
+
+<sc-if value="{{showClue}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 16px; right: 16px; top: 112px; background: #FFFFFF; border-radius: 24px; padding: 16px 18px 18px; box-shadow: 0 10px 30px rgba(10,26,16,.10); border: 1px solid rgba(10,26,16,.06)">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0C6B37">CLUE {{n}} OF 5 · {{cat}}</div>
+<p style="margin: 8px 0 0; font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em">{{clue}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isAim}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 0 20px; height: 52px; border-radius: 26px; background: rgba(10,26,16,.88); color: #FFFFFF; font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none">
+<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M3 19V2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><path d="M4 2c4-1 7 2 12 1.5-4 2-8 4-12 6.5z" fill="#D7FF3F"></path></svg>
+Tap the map to plant your flag
+</div>
+</sc-if>
+
+<sc-if value="{{isPlanted}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 16px; right: 16px; bottom: 32px; background: #FFFFFF; border-radius: 28px; padding: 16px; box-shadow: 0 10px 30px rgba(10,26,16,.12); animation: rise .35s both">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700">{{coords}}</span>
+<span style="font-size: 13px; color: #55645A">Tap again to move it</span>
+</div>
+<button onClick="{{lock}}" style="width: 100%; height: 58px; margin-top: 12px; border: 0; border-radius: 29px; background: #0C6B37; color: #FFFFFF; font: 900 24px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .04em; cursor: pointer">LOCK IT IN</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRevealed}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 22px 22px 34px; box-shadow: 0 -10px 30px rgba(10,26,16,.10); animation: up .45s cubic-bezier(.2,.9,.3,1) both">
+<div style="display: flex; align-items: stretch; height: 34px; animation: wipe .45s .15s cubic-bezier(.2,.8,.2,1) both">
+<div style="display: flex; align-items: center; padding: 0 18px 0 12px; background: {{tierBg}}; color: {{tierFg}}; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); font: 900 20px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .04em">{{tier}}</div>
+<div style="display: flex; align-items: center; margin-left: -12px; padding: 0 14px 0 24px; background: #0A1A10; color: #FFFFFF; clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700">{{kmOff}}</div>
+</div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 14px">
+<div style="display: flex; gap: 4px; perspective: 300px" role="img" aria-label="{{scoreLabel}}">
+<sc-for list="{{digits}}" as="d" hint-placeholder-count="3">
+<div style="width: 58px; height: 84px; border-radius: 10px; background: #0A1A10; color: #FFFFFF; font: 900 84px/84px 'Big Shoulders Display', Impact, sans-serif; text-align: center; position: relative; overflow: hidden"><div style="{{d.anim}}">{{d.n}}</div><div style="position: absolute; left: 0; right: 0; top: 41px; height: 2px; background: #000000"></div></div>
+</sc-for>
+</div>
+<div style="text-align: right; padding-bottom: 4px">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #55645A">THE ANSWER</div>
+<div style="font-size: 17px; font-weight: 700; margin-top: 2px">{{place}}</div>
+<div style="font-size: 14px; color: #55645A">{{country}}</div>
+</div>
+</div>
+<p style="margin: 14px 0 0; font-size: 17px; font-weight: 600">{{quip}}</p>
+<button onClick="{{toStory}}" style="width: 100%; height: 58px; margin-top: 16px; border: 0; border-radius: 29px; background: #0C6B37; color: #FFFFFF; font: 900 24px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .04em; cursor: pointer">READ THE STORY</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isStory}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 108px; bottom: 0; background: #FFFFFF; border-radius: 32px 32px 0 0; box-shadow: 0 -10px 30px rgba(10,26,16,.10); overflow: hidden; display: flex; flex-direction: column; animation: up .5s cubic-bezier(.2,.9,.3,1) both">
+<div style="position: relative; height: 150px; flex: none; background: #0C6B37 repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 28px, rgba(255,255,255,.05) 28px 56px); color: #FFFFFF; padding: 20px 22px; box-sizing: border-box; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -6px; bottom: -34px; font: 900 150px/1 'Big Shoulders Display', Impact, sans-serif; color: transparent; -webkit-text-stroke: 2px rgba(215,255,63,.55)">{{year}}</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #D7FF3F">THE STORY · {{cat}}</div>
+<div style="font-size: 15px; font-weight: 600; margin-top: 8px; max-width: 220px">{{venue}}</div>
+<div style="position: absolute; left: 22px; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; background: #D7FF3F; color: #0A1A10; border-radius: 999px; padding: 4px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700">+{{score}} · {{tier}}</div>
+</div>
+<div style="padding: 20px 22px 0; flex: 1">
+<h2 style="margin: 0; font: 900 36px/1 'Big Shoulders Display', Impact, sans-serif">{{title}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.5">{{story}}</p>
+<div style="display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px">
+<a href="{{srcUrl}}" style="color: #0C6B37; font-weight: 600; text-decoration: none">Source: {{src}} ↗</a>
+<span style="color: #55645A">Report this question</span>
+</div>
+</div>
+<div style="padding: 0 22px 34px">
+<sc-if value="{{more}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" style="width: 100%; height: 58px; border: 0; border-radius: 29px; background: #0C6B37; color: #FFFFFF; font: 900 24px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .04em; cursor: pointer">NEXT CLUE</button>
+</sc-if>
+<sc-if value="{{last}}" hint-placeholder-val="{{ false }}">
+<a href="FullTime.dc.html" style="display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 29px; background: #D7FF3F; color: #0A1A10; font: 900 24px 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .04em; text-decoration: none">SEE FULL TIME</a>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["play","aim","planted","revealed","story"],"default":"play"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+ee(lon, lat) {
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, S = 181.80261916101563;
+const l = lon * Math.PI / 180, t = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 * t2 * t2;
+const x = l * Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)));
+const y = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2));
+return [500 + S * x, 243.5 - S * y];
+}
+inv(X, Y) {
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, S = 181.80261916101563;
+const x = (X - 500) / S, y = (243.5 - Y) / S;
+let t = y;
+for (let i = 0; i < 14; i++) { const t2 = t * t, t6 = t2 * t2 * t2; const f = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2)) - y; const fp = A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2); t -= f / fp; }
+const t2 = t * t, t6 = t2 * t2 * t2;
+const lat = Math.asin(Math.max(-1, Math.min(1, Math.sin(t) / M))) * 180 / Math.PI;
+const lon = x * M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)) / Math.cos(t) * 180 / Math.PI;
+return [Math.max(-180, Math.min(180, lon)), lat];
+}
+km(a, b) {
+const R = 6371, r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
+const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2;
+return 2 * R * Math.asin(Math.sqrt(h));
+}
+clues() {
+return [
+{ cat: 'FOOTBALL', clue: 'The first World Cup final was played in this city in 1930.', at: [-56.1645, -34.9011], r: 10, src: 'FIFA', url: 'https://www.fifa.com', place: 'Montevideo', country: 'Uruguay', year: '1930', venue: 'Estadio Centenario, Montevideo', title: 'The stadium that wasn’t ready', story: 'Uruguay promised FIFA a new stadium for the first World Cup, then rain slowed the build. Estadio Centenario opened on 18 July 1930, five days after the tournament had started. On 30 July, Uruguay came back from 2–1 down at half-time to beat Argentina 4–2 there and become the first world champions.' },
+{ cat: 'ATHLETICS', clue: 'A messenger’s legendary run from this battlefield gave the longest Olympic race its name.', at: [23.97, 38.15], r: 10, src: 'Britannica', url: 'https://www.britannica.com', place: 'Marathon', country: 'Greece', year: '490', venue: 'The plain of Marathon, Attica', title: 'The run that may never have happened', story: 'The famous run to Athens was written down centuries after the battle. Herodotus, the closest source, has the messenger Pheidippides running to Sparta instead, about 240 km. The story was strong enough for the first modern Olympics in 1896 to create the marathon, and a Greek water carrier, Spyridon Louis, won it.' },
+{ cat: 'BOXING', clue: 'Ali beat Foreman here in 1974 in the “Rumble in the Jungle”.', at: [15.27, -4.44], r: 15, src: 'BBC Sport', url: 'https://www.bbc.co.uk/sport', place: 'Kinshasa', country: 'DR Congo', year: '1974', venue: 'Stade du 20 Mai, Kinshasa', title: 'Rope-a-dope at 4 a.m.', story: 'The fight began at about four in the morning local time so it could go out live in American prime time. Muhammad Ali spent round after round leaning on the ropes, letting George Foreman punch himself tired, then knocked him out in the eighth to win back the heavyweight title.' },
+{ cat: 'OLYMPICS', clue: 'The highest city ever to host the Summer Olympics, in 1968.', at: [-99.13, 19.43], r: 20, src: 'Olympics.com', url: 'https://www.olympics.com', place: 'Mexico City', country: 'Mexico', year: '1968', venue: 'Estadio Olímpico Universitario', title: 'The jump that broke the air', story: 'At 2,240 metres the thin air helped sprinters and jumpers. Bob Beamon flew 8.90 metres in the long jump, adding 55 centimetres to the world record in a single leap. It stood for almost 23 years, until Mike Powell beat it in Tokyo in 1991.' },
+{ cat: 'TENNIS', clue: 'The oldest tennis tournament in the world has been played in this London district since 1877.', at: [-0.2064, 51.4214], r: 10, src: 'Wimbledon.com', url: 'https://www.wimbledon.com', place: 'Wimbledon', country: 'London, UK', year: '1877', venue: 'All England Club, Wimbledon', title: 'Started to pay for a roller', story: 'The All England Croquet Club held its first lawn tennis championship in 1877 to raise money for a pony-drawn roller for its lawns. Around 200 spectators paid a shilling each to watch Spencer Gore win the final.' }
+];
+}
+fit(g, a) {
+const G = this.ee(g[0], g[1]), A = this.ee(a[0], a[1]);
+const bw = Math.abs(G[0] - A[0]), bh = Math.abs(G[1] - A[1]);
+const inPlata = (p) => p[0] > -66 && p[0] < -48 && p[1] < -26 && p[1] > -40;
+const cap = inPlata(g) && inPlata(a) ? 16 : 2.4;
+const s = Math.max(0.55, Math.min(cap, 300 / Math.max(bw, 1), 230 / Math.max(bh, 1)));
+const cx = (G[0] + A[0]) / 2, cy = (G[1] + A[1]) / 2;
+return { s, tx: 195 - s * cx, ty: 392 - s * cy, plata: inPlata(g) && inPlata(a) && s >= 4 };
+}
+home() { const c = this.ee(-35, 8); return { s: 1, tx: 195 - c[0], ty: 470 - c[1], plata: false }; }
+score(g, c) { const d = this.km(g, c.at); const shown = Math.max(0, d - c.r); return { km: Math.round(shown), pts: d <= c.r ? 1000 : Math.round(1000 * Math.exp(-shown / 2000)) }; }
+tierOf(p) {
+if (p >= 950) return ['TOP BINS', '#F5B400', '#0A1A10'];
+if (p >= 700) return ['ON TARGET', '#1E9A52', '#FFFFFF'];
+if (p >= 400) return ['OFF THE POST', '#D7FF3F', '#0A1A10'];
+if (p >= 150) return ['WIDE', '#FF8A3D', '#0A1A10'];
+return ['ROW Z', '#E5484D', '#FFFFFF'];
+}
+quip(p, km) {
+if (km < 300 && p >= 700 && p < 950) return 'Right river, wrong bank.';
+if (p >= 950) return 'Pin-point. Take a bow.';
+if (p >= 700) return 'Close enough to hear the crowd.';
+if (p >= 400) return 'Right part of the world, wrong city.';
+if (p >= 150) return 'Same planet, different sport.';
+return 'Into the stands. It happens to everyone.';
+}
+labelData() { if (!this._L) this._L = {"countries":[{"n":"Russia","x":654.9,"y":54.4,"w":712.2,"h":87},{"n":"Antarctica","x":567.1,"y":472.3,"w":607,"h":34},{"n":"Canada","x":287.8,"y":62.6,"w":167.1,"h":77},{"n":"United States","x":259.5,"y":111.9,"w":145.3,"h":78.4},{"n":"China","x":755.8,"y":116.3,"w":134.3,"h":107.3},{"n":"Brazil","x":356.4,"y":282.1,"w":106.7,"h":139.8},{"n":"Australia","x":849.2,"y":334.7,"w":110.5,"h":98.8},{"n":"India","x":708.9,"y":161.3,"w":72.7,"h":96.5},{"n":"Argentina","x":338.4,"y":365.8,"w":40.4,"h":98.6},{"n":"Kazakhstan","x":654,"y":78.4,"w":92.4,"h":43.3},{"n":"DR Congo","x":564.5,"y":254,"w":52.2,"h":68.9},{"n":"Algeria","x":506.8,"y":142.8,"w":53.9,"h":62.2},{"n":"Greenland","x":424.7,"y":20.2,"w":105.6,"h":39.9},{"n":"Mexico","x":232.3,"y":157.4,"w":67.5,"h":63.7},{"n":"Saudi Arabia","x":616.8,"y":156.5,"w":57.5,"h":55.1},{"n":"Indonesia","x":811.6,"y":244.2,"w":27.5,"h":31.4},{"n":"Sudan","x":580.2,"y":185.3,"w":44.1,"h":48.8},{"n":"Libya","x":546.7,"y":146.3,"w":42.5,"h":47.5},{"n":"Iran","x":637.4,"y":127.5,"w":56.8,"h":49.2},{"n":"Mongolia","x":738.4,"y":82,"w":78.1,"h":31.3},{"n":"Peru","x":298.1,"y":276.9,"w":37.4,"h":66.8},{"n":"Chad","x":550,"y":187.7,"w":28.2,"h":57.6},{"n":"Mali","x":490.4,"y":180.4,"w":44.4,"h":53.3},{"n":"Angola","x":547.4,"y":288.6,"w":33.7,"h":44.2},{"n":"South Africa","x":564.6,"y":347.5,"w":42.9,"h":43.4},{"n":"Niger","x":525,"y":180.1,"w":41.9,"h":42.4},{"n":"Colombia","x":300.6,"y":229.2,"w":33.2,"h":61.2},{"n":"Ethiopia","x":607.6,"y":211.9,"w":40.8,"h":41.7},{"n":"Bolivia","x":326.8,"y":304.4,"w":35.2,"h":47.5},{"n":"Mauritania","x":472.5,"y":170,"w":32.6,"h":44.5},{"n":"Egypt","x":577.5,"y":148.1,"w":34.2,"h":33.5},{"n":"Tanzania","x":594.8,"y":266.5,"w":29.7,"h":39.3},{"n":"Venezuela","x":319.8,"y":217.4,"w":36.6,"h":42.1},{"n":"Nigeria","x":521.9,"y":208.3,"w":32.3,"h":35.1},{"n":"Pakistan","x":677,"y":136.4,"w":36.4,"h":45.1},{"n":"Namibia","x":545.3,"y":323.6,"w":36.1,"h":42.2},{"n":"Mozambique","x":595.1,"y":306.2,"w":28.8,"h":58.6},{"n":"Turkey","x":586.3,"y":106,"w":46.9,"h":20},{"n":"Zambia","x":575,"y":292.7,"w":32.3,"h":35.7},{"n":"Chile","x":323.5,"y":364.8,"w":36.5,"h":118.1},{"n":"Myanmar","x":755,"y":166.7,"w":25.8,"h":65.9},{"n":"Somalia","x":624.9,"y":221.3,"w":27.5,"h":50.2},{"n":"Afghanistan","x":665.5,"y":123,"w":32.9,"h":30.2},{"n":"France","x":505.7,"y":82.5,"w":29.4,"h":26.1},{"n":"South Sudan","x":582.4,"y":216.7,"w":30.5,"h":32},{"n":"Central African Republic","x":555.8,"y":219.4,"w":35.4,"h":32},{"n":"Ukraine","x":571.5,"y":75.4,"w":40.9,"h":23.3},{"n":"Kenya","x":603.3,"y":241.3,"w":21.7,"h":37.5},{"n":"Madagascar","x":624.2,"y":313.9,"w":21.6,"h":48.2},{"n":"Botswana","x":562.8,"y":324,"w":25.2,"h":32},{"n":"Thailand","x":771.3,"y":188.3,"w":24.4,"h":53.6},{"n":"Spain","x":491.4,"y":101.6,"w":29.8,"h":24.6},{"n":"Turkmenistan","x":644.8,"y":105.6,"w":38,"h":24.4},{"n":"Cameroon","x":534.7,"y":222.6,"w":20.9,"h":41.8},{"n":"Papua New Guinea","x":893,"y":267.8,"w":26.2,"h":29.5},{"n":"Yemen","x":627.5,"y":185.3,"w":27.5,"h":23.1},{"n":"Uzbekistan","x":651.5,"y":97.3,"w":45.1,"h":26.4},{"n":"Sweden","x":533,"y":40.2,"w":23.7,"h":31.7},{"n":"Iraq","x":610.3,"y":125.6,"w":26.6,"h":27.8},{"n":"Morocco","x":483.8,"y":129.5,"w":31.3,"h":27.9},{"n":"Paraguay","x":346.5,"y":327.7,"w":23.1,"h":29.1},{"n":"Zimbabwe","x":579.5,"y":312.7,"w":20.9,"h":24.2},{"n":"Norway","x":523.3,"y":43.5,"w":47.7,"h":28.6},{"n":"Japan","x":834.9,"y":117.7,"w":22.3,"h":26},{"n":"Germany","x":523.2,"y":69.5,"w":20.4,"h":21.6},{"n":"Congo","x":541.6,"y":246.6,"w":20.5,"h":32},{"n":"Finland","x":551.7,"y":35.9,"w":24.4,"h":22.2},{"n":"Vietnam","x":782.5,"y":177.1,"w":26.7,"h":53.2},{"n":"Malaysia","x":813.3,"y":230.2,"w":26,"h":22.5},{"n":"Côte d'Ivoire","x":484.8,"y":215.5,"w":16.6,"h":23.4},{"n":"Poland","x":543,"y":66.5,"w":23.1,"h":16.3},{"n":"Oman","x":648.5,"y":168.7,"w":19.3,"h":29.6},{"n":"Italy","x":528,"y":89.9,"w":29.2,"h":28.4},{"n":"Philippines","x":825.8,"y":185.2,"w":14.2,"h":21.8},{"n":"Burkina Faso","x":495.2,"y":198.5,"w":21.4,"h":20.6},{"n":"Western Sahara","x":465.6,"y":154.3,"w":22.8,"h":24},{"n":"New Zealand","x":902.6,"y":396.6,"w":32.4,"h":18.9},{"n":"Gabon","x":532.2,"y":245.7,"w":15.8,"h":22.9},{"n":"Ecuador","x":285.8,"y":248.8,"w":15.6,"h":23.7},{"n":"Guinea","x":470.3,"y":205.2,"w":19.9,"h":19.9},{"n":"Uganda","x":588.5,"y":238.8,"w":14.8,"h":21},{"n":"United Kingdom","x":494.7,"y":61.8,"w":16.9,"h":23.3},{"n":"Ghana","x":496.7,"y":214.3,"w":12.1,"h":23.5},{"n":"Romania","x":558.2,"y":84.6,"w":22.4,"h":13.8},{"n":"Laos","x":776.6,"y":176.1,"w":23.9,"h":30.7},{"n":"Guyana","x":339.1,"y":225.9,"w":13,"h":27},{"n":"Belarus","x":561.3,"y":62.5,"w":20.5,"h":13.3},{"n":"Kyrgyzstan","x":678.9,"y":98.1,"w":23.9,"h":12.7},{"n":"Senegal","x":461,"y":190.9,"w":16.4,"h":15.8},{"n":"Syria","x":596,"y":118.9,"w":15.5,"h":16.5},{"n":"Cambodia","x":783.4,"y":196.9,"w":14.7,"h":15.6},{"n":"Uruguay","x":358.7,"y":360.7,"w":13.6,"h":16.2},{"n":"Tunisia","x":523.9,"y":122,"w":10.4,"h":23.7},{"n":"Nepal","x":716.3,"y":141.7,"w":22.9,"h":13.9},{"n":"Suriname","x":347.4,"y":228.3,"w":11.1,"h":15.3},{"n":"Tajikistan","x":673.6,"y":107.4,"w":21,"h":14},{"n":"Bangladesh","x":736.5,"y":156.9,"w":15.8,"h":20.3},{"n":"Greece","x":554.9,"y":104.4,"w":15.4,"h":17},{"n":"Nicaragua","x":270.3,"y":196.4,"w":13.1,"h":15.5},{"n":"Eritrea","x":604.4,"y":187.3,"w":18.6,"h":20.3},{"n":"North Korea","x":807.8,"y":102.3,"w":12.5,"h":16.7},{"n":"Malawi","x":592.5,"y":291.9,"w":8.4,"h":28.1},{"n":"Benin","x":506.3,"y":208.1,"w":8.3,"h":22.5},{"n":"Honduras","x":267,"y":189.2,"w":17,"h":11},{"n":"Bulgaria","x":560,"y":94,"w":14.8,"h":9.3},{"n":"Cuba","x":291.5,"y":164.9,"w":27.4,"h":11.8},{"n":"Guatemala","x":257.4,"y":186.1,"w":11.4,"h":14.7},{"n":"Iceland","x":463.6,"y":34.1,"w":21.1,"h":6.8},{"n":"South Korea","x":816.4,"y":114.2,"w":11.2,"h":14.1},{"n":"Liberia","x":474.6,"y":219.8,"w":11.2,"h":15.4},{"n":"Hungary","x":544.7,"y":80.6,"w":15.2,"h":8.3},{"n":"Portugal","x":480.6,"y":103.8,"w":8.2,"h":16.4},{"n":"Jordan","x":593.5,"y":131.5,"w":9.8,"h":14.2},{"n":"Azerbaijan","x":615.3,"y":101.6,"w":13.7,"h":11.1},{"n":"Austria","x":532.4,"y":79.4,"w":17.4,"h":7.7},{"n":"Czechia","x":534.6,"y":73.1,"w":15.4,"h":7.1},{"n":"Serbia","x":549,"y":89.5,"w":10.6,"h":12},{"n":"Panama","x":282.2,"y":212.2,"w":15.8,"h":8.7},{"n":"Sierra Leone","x":468,"y":212,"w":8.2,"h":11.3},{"n":"United Arab Emirates","x":642.3,"y":156.8,"w":12.2,"h":12.1},{"n":"Georgia","x":604,"y":95.9,"w":17.5,"h":7.8},{"n":"Ireland","x":482.1,"y":63.5,"w":9.8,"h":10.7},{"n":"Sri Lanka","x":719.7,"y":215.5,"w":6.2,"h":14.2},{"n":"Lithuania","x":551.5,"y":57.6,"w":12.7,"h":6.7},{"n":"Latvia","x":552.9,"y":53.6,"w":15.5,"h":6.2},{"n":"Togo","x":502.6,"y":212.2,"w":5.1,"h":18.4},{"n":"Croatia","x":537.4,"y":85.7,"w":13.8,"h":11},{"n":"Bosnia and Herzegovina","x":541.9,"y":89.7,"w":9.3,"h":8.3},{"n":"Costa Rica","x":271.5,"y":206.9,"w":8.7,"h":11.4},{"n":"Dominican Republic","x":312.2,"y":174.6,"w":9.8,"h":8.2},{"n":"Slovakia","x":544.4,"y":76.1,"w":12.7,"h":5.4},{"n":"Estonia","x":553.9,"y":48.9,"w":9.6,"h":5.3},{"n":"Denmark","x":520,"y":55.2,"w":5.9,"h":7.7},{"n":"Switzerland","x":519,"y":81.7,"w":10.3,"h":5.8},{"n":"Bhutan","x":733.8,"y":144.6,"w":8.9,"h":5.6},{"n":"Netherlands","x":512.5,"y":65.9,"w":8.1,"h":7.5},{"n":"Taiwan","x":817.2,"y":157.4,"w":3.9,"h":11.8},{"n":"Moldova","x":565.6,"y":80.6,"w":9,"h":9},{"n":"Guinea-Bissau","x":459.6,"y":199.2,"w":8.2,"h":6.3},{"n":"Belgium","x":510.4,"y":70.5,"w":8.7,"h":5.6},{"n":"Lesotho","x":572.3,"y":349.9,"w":6.1,"h":7},{"n":"Armenia","x":608.7,"y":101.8,"w":8.9,"h":7.7},{"n":"Albania","x":548.2,"y":99.1,"w":4.7,"h":9.4},{"n":"Burundi","x":581.6,"y":255.9,"w":4.9,"h":7.9},{"n":"Haiti","x":306.5,"y":174.5,"w":8,"h":6.8},{"n":"Equatorial Guinea","x":528.6,"y":237.7,"w":5.3,"h":4.9},{"n":"Solomon Islands","x":934.9,"y":278.9,"w":3.1,"h":2.4},{"n":"Rwanda","x":581.8,"y":250.8,"w":5.5,"h":6.4},{"n":"North Macedonia","x":552,"y":97.6,"w":6.1,"h":4.7},{"n":"Belize","x":262.7,"y":180.7,"w":4.5,"h":9.3},{"n":"Israel","x":588.9,"y":130.8,"w":3.5,"h":13.4},{"n":"Djibouti","x":615.2,"y":200.4,"w":4.3,"h":6.4},{"n":"El Salvador","x":260.4,"y":193.2,"w":6.5,"h":4.6},{"n":"Slovenia","x":534.4,"y":83.7,"w":7.2,"h":4.3},{"n":"New Caledonia","x":937.5,"y":321.1,"w":5.1,"h":7.9},{"n":"Fiji","x":975.3,"y":308.6,"w":3.9,"h":3.4},{"n":"Kuwait","x":622,"y":138,"w":5.2,"h":5.4},{"n":"Eswatini","x":581.7,"y":339.4,"w":3.5,"h":5.4},{"n":"Timor-Leste","x":842.3,"y":275.9,"w":6.7,"h":4.4},{"n":"Montenegro","x":545.8,"y":93.9,"w":4.6,"h":5.2},{"n":"Bahamas","x":296.1,"y":154,"w":1.9,"h":3.2},{"n":"Falkland Islands","x":369.4,"y":419.6,"w":3.6,"h":2.9},{"n":"Vanuatu","x":948.5,"y":299.2,"w":1.7,"h":3.6},{"n":"Qatar","x":633.5,"y":151.9,"w":2.4,"h":5.5},{"n":"Jamaica","x":293.7,"y":177.2,"w":5.5,"h":2.9},{"n":"Kosovo","x":549.7,"y":94.6,"w":4.1,"h":4.4},{"n":"Gambia","x":458.5,"y":194.2,"w":8.1,"h":2.7},{"n":"Lebanon","x":590,"y":122.5,"w":3.2,"h":5.3},{"n":"Cyprus","x":582.8,"y":118.7,"w":5.3,"h":3.6},{"n":"Puerto Rico","x":322.6,"y":177,"w":4.4,"h":2.1},{"n":"Palestine","x":589.3,"y":129.1,"w":1.7,"h":4},{"n":"Brunei","x":812.8,"y":227,"w":2.6,"h":3.7},{"n":"Trinidad and Tobago","x":333.8,"y":205.2,"w":2.9,"h":2.8},{"n":"South Georgia","x":420.3,"y":426.8,"w":5.4,"h":2.4},{"n":"Cabo Verde","x":436.4,"y":188.3,"w":0.9,"h":1.5},{"n":"Samoa","x":35,"y":293.5,"w":1.8,"h":1.2},{"n":"French Polynesia","x":100.8,"y":308,"w":1.5,"h":1.3},{"n":"Luxembourg","x":513.7,"y":73,"w":1.7,"h":2.1},{"n":"Mauritius","x":652.7,"y":317.4,"w":1.4,"h":1.9},{"n":"Comoros","x":617.3,"y":286.3,"w":0.7,"h":2},{"n":"Faeroe Islands","x":486.1,"y":40.5,"w":1.1,"h":0.9},{"n":"Hong Kong","x":800.7,"y":162,"w":1.2,"h":1},{"n":"São Tomé and Príncipe","x":518.1,"y":242.6,"w":0.8,"h":1.3},{"n":"Kiribati","x":69.9,"y":236.7,"w":1.1,"h":1.1},{"n":"Åland","x":541,"y":45.1,"w":1.2,"h":0.8},{"n":"Dominica","x":335.2,"y":187,"w":0.6,"h":1.5},{"n":"Isle of Man","x":490.1,"y":60.5,"w":1,"h":0.9},{"n":"Saint Lucia","x":335.7,"y":192.6,"w":0.6,"h":1.4},{"n":"Bahrain","x":631.4,"y":149.3,"w":0.6,"h":1.5},{"n":"Micronesia","x":931.1,"y":218.2,"w":0.6,"h":0.7},{"n":"Singapore","x":783.8,"y":238.5,"w":0.9,"h":0.7},{"n":"Guam","x":890.6,"y":194.2,"w":0.7,"h":1.3},{"n":"Andorra","x":503.7,"y":94.7,"w":0.8,"h":0.6},{"n":"Antigua and Barbuda","x":334.7,"y":181.1,"w":0.5,"h":0.6},{"n":"Tonga","x":36.5,"y":320.5,"w":0.8,"h":0.7},{"n":"Curaçao","x":313.5,"y":198.8,"w":1,"h":1.2},{"n":"Northern Mariana Islands","x":891.8,"y":187.9,"w":0.2,"h":0.6},{"n":"Barbados","x":339.2,"y":195.2,"w":0.6,"h":0.9},{"n":"Palau","x":866.4,"y":215.9,"w":0.3,"h":1.3},{"n":"Turks and Caicos Islands","x":310.6,"y":164.2,"w":0.5,"h":0.4},{"n":"U.S. Virgin Islands","x":327,"y":178.7,"w":0.8,"h":0.3},{"n":"Saint Vincent and the Grenadines","x":334.8,"y":194.9,"w":0.4,"h":0.8},{"n":"Cayman Islands","x":283.8,"y":173.1,"w":0.8,"h":0.4},{"n":"Grenada","x":333.2,"y":199,"w":0.5,"h":0.8},{"n":"Malta","x":535.9,"y":116,"w":0.6,"h":0.5},{"n":"Marshall Islands","x":966.3,"y":217.4,"w":1,"h":0.4},{"n":"Saint Kitts and Nevis","x":332.2,"y":180.2,"w":0.5,"h":0.6},{"n":"Saint Pierre and Miquelon","x":369.9,"y":81.3,"w":0.5,"h":0.9},{"n":"Niue","x":47.8,"y":313,"w":0.4,"h":0.6},{"n":"Saint Helena","x":484.7,"y":301.9,"w":0.3,"h":0.4},{"n":"Seychelles","x":651.4,"y":260.7,"w":0.4,"h":0.8},{"n":"Aruba","x":310.9,"y":197.6,"w":0.4,"h":0.7},{"n":"Liechtenstein","x":522,"y":80.7,"w":0.3,"h":0.6},{"n":"British Virgin Islands","x":327.7,"y":176.3,"w":0.4,"h":0.2},{"n":"Wallis and Futuna Islands","x":20.2,"y":295.8,"w":0.5,"h":0.3},{"n":"Jersey","x":495.2,"y":74.6,"w":0.5,"h":0.3},{"n":"American Samoa","x":40.2,"y":295.9,"w":0.6,"h":0.4},{"n":"Anguilla","x":331.7,"y":177,"w":0.5,"h":0.4},{"n":"Montserrat","x":333.5,"y":182.3,"w":0.2,"h":0.5},{"n":"San Marino","x":529.4,"y":90.3,"w":0.3,"h":0.3},{"n":"Maldives","x":700.7,"y":228,"w":0.2,"h":0.3},{"n":"Bermuda","x":336.2,"y":127.9,"w":0.6,"h":0.4},{"n":"Cook Islands","x":77.4,"y":320.7,"w":0.3,"h":0.2},{"n":"St-Martin","x":331.7,"y":177.5,"w":0.3,"h":0.2},{"n":"Guernsey","x":494.2,"y":73.9,"w":0.3,"h":0.2},{"n":"Sint Maarten","x":331.7,"y":177.6,"w":0.3,"h":0.2},{"n":"Norfolk Island","x":931.3,"y":348.1,"w":0.3,"h":0.3},{"n":"Pitcairn Islands","x":164.2,"y":331.8,"w":0.2,"h":0.3},{"n":"Nauru","x":956.3,"y":245.4,"w":0.1,"h":0.2},{"n":"St-Barthélemy","x":332.2,"y":178.1,"w":0.2,"h":0.2},{"n":"Macao","x":799.2,"y":162.7,"w":0.2,"h":0.2},{"n":"Monaco","x":517.5,"y":90.9,"w":0.1,"h":0.1},{"n":"Vatican","x":529.8,"y":96.7,"w":0,"h":0}],"states":[{"n":"Alabama","x":280.9,"y":126.3,"w":12.1,"h":16.1},{"n":"Alaska","x":198.5,"y":36.6,"w":95.4,"h":38.6},{"n":"Arizona","x":220.4,"y":121.4,"w":21.1,"h":18.9},{"n":"Colorado","x":242.7,"y":106,"w":23.3,"h":12.9},{"n":"Florida","x":287.9,"y":140.4,"w":16.2,"h":21},{"n":"Georgia","x":289.3,"y":126.8,"w":11.7,"h":15.6},{"n":"Indiana","x":290.8,"y":103,"w":13.1,"h":12.7},{"n":"Kansas","x":259.4,"y":107.6,"w":21.6,"h":9.7},{"n":"Maine","x":338.2,"y":86.1,"w":11.8,"h":13.3},{"n":"Massachusetts","x":328.5,"y":95.5,"w":8.3,"h":4.6},{"n":"Minnesota","x":281.1,"y":83.3,"w":23.4,"h":17.6},{"n":"New Jersey","x":319.3,"y":102.1,"w":5.7,"h":7.7},{"n":"North Carolina","x":302.6,"y":117.1,"w":22.7,"h":9},{"n":"North Dakota","x":268.8,"y":79.8,"w":21.1,"h":9.1},{"n":"Oklahoma","x":257.6,"y":117,"w":21.4,"h":11.2},{"n":"Pennsylvania","x":312.5,"y":99.9,"w":16,"h":8},{"n":"South Dakota","x":264.2,"y":88.9,"w":22.5,"h":10.6},{"n":"Texas","x":247.8,"y":130.9,"w":33.9,"h":36.1},{"n":"Wyoming","x":244.5,"y":93.3,"w":23.6,"h":12.4},{"n":"Connecticut","x":325.6,"y":97.6,"w":5.7,"h":3.3},{"n":"Missouri","x":273.7,"y":108,"w":14.2,"h":14.9},{"n":"West Virginia","x":303,"y":107,"w":13.5,"h":11},{"n":"Illinois","x":284,"y":102.6,"w":12.4,"h":17.7},{"n":"New Mexico","x":234.5,"y":120.9,"w":23,"h":18.8},{"n":"Arkansas","x":269.3,"y":119.3,"w":14.9,"h":11.6},{"n":"California","x":205.6,"y":111.9,"w":16.1,"h":30.8},{"n":"Delaware","x":315.9,"y":105.9,"w":2.2,"h":4.4},{"n":"Hawaii","x":86.7,"y":172.1,"w":3.4,"h":4.8},{"n":"Iowa","x":276.5,"y":96.2,"w":15.8,"h":9.8},{"n":"Kentucky","x":290.2,"y":110.6,"w":19.6,"h":8.6},{"n":"Maryland","x":312.9,"y":105.8,"w":10,"h":5.8},{"n":"Michigan","x":299.6,"y":91.8,"w":13,"h":12.6},{"n":"Mississippi","x":273.7,"y":126.5,"w":13.4,"h":16.2},{"n":"Montana","x":246.9,"y":81.1,"w":30.8,"h":13.9},{"n":"New Hampshire","x":330.7,"y":91.2,"w":6.4,"h":8},{"n":"New York","x":320.5,"y":93.5,"w":19,"h":13.9},{"n":"Ohio","x":299.8,"y":101.8,"w":14,"h":11.4},{"n":"Oregon","x":215.4,"y":90.4,"w":25.7,"h":13.1},{"n":"Tennessee","x":285.6,"y":116.1,"w":23.4,"h":5.6},{"n":"Utah","x":228.3,"y":104.9,"w":18.8,"h":16},{"n":"Virginia","x":306,"y":110.7,"w":19.8,"h":9.5},{"n":"Washington","x":222.7,"y":80,"w":22,"h":10.3},{"n":"Wisconsin","x":288.6,"y":88.3,"w":14.4,"h":13.6},{"n":"Nebraska","x":260.5,"y":97.9,"w":20.7,"h":9.4},{"n":"South Carolina","x":297.1,"y":122.6,"w":11.1,"h":10.6},{"n":"Idaho","x":230.2,"y":89.2,"w":18.8,"h":21.2},{"n":"Nevada","x":216.3,"y":104.9,"w":19.8,"h":22.5},{"n":"Vermont","x":328.6,"y":90,"w":6.9,"h":7},{"n":"Louisiana","x":266,"y":132.2,"w":12.2,"h":13.9},{"n":"Rhode Island","x":328.4,"y":97.3,"w":2,"h":2.2}],"cities":[{"n":"Buenos Aires","x":354.08,"y":366.81,"t":0},{"n":"Mumbai","x":694,"y":173.94,"t":0},{"n":"Mexico City","x":236.41,"y":172.67,"t":0},{"n":"Beijing","x":782.19,"y":102.97,"t":0},{"n":"Moscow","x":580.69,"y":56.45,"t":0},{"n":"Lagos","x":509.25,"y":219.76,"t":0},{"n":"Tokyo","x":847.15,"y":116.63,"t":0},{"n":"New York","x":321.5,"y":100.41,"t":0},{"n":"Cairo","x":579.88,"y":135.49,"t":0},{"n":"London","x":499.72,"y":68.04,"t":0},{"n":"Rio de Janeiro","x":386.42,"y":326.68,"t":0},{"n":"Sydney","x":879.44,"y":364.34,"t":0},{"n":"Los Angeles","x":203.56,"y":122.05,"t":0},{"n":"Dubai","x":644.35,"y":152.7,"t":0},{"n":"Paris","x":505.35,"y":75.64,"t":0},{"n":"Johannesburg","x":572.87,"y":338.22,"t":0},{"n":"Shanghai","x":808.82,"y":131.55,"t":1},{"n":"Istanbul","x":569.69,"y":99.46,"t":1},{"n":"Karachi","x":675.02,"y":153.46,"t":1},{"n":"Delhi","x":698.67,"y":140.32,"t":1},{"n":"Dhaka","x":737.12,"y":157.49,"t":1},{"n":"Seoul","x":812.22,"y":110.5,"t":1},{"n":"São Paulo","x":377.61,"y":328.93,"t":1},{"n":"Jakarta","x":791.27,"y":266.36,"t":1},{"n":"Kinshasa","x":541.81,"y":259.43,"t":1},{"n":"Lima","x":291.64,"y":287.68,"t":1},{"n":"Bogotá","x":297.79,"y":226.53,"t":1},{"n":"Tehran","x":627.78,"y":116.61,"t":1},{"n":"Hong Kong","x":800.93,"y":162.54,"t":1},{"n":"Bangkok","x":770.97,"y":193.1,"t":1},{"n":"Santiago","x":322.34,"y":362.97,"t":1},{"n":"Melbourne","x":855.92,"y":377.31,"t":1},{"n":"Riyadh","x":622.11,"y":154.07,"t":1},{"n":"Singapore","x":783.86,"y":238.75,"t":1},{"n":"Berlin","x":529.61,"y":65.2,"t":1},{"n":"Madrid","x":491.05,"y":101.35,"t":1},{"n":"Casablanca","x":480.87,"y":123.59,"t":1},{"n":"Addis Ababa","x":605.3,"y":210.33,"t":1},{"n":"Nairobi","x":600.63,"y":248.23,"t":1},{"n":"Chicago","x":290.14,"y":96.83,"t":1},{"n":"Toronto","x":312.22,"y":91.08,"t":1},{"n":"Rome","x":529.95,"y":96.7,"t":1},{"n":"Manila","x":825.62,"y":190.02,"t":1},{"n":"Miami","x":291.27,"y":150.27,"t":1},{"n":"Tianjin","x":785.42,"y":105.41,"t":2},{"n":"Guangzhou","x":797.65,"y":159.58,"t":2},{"n":"Shenzhen","x":800.38,"y":161.6,"t":2},{"n":"Wuhan","x":791.4,"y":133.72,"t":2},{"n":"Dongguan","x":799.06,"y":159.93,"t":2},{"n":"Taipei","x":817.21,"y":152.81,"t":2},{"n":"Chongqing","x":773,"y":137.2,"t":2},{"n":"Chengdu","x":765.29,"y":133.43,"t":2},{"n":"Baghdad","x":611.72,"y":124.42,"t":2},{"n":"Nanjing","x":800.78,"y":128.71,"t":2},{"n":"Xi’an","x":772.79,"y":121.36,"t":2},{"n":"Lahore","x":688.74,"y":130.41,"t":2},{"n":"Shenyang","x":795.65,"y":97.01,"t":2},{"n":"Hangzhou","x":806.85,"y":134.7,"t":2},{"n":"Harbin","x":795.12,"y":84.84,"t":2},{"n":"Suzhou","x":806.5,"y":131.27,"t":2},{"n":"Shantou","x":806.49,"y":158.7,"t":2},{"n":"Bengaluru","x":709.53,"y":195.94,"t":2},{"n":"Saint Petersburg","x":562.47,"y":45.79,"t":2},{"n":"Ankara","x":579.64,"y":102.93,"t":2},{"n":"Pyongyang","x":806.52,"y":105.76,"t":2},{"n":"Kabul","x":672.98,"y":120.47,"t":2},{"n":"Caracas","x":318.63,"y":204.99,"t":2},{"n":"Kyiv","x":568.58,"y":71.02,"t":2},{"n":"Luanda","x":535.97,"y":275.98,"t":2},{"n":"Mogadishu","x":623.92,"y":236,"t":2},{"n":"Dakar","x":453.06,"y":189.69,"t":2},{"n":"Brasília","x":371.34,"y":301.23,"t":2},{"n":"Santo Domingo","x":313.65,"y":176.09,"t":2},{"n":"Havana","x":283.49,"y":159.53,"t":2},{"n":"Tashkent","x":666.36,"y":98.67,"t":2},{"n":"Algiers","x":507.63,"y":113.21,"t":2},{"n":"Khartoum","x":587.38,"y":186.59,"t":2},{"n":"Accra","x":499.46,"y":223.05,"t":2},{"n":"Sanaa","x":618.78,"y":187.3,"t":2},{"n":"Beirut","x":589.08,"y":122.58,"t":2},{"n":"Bucharest","x":561.41,"y":88.84,"t":2},{"n":"Conakry","x":462.86,"y":208.46,"t":2},{"n":"Minsk","x":560.13,"y":61.42,"t":2},{"n":"Budapest","x":543.79,"y":79.62,"t":2},{"n":"Warsaw","x":546.51,"y":66.02,"t":2},{"n":"Vienna","x":537.45,"y":77.52,"t":2},{"n":"Rabat","x":482.87,"y":122.18,"t":2},{"n":"Pretoria","x":573.38,"y":336.63,"t":2},{"n":"Phnom Penh","x":784.03,"y":201.07,"t":2},{"n":"Damascus","x":591.24,"y":123.85,"t":2},{"n":"Harare","x":582.94,"y":308.6,"t":2},{"n":"Stockholm","x":537.46,"y":47.29,"t":2},{"n":"Asunción","x":349.67,"y":335.03,"t":2},{"n":"Kuala Lumpur","x":777.78,"y":231.93,"t":2},{"n":"Kathmandu","x":720.37,"y":143.59,"t":2},{"n":"Hanoi","x":780.09,"y":166.98,"t":2},{"n":"Quito","x":285.33,"y":244.35,"t":2},{"n":"Antananarivo","x":626.59,"y":312.49,"t":2},{"n":"Kampala","x":589.07,"y":242.34,"t":2},{"n":"Yaoundé","x":531.45,"y":229.26,"t":2},{"n":"Bamako","x":478.38,"y":197.11,"t":2},{"n":"Amman","x":591.07,"y":129.07,"t":2},{"n":"Belgrade","x":548.02,"y":87.7,"t":2},{"n":"Montevideo","x":359.77,"y":367.78,"t":2},{"n":"Lusaka","x":576,"y":299.88,"t":2},{"n":"Port-au-Prince","x":307.17,"y":175.83,"t":2},{"n":"Maputo","x":584.75,"y":337.39,"t":2},{"n":"Prague","x":532.5,"y":72.07,"t":2},{"n":"Copenhagen","x":526.97,"y":56.66,"t":2},{"n":"Sofia","x":555.53,"y":94.19,"t":2},{"n":"Tripoli","x":533.26,"y":125.94,"t":2},{"n":"Baku","x":620.6,"y":101.47,"t":2},{"n":"Yerevan","x":607.73,"y":102.1,"t":2},{"n":"Ouagadougou","x":495.85,"y":198.14,"t":2},{"n":"Tbilisi","x":607.46,"y":97.32,"t":2},{"n":"Dublin","x":486.3,"y":62.97,"t":2},{"n":"Brussels","x":509.74,"y":69.9,"t":2},{"n":"Guatemala City","x":256.41,"y":189.89,"t":2},{"n":"Managua","x":266.73,"y":198.99,"t":2},{"n":"Monrovia","x":470.57,"y":220.32,"t":2},{"n":"Kingston","x":294.99,"y":177.79,"t":2},{"n":"Nay Pyi Taw","x":755.38,"y":171.54,"t":2},{"n":"Bishkek","x":677.38,"y":93.65,"t":2},{"n":"Tegucigalpa","x":265.03,"y":191.91,"t":2},{"n":"Ulaanbaatar","x":745.05,"y":78.41,"t":2},{"n":"Ottawa","x":323.17,"y":85.86,"t":2},{"n":"Freetown","x":464.01,"y":212.3,"t":2},{"n":"Muscat","x":653.26,"y":157.94,"t":2},{"n":"Niamey","x":505.69,"y":193.97,"t":2},{"n":"Lomé","x":503.33,"y":220.95,"t":2},{"n":"Kigali","x":582.15,"y":250.68,"t":2},{"n":"Riga","x":551.14,"y":53.33,"t":2},{"n":"Amsterdam","x":510.81,"y":65.62,"t":2},{"n":"Ashgabat","x":643.23,"y":109.25,"t":2},{"n":"N'Djamena","x":540.69,"y":199.09,"t":2},{"n":"Zagreb","x":537.21,"y":84.64,"t":2},{"n":"Sarajevo","x":543.36,"y":90.63,"t":2},{"n":"Tunis","x":525.1,"y":112.93,"t":2},{"n":"Dushanbe","x":668.15,"y":107.36,"t":2},{"n":"Athens","x":558.2,"y":109.14,"t":2},{"n":"Nouakchott","x":457.35,"y":177.47,"t":2},{"n":"Colombo","x":717.52,"y":217.99,"t":2},{"n":"Lilongwe","x":591.06,"y":294.67,"t":2},{"n":"Chisinau","x":566.62,"y":81.08,"t":2},{"n":"Djibouti","x":616.8,"y":200.97,"t":2},{"n":"Abu Dhabi","x":642.29,"y":154.89,"t":2},{"n":"Washington, D.C.","x":312.07,"y":106.21,"t":2},{"n":"Islamabad","x":683.43,"y":123.15,"t":2},{"n":"Abuja","x":520.37,"y":210.21,"t":2},{"n":"Oslo","x":522.15,"y":45.86,"t":2},{"n":"Libreville","x":525.84,"y":242.05,"t":2},{"n":"Asmara","x":604.61,"y":187.36,"t":2},{"n":"Helsinki","x":551.27,"y":45.23,"t":2},{"n":"Pristina","x":550.4,"y":94.26,"t":2},{"n":"Bangui","x":550.65,"y":227.45,"t":2},{"n":"Vilnius","x":554.76,"y":59.29,"t":2},{"n":"San Salvador","x":259.5,"y":193.33,"t":2},{"n":"Macau","x":799.35,"y":162.82,"t":2},{"n":"Lisbon","x":477.7,"y":106.78,"t":2},{"n":"Skopje","x":551.26,"y":96.37,"t":2},{"n":"Juba","x":586.19,"y":225.64,"t":2},{"n":"Bratislava","x":539.15,"y":77.7,"t":2},{"n":"San Juan","x":323.75,"y":176.11,"t":2},{"n":"Panama City","x":283.89,"y":210.45,"t":2},{"n":"Tallinn","x":551.26,"y":47.03,"t":2},{"n":"Bissau","x":457.8,"y":199.97,"t":2},{"n":"Wellington","x":920.01,"y":388.4,"t":2},{"n":"Tirana","x":547.61,"y":98.47,"t":2},{"n":"Canberra","x":871.42,"y":369.03,"t":2},{"n":"Astana","x":659.55,"y":68.96,"t":2},{"n":"Doha","x":634.38,"y":151.98,"t":2},{"n":"San José","x":271.79,"y":207.01,"t":2},{"n":"Kolkata","x":732.68,"y":161.54,"t":3},{"n":"Yangon","x":757.49,"y":182.07,"t":3},{"n":"Jinan","x":789.16,"y":113.42,"t":3},{"n":"Chennai","x":716.73,"y":195.52,"t":3},{"n":"Zhengzhou","x":783.86,"y":119.71,"t":3},{"n":"Changchun","x":795.96,"y":90.53,"t":3},{"n":"Dalian","x":796.61,"y":106.15,"t":3},{"n":"Chittagong","x":741.99,"y":162.33,"t":3},{"n":"Kunming","x":768.11,"y":152.84,"t":3},{"n":"Alexandria","x":576.07,"y":131.62,"t":3},{"n":"Ahmedabad","x":690.84,"y":159.9,"t":3},{"n":"Qingdao","x":798.53,"y":115.4,"t":3},{"n":"Busan","x":821.68,"y":118.57,"t":3},{"n":"Abidjan","x":489.08,"y":223.79,"t":3},{"n":"Kano","x":523.04,"y":199.47,"t":3},{"n":"Hyderabad","x":709.78,"y":179.99,"t":3},{"n":"Yokohama","x":847.53,"y":117.47,"t":3},{"n":"Ibadan","x":510.64,"y":216.37,"t":3},{"n":"Wuxi","x":805.34,"y":130.38,"t":3},{"n":"Xiamen","x":808.85,"y":154.79,"t":3},{"n":"Ningbo","x":810.98,"y":136.12,"t":3},{"n":"Ho Chi Minh City","x":789.02,"y":203.76,"t":3},{"n":"Cape Town","x":546.22,"y":364.53,"t":3},{"n":"Taiyuan","x":776.27,"y":109.51,"t":3},{"n":"Tangshan","x":787,"y":103.84,"t":3},{"n":"Hefei","x":797.28,"y":129.38,"t":3},{"n":"Zibo","x":791.6,"y":113.02,"t":3},{"n":"Zhongshan","x":792.34,"y":165.94,"t":3},{"n":"Durban","x":579.39,"y":350.81,"t":3},{"n":"Changsha","x":791.17,"y":141.87,"t":3},{"n":"Ürümqi","x":706.99,"y":90.77,"t":3},{"n":"Pune","x":696.89,"y":175.92,"t":3},{"n":"Sūrat","x":692.63,"y":166.38,"t":3},{"n":"Jeddah","x":603.55,"y":165.33,"t":3},{"n":"Shijiazhuang","x":780.7,"y":108.96,"t":3},{"n":"Kanpur","x":708.57,"y":147.87,"t":3},{"n":"Salvador","x":396.01,"y":291.06,"t":3},{"n":"Jaipur","x":696.37,"y":146.29,"t":3},{"n":"Dar es Salaam","x":606.99,"y":268.6,"t":3},{"n":"Lanzhou","x":757.53,"y":115.42,"t":3},{"n":"Incheon","x":811.74,"y":110.85,"t":3},{"n":"Basrah","x":621.89,"y":133.97,"t":3},{"n":"Osaka","x":838.55,"y":119.92,"t":3},{"n":"Daegu","x":819.24,"y":116.04,"t":3},{"n":"Faisalabad","x":685.67,"y":130.9,"t":3},{"n":"İzmir","x":566.4,"y":107.76,"t":3},{"n":"Lucknow","x":709.75,"y":146.57,"t":3},{"n":"Fortaleza","x":394.74,"y":257.19,"t":3},{"n":"Cali","x":290.99,"y":230.84,"t":3},{"n":"Surabaya","x":807.05,"y":270.16,"t":3},{"n":"Belo Horizonte","x":383.33,"y":316.09,"t":3},{"n":"Nanchang","x":797.98,"y":140.21,"t":3},{"n":"Mashhad","x":647.52,"y":114.57,"t":3},{"n":"Houston","x":255.89,"y":136.51,"t":3},{"n":"Nagpur","x":709.21,"y":166.55,"t":3},{"n":"Maracaibo","x":305.85,"y":204.33,"t":3},{"n":"Nagoya","x":841.17,"y":118.3,"t":3},{"n":"Brisbane","x":895.62,"y":342.6,"t":3},{"n":"Mosul","x":606.74,"y":114.52,"t":3},{"n":"Almaty","x":682.46,"y":92.45,"t":3},{"n":"Medellín","x":294.02,"y":220.5,"t":3},{"n":"Guayaquil","x":281.69,"y":251.59,"t":3},{"n":"Perth","x":793.56,"y":357.92,"t":3},{"n":"Sapporo","x":835.68,"y":93.04,"t":3},{"n":"Jilin","x":798.94,"y":90.62,"t":3},{"n":"Indore","x":699.58,"y":160.99,"t":3},{"n":"Maracay","x":316.63,"y":205.91,"t":3},{"n":"Medan","x":769.48,"y":230.31,"t":3},{"n":"Hamburg","x":521.87,"y":62.37,"t":3},{"n":"Curitiba","x":371.58,"y":335.52,"t":3},{"n":"Bandung","x":793.14,"y":268.96,"t":3},{"n":"Barcelona","x":505.18,"y":98.28,"t":3},{"n":"Aleppo","x":592.09,"y":114.95,"t":3},{"n":"Montreal","x":328.22,"y":85.57,"t":3},{"n":"Patna","x":721.75,"y":150.9,"t":3},{"n":"Bhopal","x":703.34,"y":159.1,"t":3},{"n":"Manaus","x":336.02,"y":254.92,"t":3},{"n":"Kaduna","x":520.17,"y":204.85,"t":3},{"n":"Philadelphia","x":317.83,"y":102.82,"t":3},{"n":"Phoenix","x":218.15,"y":124.06,"t":3},{"n":"Isfahan","x":630.48,"y":126.73,"t":3},{"n":"Ludhiāna","x":693.15,"y":132.6,"t":3},{"n":"Kobe","x":837.76,"y":119.93,"t":3},{"n":"Kaohsiung","x":816.75,"y":161.35,"t":3},{"n":"Guadalajara","x":226.08,"y":168.26,"t":3},{"n":"Recife","x":405.09,"y":273.11,"t":3},{"n":"Daejeon","x":815.4,"y":114.46,"t":3},{"n":"San Antonio","x":247.49,"y":137.67,"t":3},{"n":"Kumasi","x":495.57,"y":218.9,"t":3},{"n":"Kyoto","x":838.59,"y":118.83,"t":3},{"n":"Karaj","x":626.62,"y":116.16,"t":3},{"n":"Palembang","x":786.17,"y":254.24,"t":3},{"n":"Multan","x":682.61,"y":135.03,"t":3},{"n":"Puebla","x":238.58,"y":174.06,"t":3},{"n":"Kharkiv","x":581.76,"y":72.38,"t":3},{"n":"Agra","x":701.93,"y":145.38,"t":3},{"n":"Córdoba","x":336.96,"y":356.1,"t":3},{"n":"Tabriz","x":613.48,"y":108.83,"t":3},{"n":"Novosibirsk","x":679.07,"y":58.34,"t":3},{"n":"Gwangju","x":816.32,"y":118.39,"t":3},{"n":"Bursa","x":570.32,"y":102.05,"t":3},{"n":"Vadodara","x":692.94,"y":162.47,"t":3},{"n":"Belém","x":367.42,"y":248.86,"t":3},{"n":"Fushun","x":796.69,"y":96.71,"t":3},{"n":"San Diego","x":204.26,"y":126.51,"t":3},{"n":"Fukuoka","x":827.72,"y":123.56,"t":3},{"n":"Luoyang","x":780.98,"y":119.95,"t":3},{"n":"Hyderabad","x":678.23,"y":151.6,"t":3},{"n":"Valencia","x":315.48,"y":206.18,"t":3},{"n":"Gujranwala","x":687.78,"y":128.4,"t":3},{"n":"Barranquilla","x":297.35,"y":203.23,"t":3},{"n":"Lubumbashi","x":574.38,"y":286.29,"t":3},{"n":"Porto Alegre","x":369.02,"y":351.41,"t":3},{"n":"Tangerang","x":790.69,"y":266.23,"t":3},{"n":"Santa Cruz de la Sierra","x":331.24,"y":308.45,"t":3},{"n":"Handan","x":783.02,"y":113.64,"t":3},{"n":"Yekaterinburg","x":628.7,"y":53.58,"t":3},{"n":"Khulna","x":735.65,"y":160.66,"t":3},{"n":"Douala","x":526.5,"y":228.6,"t":3},{"n":"Gorakhpur","x":693.98,"y":137.59,"t":3},{"n":"Sharjah","x":644.47,"y":151.8,"t":3},{"n":"Mecca","x":605.26,"y":165.56,"t":3},{"n":"Makassar","x":825.87,"y":262.45,"t":3},{"n":"Juárez","x":229.96,"y":129.87,"t":3},{"n":"Baotou","x":765.58,"y":100.82,"t":3},{"n":"Tijuana","x":204.35,"y":127.23,"t":3},{"n":"Dallas","x":255.73,"y":126.29,"t":3},{"n":"Medina","x":603.62,"y":154.83,"t":3},{"n":"Nashik","x":695.89,"y":170.64,"t":3},{"n":"Semarang","x":800.79,"y":269.22,"t":3},{"n":"Nizhny Novgorod","x":593.89,"y":54.94,"t":3},{"n":"Munich","x":526.49,"y":77.73,"t":3},{"n":"Shiraz","x":634.56,"y":137.03,"t":3},{"n":"Adana","x":587.15,"y":112.38,"t":3},{"n":"Suwon","x":812.79,"y":111.39,"t":3},{"n":"León","x":231.02,"y":166.61,"t":3},{"n":"Milan","x":521.46,"y":85.7,"t":3},{"n":"Adelaide","x":845.86,"y":367.86,"t":3},{"n":"Meerut","x":699.61,"y":139.19,"t":3},{"n":"Faridabad","x":699.09,"y":141.14,"t":3},{"n":"Peshawar","x":679.49,"y":122.2,"t":3},{"n":"Davao","x":842.14,"y":217.48,"t":3},{"n":"Mandalay","x":753.5,"y":163.62,"t":3},{"n":"Santiago de los Caballeros","x":312.02,"y":172.58,"t":3},{"n":"Anshan","x":795.87,"y":99.11,"t":3},{"n":"Ghāziābād","x":699.19,"y":140.27,"t":3},{"n":"Depok","x":791.14,"y":267.05,"t":3},{"n":"Saitama","x":846.64,"y":115.91,"t":3},{"n":"Dombivli","x":694.45,"y":173.42,"t":3},{"n":"Fuzhou","x":810.19,"y":149.27,"t":3},{"n":"Rājkot","x":686.58,"y":162.49,"t":3},{"n":"Rosario","x":347.11,"y":361.26,"t":3},{"n":"Guiyang","x":776.89,"y":147.46,"t":3},{"n":"Goiânia","x":368.07,"y":304.47,"t":3},{"n":"Varanasi","x":716.44,"y":151.87,"t":3},{"n":"Batam","x":784.35,"y":239.27,"t":3},{"n":"Port Harcourt","x":519.14,"y":225.92,"t":3},{"n":"Hiroshima","x":831.44,"y":120.89,"t":3},{"n":"Monterrey","x":238.78,"y":150.62,"t":3},{"n":"Samara","x":610.07,"y":63.33,"t":3},{"n":"Omsk","x":658.48,"y":58.47,"t":3},{"n":"Benin City","x":515.33,"y":220.18,"t":3},{"n":"Malingao","x":839.01,"y":217.16,"t":3},{"n":"Maiduguri","x":535.6,"y":200.03,"t":3},{"n":"Kazan","x":605.34,"y":56.36,"t":3},{"n":"Amritsar","x":690.01,"y":130.2,"t":3},{"n":"Rostov-on-Don","x":591.55,"y":80.41,"t":3},{"n":"Allahābād","x":713.3,"y":151.42,"t":3},{"n":"Goyang","x":811.7,"y":110.2,"t":3},{"n":"Gaziantep","x":592.19,"y":112.14,"t":3},{"n":"Visakhapatnam","x":722.3,"y":178.93,"t":3},{"n":"Sendai","x":844.94,"y":108.23,"t":3},{"n":"Chelyabinsk","x":632.5,"y":58.04,"t":3},{"n":"Datong","x":774.34,"y":102.37,"t":3},{"n":"Taichung","x":816.04,"y":155.96,"t":3},{"n":"Ufa","x":621.17,"y":59.14,"t":3},{"n":"Dnipro","x":579.99,"y":76.79,"t":3},{"n":"Campinas","x":376.22,"y":326.67,"t":3},{"n":"Jabalpur","x":710.09,"y":159.41,"t":3},{"n":"San Jose","x":199.89,"y":111.23,"t":3},{"n":"Donetsk","x":586.59,"y":78.07,"t":3},{"n":"Calgary","x":244.95,"y":69.33,"t":3},{"n":"Aurangabad","x":700.08,"y":171.07,"t":3},{"n":"Volgograd","x":601.39,"y":76.03,"t":3},{"n":"Nova Iguaçu","x":385.66,"y":326.16,"t":3},{"n":"Odesa","x":571.23,"y":82.65,"t":3},{"n":"Port Moresby","x":899.65,"y":278.32,"t":4},{"n":"Ljubljana","x":533.73,"y":83.93,"t":4},{"n":"Windhoek","x":544.98,"y":325.45,"t":4},{"n":"Georgetown","x":341.55,"y":218.47,"t":4},{"n":"Porto-Novo","x":507.1,"y":219.6,"t":4},{"n":"Nassau","x":298.14,"y":152.77,"t":4},{"n":"Sucre","x":326.27,"y":312.92,"t":4},{"n":"Paramaribo","x":349.57,"y":221.91,"t":4},{"n":"Gaborone","x":567.72,"y":332.82,"t":4},{"n":"Nicosia","x":583.15,"y":118.33,"t":4},{"n":"Vientiane","x":773.92,"y":177.9,"t":4},{"n":"Yamoussoukro","x":485.62,"y":218.41,"t":4},{"n":"Dodoma","x":597.43,"y":266.21,"t":4},{"n":"Malabo","x":523.98,"y":229.67,"t":4},{"n":"Port Louis","x":652.56,"y":316.95,"t":4},{"n":"Dili","x":841.46,"y":274.96,"t":4},{"n":"Manama","x":631.43,"y":148.69,"t":4},{"n":"Saint-Denis","x":646.81,"y":319.51,"t":4},{"n":"Podgorica","x":545.94,"y":94.98,"t":4},{"n":"Willemstad","x":313.56,"y":199.08,"t":4},{"n":"Bern","x":517.2,"y":81.25,"t":4},{"n":"Reykjavík","x":456.77,"y":35.98,"t":4},{"n":"Maseru","x":570.49,"y":348.96,"t":4},{"n":"Praia","x":436.76,"y":188.83,"t":4},{"n":"Male","x":700.7,"y":228.13,"t":4}],"seas":[{"n":"Pacific Ocean","x":92.9,"y":206.8,"m":0.6},{"n":"Pacific Ocean","x":930.7,"y":153,"m":0.6},{"n":"Pacific Ocean","x":225.9,"y":334,"m":1.2},{"n":"Atlantic Ocean","x":382.1,"y":156.5,"m":0.6},{"n":"Atlantic Ocean","x":452.2,"y":316.4,"m":0.6},{"n":"Indian Ocean","x":712.4,"y":316.4,"m":0.6},{"n":"Arctic Ocean","x":500,"y":7.4,"m":1.2},{"n":"Southern Ocean","x":623.6,"y":441.4,"m":1.2},{"n":"Mediterranean Sea","x":544.9,"y":118.9,"m":1.6},{"n":"Caribbean Sea","x":298.3,"y":188.6,"m":1.6},{"n":"Gulf of Mexico","x":265.1,"y":153,"m":1.6},{"n":"North Sea","x":506.4,"y":55.8,"m":2.4},{"n":"Baltic Sea","x":540.3,"y":53.2,"m":2.4},{"n":"Black Sea","x":580.6,"y":92.3,"m":2.4},{"n":"Caspian Sea","x":622,"y":96.4,"m":3},{"n":"Red Sea","x":600.9,"y":170.6,"m":3},{"n":"Arabian Sea","x":672.1,"y":188.6,"m":1.6},{"n":"Bay of Bengal","x":739.3,"y":188.6,"m":1.6},{"n":"South China Sea","x":807.2,"y":192.2,"m":1.6},{"n":"Sea of Japan","x":824.7,"y":102.7,"m":2.4},{"n":"Gulf of Guinea","x":508.2,"y":236.1,"m":2},{"n":"Hudson Bay","x":321.1,"y":48.1,"m":1.6},{"n":"Coral Sea","x":914.9,"y":305.6,"m":2},{"n":"Tasman Sea","x":892.4,"y":377.9,"m":2},{"n":"Persian Gulf","x":633.4,"y":146,"m":4},{"n":"English Channel","x":495.9,"y":72,"m":5},{"n":"Río de la Plata","x":356.9,"y":368.4,"m":8},{"n":"Bering Sea","x":126.2,"y":50.6,"m":1.6},{"n":"Gulf of Alaska","x":189.7,"y":55.8,"m":2},{"n":"Labrador Sea","x":383.4,"y":53.2,"m":2},{"n":"Norwegian Sea","x":505.7,"y":29.8,"m":2},{"n":"Sea of Okhotsk","x":826.9,"y":61.1,"m":2},{"n":"Philippine Sea","x":850.4,"y":170.6,"m":2},{"n":"Andaman Sea","x":760.1,"y":203.1,"m":3},{"n":"Bay of Biscay","x":489.5,"y":85.6,"m":4},{"n":"Adriatic Sea","x":538,"y":93.2,"m":4},{"n":"Aegean Sea","x":561.1,"y":107.5,"m":4},{"n":"Gulf of California","x":213.1,"y":144.3,"m":3},{"n":"Lake Superior","x":298.2,"y":79.3,"m":2.4},{"n":"Lake Michigan","x":294.3,"y":90.5,"m":3.2},{"n":"Lake Huron","x":307,"y":87.4,"m":3.2},{"n":"Lake Erie","x":306,"y":95.7,"m":4},{"n":"Lake Ontario","x":315.7,"y":91.2,"m":4},{"n":"Lake Victoria","x":590.2,"y":247.6,"m":2.4},{"n":"Lake Tanganyika","x":580.9,"y":267.4,"m":4},{"n":"Lake Malawi","x":593.6,"y":287.5,"m":4},{"n":"Lake Baikal","x":736.2,"y":62.2,"m":2.4},{"n":"Great Bear Lake","x":265.2,"y":31.9,"m":2.4},{"n":"Great Slave Lake","x":269,"y":41.8,"m":3.2},{"n":"Lake Winnipeg","x":284.2,"y":65,"m":3.2},{"n":"Lake Ladoga","x":564.5,"y":43.5,"m":4},{"n":"Lake Titicaca","x":313.7,"y":301.3,"m":6},{"n":"Lake Balkhash","x":673.5,"y":82.9,"m":3.2}]}; return this._L; }
+placeLabels(view, W, H, L, reserved) {
+  // Calm by design: few labels far out, more as you zoom in. Every label keeps a gap around it.
+  const s = view.s, out = [], boxes = [], res = reserved || [];
+  const gap = s < 1.6 ? 14 : s < 4 ? 10 : 7;
+  const hit = (b) => boxes.some(r => b[0] - gap < r[2] && b[2] + gap > r[0] && b[1] - gap < r[3] && b[3] + gap > r[1]) || res.some(r => b[0] - 2 < r[2] && b[2] + 2 > r[0] && b[1] - 2 < r[3] && b[3] + 2 > r[1]);
+  const scr = (p) => [view.tx + s * p.x, view.ty + s * p.y];
+  const inView = (x, y) => x > -40 && x < W + 40 && y > -20 && y < H + 20;
+  const done = new Set();
+  const tryAdd = (kind, n, x, y, box, extra) => {
+    const key = kind + n; if (done.has(key)) return false;
+    if (box[0] < 4 || box[2] > W - 4 || box[1] < 4 || box[3] > H - 4) return false;
+    if (hit(box)) return false;
+    done.add(key); boxes.push(box); out.push(Object.assign({ kind, n, x, y }, extra || {})); return true;
+  };
+  const country = (c, minW) => { const [x, y] = scr(c); if (!inView(x, y)) return; const big = s > 3; const tw = c.n.length * (big ? 8.6 : 7.8) + 4, ws = c.w * s; if (ws < Math.max(tw * 1.1, minW)) return; const h = big ? 13 : 12; tryAdd('country', c.n.toUpperCase(), x, y, [x - tw / 2, y - h / 2, x + tw / 2, y + h / 2], { big }); };
+  const state = (c) => { const [x, y] = scr(c); if (!inView(x, y)) return; const tw = c.n.length * 6.2 + 2; if (c.w * s < tw * 1.1) return; tryAdd('state', c.n.toUpperCase(), x, y, [x - tw / 2, y - 6, x + tw / 2, y + 6]); };
+  const city = (c) => { const [x, y] = scr(c); if (!inView(x, y)) return; const n = c.n.toUpperCase(); const tw = n.length * 6.9 + 2;
+    if (tryAdd('city', n, x, y, [x - 3, y - 6, x + 7 + tw, y + 6], { side: 'r', t: c.t })) return;
+    if (tryAdd('city', n, x, y, [x - 7 - tw, y - 6, x + 3, y + 6], { side: 'l', t: c.t })) return;
+    if (tryAdd('city', n, x, y, [x - tw / 2, y - 18, x + tw / 2, y + 3], { side: 'a', t: c.t })) return;
+    tryAdd('city', n, x, y, [x - tw / 2, y + 13, x + tw / 2, y + 25], { side: 'b', t: c.t }); };
+  const sea = (c) => { if (s < c.m) return; const [x, y] = scr(c); if (!inView(x, y)) return; const tw = c.n.length * 7.4; tryAdd('sea', c.n.toUpperCase(), x, y, [x - tw / 2, y - 6, x + tw / 2, y + 6]); };
+  // zoom bands (s = world px zoom; the whole world is 1000 px wide at s = 1)
+  const maxTier = s >= 8 ? 4 : s >= 4 ? 3 : s >= 2.4 ? 2 : s >= 1.4 ? 1 : 0;
+  const bigCountry = s < 1.4 ? 130 : s < 2.4 ? 90 : 0;   // at world view only the largest countries get a name
+  const cs = L.countries.filter(c => c.n !== 'Antarctica');
+  (L.seas || []).filter(c => c.m <= 0.6).forEach(sea);                 // oceans
+  L.cities.filter(c => c.t === 0).forEach(city);                        // ~16 core cities
+  if (s >= 4) for (let t = 1; t <= 2; t++) L.cities.filter(c => c.t === t).forEach(city);   // zoomed in: cities before countries
+  cs.forEach(c => country(c, bigCountry));
+  (L.seas || []).filter(c => c.m > 0.6).forEach(c => { if (s >= c.m + 0.8) sea(c); });
+  if (s >= 2.4) L.states.forEach(state);
+  for (let t = 1; t <= maxTier; t++) L.cities.filter(c => c.t === t).forEach(city);
+  return out;
+}
+
+componentWillUnmount() { clearTimeout(this.t1); clearInterval(this.t2); }
+renderVals() {
+const stage = this.props.stage || 'play';
+const C = this.clues();
+const BA = [-58.48, -34.6037];
+let st = this.state;
+if (stage !== 'play') {
+const phase = stage === 'aim' ? 'aim' : stage;
+st = { i: 0, phase, guess: stage === 'aim' ? null : BA, shown: null, landed: true, results: [] };
+st.view = (phase === 'revealed' || phase === 'story') ? this.fit(BA, C[0].at) : (phase === 'planted' ? { s: 2, tx: 195 - 2 * this.ee(-58, -26)[0], ty: 440 - 2 * this.ee(-58, -26)[1], plata: false } : this.home());
+}
+const i = st.i || 0, c = C[i], phase = st.phase || 'aim';
+const view = st.view || this.home();
+const results = st.results || [];
+const res = st.guess ? this.score(st.guess, c) : { km: 0, pts: 0 };
+const [tier, tierBg, tierFg] = this.tierOf(res.pts);
+const shown = (st.shown == null || stage !== 'play') ? res.pts : st.shown;
+const landed = stage !== 'play' ? true : !!st.landed;
+const toScreen = (ll) => { const w = this.ee(ll[0], ll[1]); return [view.tx + view.s * w[0], view.ty + view.s * w[1]]; };
+const F = st.guess ? toScreen(st.guess) : [0, 0], A = toScreen(c.at);
+const rev = phase === 'revealed' || phase === 'story';
+const friends = rev ? [[0.9, 0.35, 'AK'], [-1.6, 1.4, 'JB'], [2.4, -1.1, 'LS']].map((o, k) => { const p = toScreen([c.at[0] + o[0], c.at[1] + o[1]]); return { x: p[0], y: p[1], i: o[2], d: (0.6 + k * 0.12) + 's' }; }) : [];
+const tapMap = (e) => {
+if (stage !== 'play' || !(phase === 'aim' || phase === 'planted')) return;
+const r = e.currentTarget.getBoundingClientRect();
+const sx = (e.clientX - r.left) * 390 / r.width, sy = (e.clientY - r.top) * 844 / r.height;
+if (sy < 200 && phase === 'aim') return;
+const g = this.inv((sx - view.tx) / view.s, (sy - view.ty) / view.s);
+this.setState({ phase: 'planted', guess: g, key: (st.key || 0) + 1 });
+};
+const lock = () => {
+if (stage !== 'play' || !st.guess) return;
+const v = this.fit(st.guess, c.at);
+this.setState({ phase: 'revealing', view: v, shown: 0, landed: false });
+this.t1 = setTimeout(() => {
+this.setState({ phase: 'revealed' });
+const t0 = Date.now(); const target = this.score(st.guess, c).pts;
+this.t2 = setInterval(() => {
+const k = Math.min(1, (Date.now() - t0) / 900), e2 = 1 - Math.pow(1 - k, 3);
+this.setState({ shown: Math.round(target * e2), landed: k >= 1 });
+if (k >= 1) clearInterval(this.t2);
+}, 40);
+}, 1150);
+};
+const toStory = () => { if (stage === 'play') this.setState({ phase: 'story' }); };
+const next = () => {
+if (stage !== 'play') return;
+this.setState({ i: i + 1, phase: 'aim', guess: null, view: this.home(), shown: null, landed: false, results: results.concat([res.pts]) });
+};
+const segs = [0, 1, 2, 3, 4].map((k) => ({ c: k < results.length ? this.tierOf(results[k])[1] : (k === i ? (rev ? tierBg : '#0A1A10') : 'rgba(10,26,16,.16)') }));
+const dstr = String(shown).padStart(3, ' ').split('');
+const digits = dstr.map((n, k) => ({ n: n === ' ' ? '' : n, anim: landed ? 'animation: flap .35s ' + (k * 0.08) + 's cubic-bezier(.3,1.3,.5,1) both' : '' }));
+const fmt = (v) => Math.abs(v).toFixed(2) + '°';
+const marks = (st.guess ? [[F[0] - 8, F[1] - 52, F[0] + 42, F[1] + 10]] : []).concat(rev ? [[A[0] - 11, A[1] - 11, A[0] + 11, A[1] + 11], [(F[0] + A[0]) / 2 - 40, (F[1] + A[1]) / 2 - 32, (F[0] + A[0]) / 2 + 40, (F[1] + A[1]) / 2 - 6]].concat(friends.map(f => [f.x - 4, f.y - 30, f.x + 26, f.y + 2])) : []);
+const reserved = marks.concat([[0, 0, 390, phase === 'story' ? 844 : 206]]).concat(rev ? [[0, 560, 390, 844]] : (phase === 'planted' ? [[0, 700, 390, 844]] : [[0, 740, 390, 844]]));
+const halo = 'text-transform: uppercase; line-height: 1; text-shadow: 0 0 2px rgba(255,255,255,.95), 0 0 3px rgba(255,255,255,.75);';
+const K = {
+country: (l) => 'transform: translate(-50%,-50%); font-size: ' + (l.big ? 11.5 : 10.5) + 'px; font-weight: 600; letter-spacing: .12em; color: #8C9C91;' + halo,
+state: () => 'transform: translate(-50%,-50%); font-size: 8.5px; font-weight: 600; letter-spacing: .1em; color: #A6B4AA;' + halo,
+sea: () => 'transform: translate(-50%,-50%); font-size: 10px; font-weight: 600; letter-spacing: .16em; color: #8DADB3; text-transform: uppercase; line-height: 1;',
+city: (l) => 'font-size: ' + (l.t === 0 ? 10 : 9.5) + 'px; font-weight: ' + (l.t === 0 ? 700 : 600) + '; letter-spacing: .1em; color: ' + (l.t === 0 ? '#627469' : '#6F8176') + ';' + halo
+};
+const SP = { r: 'position: absolute; top: -5px; left: 6px;', l: 'position: absolute; top: -5px; right: 6px;', a: 'position: absolute; top: -16px; left: 0; transform: translateX(-50%);', b: 'position: absolute; top: 12px; left: 0; transform: translateX(-50%);' };
+const labels = this.placeLabels(view, 390, 844, this.labelData(), reserved).map(l => ({ n: l.n,
+st: 'position: absolute; white-space: nowrap; left: ' + l.x.toFixed(1) + 'px; top: ' + l.y.toFixed(1) + 'px;' + K[l.kind](l),
+is: l.kind === 'city' ? 'display: block; position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #8C9C91' : 'display: none',
+ss: l.kind === 'city' ? SP[l.side] : '' }));
+return {
+layer: 'translate(' + view.tx + 'px,' + view.ty + 'px) scale(' + view.s + ')',
+trans: phase === 'revealing' || rev ? 'transform 1.1s cubic-bezier(.65,0,.35,1)' : 'none',
+flagTrans: phase === 'revealing' || rev ? 'left 1.1s cubic-bezier(.65,0,.35,1), top 1.1s cubic-bezier(.65,0,.35,1)' : 'none',
+wOp: view.s < 1.6 ? 1 : 0, rOp: view.s >= 1.6 && view.s < 6 ? 1 : 0, dOp: view.s >= 6 ? 1 : 0,
+labOp: phase === 'revealing' ? 0 : 1, labels,
+showLine: rev, hasFlag: !!st.guess && phase !== 'story' || (rev && !!st.guess),
+fx: F[0], fy: F[1], ax: A[0], ay: A[1], mx: (F[0] + A[0]) / 2, my: (F[1] + A[1]) / 2,
+kmTag: res.km.toLocaleString('en-GB') + ' KM', kmOff: res.km.toLocaleString('en-GB') + ' KM OFF', friends,
+n: i + 1, cat: c.cat, clue: c.clue, segs, progressLabel: 'Clue ' + (i + 1) + ' of 5',
+showClue: phase !== 'story', isAim: phase === 'aim', isPlanted: phase === 'planted', isRevealed: phase === 'revealed', isStory: phase === 'story',
+coords: st.guess ? fmt(st.guess[1]) + (st.guess[1] < 0 ? 'S ' : 'N ') + fmt(st.guess[0]) + (st.guess[0] < 0 ? 'W' : 'E') : '',
+tier, tierBg, tierFg, digits, scoreLabel: res.pts + ' points out of 1000', score: res.pts,
+place: c.place, country: c.country, quip: this.quip(res.pts, res.km),
+year: c.year, venue: c.venue, src: c.src, srcUrl: c.url, title: c.title, story: c.story,
+more: i < 4, last: i >= 4,
+tapMap, lock, toStory, next
+};
+}
+}
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ struct LoginView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             PitchStripes()
-            Floodlights()
+            Floodlights(wide: 22, narrow: 8, left: 3.4, right: 3.8)
             VStack(spacing: 10) {
                 Image("lockup-horizontal-reverse").resizable().scaledToFit().frame(height: 30).padding(.top, 18)
                 PlantingWorld().frame(width: 390, height: 200)
@@ -57,13 +57,16 @@ struct LoginView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("login.title").font(GS.Font.display(46)).textCase(.uppercase).foregroundStyle(GS.Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
+                .wipeIn(0.8, duration: 0.5)
             Text("login.body").font(.system(size: 15.5)).foregroundStyle(GS.Palette.mute)
+                .riseIn(0.95, duration: 0.45)
             VStack(spacing: 10) {
                 SignInWithAppleButton(.signIn) { $0.requestedScopes = [.email] } onCompletion: { result in
                     if AppleSignIn.handle(result, app: app) { done() } else { failed = true }
                 }
                 .signInWithAppleButtonStyle(.black).frame(height: 56).clipShape(Capsule())
                 .accessibilityIdentifier("login.apple")
+                .riseIn(1.05, duration: 0.4)
             }
             .padding(.top, 12)
             if failed { Text("login.error.apple").font(.system(size: 13)).foregroundStyle(GS.Palette.danger).frame(maxWidth: .infinity) }
@@ -71,8 +74,10 @@ struct LoginView: View {
                 .font(.system(size: 16, weight: .semibold)).tint(GS.Palette.turf)
                 .frame(maxWidth: .infinity).frame(height: 44).padding(.top, 4)
                 .accessibilityIdentifier("login.guest")
+                .riseIn(1.3, duration: 0.4)
             Text("login.legal").font(.system(size: 12)).foregroundStyle(GS.Palette.mute).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
+                .riseIn(1.35, duration: 0.4)
         }
         .padding(.horizontal, 20).padding(.top, 30).padding(.bottom, 12)
         .frame(maxWidth: .infinity)

@@ -11,6 +11,8 @@ struct RoundScreen: View {
     @State private var confirmLeave = false
     /// Markers of the reveal appear once the camera has landed.
     @State private var revealShown = false
+    /// Bumped when a lock-in fails: the button shakes.
+    @State private var failTick = 0
 
     init(context: RoundContext, api: GameAPI) {
         self.context = context
@@ -39,6 +41,8 @@ struct RoundScreen: View {
         }
         .animation(.easeInOut(duration: 0.3), value: model.phase == .fullTime)
         .task { await model.load() }
+        .onChange(of: model.sendFailed) { _, failed in if failed { failTick += 1 } }
+        .sensoryFeedback(.selection, trigger: model.current) { _, _ in Haptics.enabled }
         .onAppear { app.feedback.level = 1; app.feedback.currentScreen = "round" }
         .onDisappear { app.feedback.level = 0 }
         .feedbackHost(app.feedback, level: 1)
@@ -157,7 +161,13 @@ struct RoundScreen: View {
                     .padding(.horizontal, 9).padding(.vertical, 4)
                     .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 8))
                     .position(x: mid.x, y: mid.y - 16)
-                    .transition(.opacity)
+                    .wipeIn(0.5, duration: 0.35)
+            }
+        }
+        if showAnswer, let r = model.result, r.score == 1000 {
+            let p = cam.point(for: r.guess.coordinate, in: size)
+            ForEach(0..<3, id: \.self) { i in
+                RingPulse(size: 26, color: GS.Palette.floodlight, delay: 0.3 + Double(i) * 0.25, scale: 3.4).position(p)
             }
         }
         if let f = model.flag ?? model.result?.guess {
@@ -230,6 +240,10 @@ struct RoundScreen: View {
                 }
                 .buttonStyle(GSButtonStyle())
                 .disabled(model.phase == .submitting)
+                .keyframeAnimator(initialValue: CGFloat(0), trigger: failTick) { v, x in v.offset(x: x) } keyframes: { _ in
+                    KeyframeTrack { for d: CGFloat in [-6, 6, -6, 6, -6, 0] { LinearKeyframe(d, duration: 0.05) } }
+                }
+                .sensoryFeedback(.error, trigger: failTick) { _, _ in Haptics.enabled }
                 .accessibilityIdentifier("round.lockIn")
                 .sensoryFeedback(.impact(weight: .medium), trigger: model.phase == .submitting) { _, new in new && Haptics.enabled }
             }
@@ -239,7 +253,9 @@ struct RoundScreen: View {
             .transition(.move(edge: .bottom).combined(with: .opacity))
         case .revealed:
             if let r = model.result {
-                RevealSheet(result: r, quip: Quips.line(for: r), readStory: { withAnimation(.spring(response: 0.45, dampingFraction: 0.82)) { model.readStory() } })
+                RevealSheet(result: r, quip: Quips.line(for: r), isLast: model.isLast,
+                            readStory: { withAnimation(.spring(response: 0.45, dampingFraction: 0.82)) { model.readStory() } },
+                            next: { advance() })
                     .padding(.horizontal, -16).padding(.bottom, -8)
                     .transition(.move(edge: .bottom))
             }
@@ -257,7 +273,11 @@ struct RoundScreen: View {
 struct RevealSheet: View {
     let result: GuessResult
     let quip: String
+    var isLast = false
     var readStory: () -> Void
+    var next: () -> Void
+    @State private var heavy = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -265,6 +285,19 @@ struct RevealSheet: View {
                 .padding(.leading, -2)
             HStack(alignment: .bottom) {
                 Scoreboard(target: result.score, tileSize: CGSize(width: 56, height: 80), startDelay: .milliseconds(350))
+                    .overlay {
+                        // TOP BINS: one floodlight sweep across the scoreboard as the last digit lands
+                        if result.score >= 950 && !reduce {
+                            Color.clear.shineOnce(delay: 1.3)
+                        }
+                    }
+                    .background(alignment: .bottom) {
+                        // A perfect 1,000: two beams cross behind the score
+                        if result.score == 1000 && !reduce {
+                            FloodlightSweep(duration: 1.2, delay: 0.9, from: 34, to: -10, endOpacity: 0, tint: GS.Palette.gold)
+                                .frame(width: 260, height: 160).offset(y: -20)
+                        }
+                    }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 3) {
                     GSLabel(text: "round.answer", color: GS.Palette.mute)
@@ -275,9 +308,16 @@ struct RevealSheet: View {
                 .accessibilityElement(children: .combine)
             }
             Text(verbatim: quip).font(.system(size: 17, weight: .semibold)).foregroundStyle(GS.Palette.ink)
-            Button(action: readStory) { Text("round.readStory") }
-                .buttonStyle(GSButtonStyle())
-                .accessibilityIdentifier("round.readStory")
+            // Two ways on: read the story, or go straight to the next clue (or Full time after the last one).
+            HStack(spacing: 10) {
+                Button(action: readStory) { Text("round.readStory") }
+                    .buttonStyle(GSButtonStyle(fill: GS.Palette.ink, size: 21))
+                    .accessibilityIdentifier("round.readStory")
+                Button(action: next) { Text(verbatim: L(isLast ? "round.next.fullTime" : "round.next")) }
+                    .buttonStyle(GSButtonStyle(size: 21))
+                    .frame(maxWidth: 150)
+                    .accessibilityIdentifier("round.next")
+            }
         }
         .padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -285,6 +325,13 @@ struct RevealSheet: View {
         .background(alignment: .bottom) { Color.white.frame(height: 80).offset(y: 80) }
         .gsFloat()
         .sensoryFeedback(.success, trigger: result.score) { _, new in new >= 950 && Haptics.enabled }
+        .sensoryFeedback(.impact(weight: .heavy), trigger: heavy) { _, new in new && Haptics.enabled }
+        .task(id: result.placeID) {
+            heavy = false
+            guard result.score == 1000 else { return }
+            try? await Task.sleep(for: .milliseconds(1500))
+            heavy = true
+        }
     }
 }
 
@@ -330,6 +377,7 @@ struct StoryView: View {
                             .accessibilityAddTraits(.isHeader)
                         Text(verbatim: result.story).font(.system(size: 17.5)).lineSpacing(5).foregroundStyle(GS.Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
+                            .riseIn(0.12, distance: 6, duration: 0.3)
                         HStack {
                             if let url = URL(string: result.sourceURL), !result.sourceURL.isEmpty {
                                 Button { openURL(url) } label: {

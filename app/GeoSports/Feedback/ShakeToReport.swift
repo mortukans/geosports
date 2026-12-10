@@ -130,7 +130,10 @@ struct ShakeReportPrompt: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
                 Image(systemName: "iphone.radiowaves.left.and.right").font(.system(size: 34)).foregroundStyle(GS.Palette.turf)
-                    .symbolEffect(.bounce, options: .repeat(2), value: draft.id)
+                    .keyframeAnimator(initialValue: 0.0, trigger: draft.id) { v, a in v.rotationEffect(.degrees(a)) } keyframes: { _ in
+                        // canvas "shake": −14° 12° −10° 8° −4° 0°, 0.9 s, twice
+                        KeyframeTrack { for _ in 0..<2 { for d in [-14.0, 12, -10, 8, -4, 0] { CubicKeyframe(d, duration: 0.15) } } }
+                    }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("shake.title").font(GS.Font.display(28)).textCase(.uppercase)
                     Text("shake.sub").font(GS.Font.caption).foregroundStyle(GS.Palette.mute)

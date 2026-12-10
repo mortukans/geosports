@@ -21,7 +21,11 @@ struct ArchiveView: View {
                 }
                 calendar
                 legend
-                GSLabel(text: "archive.extraTime").padding(.top, 14)
+                VStack(alignment: .leading, spacing: 4) {
+                    GSLabel(text: "archive.extraTime")
+                    Text("archive.extraTime.sub").font(.system(size: 14)).foregroundStyle(GS.Palette.mute)
+                }
+                .padding(.top, 14)
                 extraTime
                 Text("archive.footnote").font(.system(size: 13)).foregroundStyle(GS.Palette.mute)
             }
@@ -72,8 +76,8 @@ struct ArchiveView: View {
                 }
             }
             LazyVGrid(columns: columns, spacing: 6) {
-                ForEach(Array(cells.enumerated()), id: \.offset) { _, key in
-                    if let key { dayCell(key) } else { Color.clear.frame(height: 44) }
+                ForEach(Array(cells.enumerated()), id: \.offset) { i, key in
+                    if let key { dayCell(key).popIn(0.1 + Double(i / 7) * 0.06 + Double(i % 7) * 0.015, from: 0.6) } else { Color.clear.frame(height: 44) }
                 }
             }
         }
