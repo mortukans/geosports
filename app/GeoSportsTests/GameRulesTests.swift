@@ -311,3 +311,86 @@ final class RoundFlowTests: XCTestCase {
         for r in db.dayResults.values { XCTAssertEqual(r.total, r.scores.reduce(0, +)); XCTAssertLessThanOrEqual(r.total, 5000) }
     }
 }
+
+final class GlobeTests: XCTestCase {
+    private let size = CGSize(width: 402, height: 874)
+
+    func testProjectionRoundTrip() {
+        let cam = GlobeCamera(lat: 30, lon: -20, radius: 600, offsetY: 40)
+        for (lat, lon) in [(51.43, -0.21), (-34.89, -56.15), (40.7, -74.0), (14.7, -17.4), (30.0, -20.0)] {
+            let c = CLLocationCoordinate2D(latitude: lat, longitude: lon)
+            let (p, visible) = cam.project(c, in: size)
+            XCTAssertTrue(visible, "\(lat), \(lon) faces the viewer")
+            guard let back = cam.coordinate(at: p, in: size) else { return XCTFail("no inverse for \(lat), \(lon)") }
+            XCTAssertEqual(back.latitude, lat, accuracy: 0.01)
+            XCTAssertEqual(back.longitude, lon, accuracy: 0.01)
+        }
+        // the camera's centre point sits at the globe's centre on screen
+        let (centre, _) = cam.project(CLLocationCoordinate2D(latitude: 30, longitude: -20), in: size)
+        XCTAssertEqual(centre.x, size.width / 2, accuracy: 0.01)
+        XCTAssertEqual(centre.y, size.height / 2 + 40, accuracy: 0.01)
+        // the far side is hidden, and a point off the disc has no coordinate
+        XCTAssertFalse(cam.project(CLLocationCoordinate2D(latitude: -30, longitude: 160), in: size).1)
+        XCTAssertNil(cam.coordinate(at: CGPoint(x: -900, y: 0), in: size))
+    }
+
+    func testRevealFitsBothPointsInTheFreeArea() {
+        let rect = CGRect(x: 40, y: 262, width: 322, height: 202)
+        let pairs: [(CLLocationCoordinate2D, CLLocationCoordinate2D)] = [
+            (.init(latitude: -34.6, longitude: -58.4), .init(latitude: -34.9, longitude: -56.15)),   // 200 km
+            (.init(latitude: 48.85, longitude: 2.35), .init(latitude: 14.6, longitude: 121.0)),      // Paris → Manila
+            (.init(latitude: -33.9, longitude: 151.2), .init(latitude: 51.5, longitude: -0.1))]      // nearly antipodal
+        for (a, b) in pairs {
+            let cam = GlobeCamera.fit(a, b, in: rect, size: size)
+            for c in [a, b] {
+                let (p, visible) = cam.project(c, in: size)
+                XCTAssertTrue(visible, "both points face the viewer")
+                XCTAssertTrue(rect.insetBy(dx: -24, dy: -24).contains(p), "\(c) lands in the free area: \(p)")
+            }
+        }
+    }
+
+    func testPinchKeepsTheCoordinateUnderTheFingers() {
+        let start = GlobeCamera(lat: 20, lon: 10, radius: 300)
+        let finger = CGPoint(x: 260, y: 380)
+        guard let anchor = start.coordinate(at: finger, in: size) else { return XCTFail() }
+        let v = unitVector(lat: anchor.latitude, lon: anchor.longitude)
+        let zoomed = GlobeView<EmptyView>.zoomed(start, to: 900, keeping: v)
+        let (p, visible) = zoomed.project(anchor, in: size)
+        XCTAssertTrue(visible)
+        XCTAssertEqual(p.x, finger.x, accuracy: 1.5)
+        XCTAssertEqual(p.y, finger.y, accuracy: 1.5)
+        XCTAssertEqual(zoomed.radius, 900)
+    }
+
+    func testDragMovesTheGlobeWithTheFinger() {
+        let start = GlobeCamera(lat: 0, lon: 0, radius: 400)
+        let moved = GlobeView<EmptyView>.dragged(start, by: CGSize(width: 100, height: 0))
+        XCTAssertLessThan(moved.lon, 0, "dragging right brings the west into view")
+        XCTAssertEqual(moved.lat, 0, accuracy: 1e-9)
+        let up = GlobeView<EmptyView>.dragged(GlobeCamera(lat: 80, lon: 0, radius: 400), by: CGSize(width: 0, height: 900))
+        XCTAssertLessThanOrEqual(up.lat, 85, "never past the pole")
+    }
+
+    @MainActor func testSpinTurnsWestToEastAndStopFreezesIt() async throws {
+        let model = GlobeModel(camera: GlobeCamera(lat: 10, lon: 50, radius: 200))
+        model.startSpin(rate: 20)
+        try await Task.sleep(for: .milliseconds(300))
+        let during = model.displayCamera(at: Date())
+        XCTAssertLessThan(during.lon, 50)
+        model.stop()
+        XCTAssertFalse(model.isMoving)
+        XCTAssertEqual(model.camera.lon, during.lon, accuracy: 2)
+    }
+
+    func testGlobeDataLoads() {
+        let data = GlobeData.shared
+        XCTAssertGreaterThan(data.coarse.countries.count, 150)
+        XCTAssertGreaterThan(data.cityLabels.count, 300)
+        XCTAssertEqual(Set(data.seaLabels.map(\.name)).count, data.seaLabels.count, "each sea named once")
+        for c in data.coarse.countries.prefix(50) {
+            XCTAssertEqual((c.centre * c.centre).sum(), 1, accuracy: 1e-6)
+            XCTAssertLessThanOrEqual(c.reach, .pi)
+        }
+    }
+}

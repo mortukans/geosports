@@ -26,7 +26,7 @@ final class RoundModel {
     /// Bumped whenever the camera target is set, so the view flies even to an equal target.
     private(set) var cameraTick = 0
 
-    let map = MapModel()
+    let globe = GlobeModel()
     let context: RoundContext
     private let api: GameAPI
 

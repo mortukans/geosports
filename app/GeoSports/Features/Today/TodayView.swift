@@ -40,14 +40,18 @@ struct TodayView: View {
                 Spacer()
                 RunChipView(days: app.run)
             }
-            Text("today.matchday").font(GS.Font.display(34, .extraBold)).tracking(1.5).textCase(.uppercase)
-                .foregroundStyle(GS.Palette.turf).padding(.top, 14)
-            Text(verbatim: "\(app.todayNumber)")
-                .font(GS.Font.display(168)).foregroundStyle(GS.Palette.ink)
-                .minimumScaleFactor(0.5).lineLimit(1)
-                // a lime flag planted on the number (drops at 0.3 s, then flutters)
-                .overlay(alignment: .topTrailing) { MiniFlag(height: 46, delay: 0.3).offset(x: 26, y: 22) }
-                .padding(.top, -34).padding(.bottom, -30)
+            // MATCHDAY over the number; the flag is planted to the right of whichever of the two is wider,
+            // so a one-digit Matchday never puts it on the word.
+            VStack(alignment: .leading, spacing: 0) {
+                Text("today.matchday").font(GS.Font.display(34, .extraBold)).tracking(1.5).textCase(.uppercase)
+                    .foregroundStyle(GS.Palette.turf).padding(.top, 14)
+                Text(verbatim: "\(app.todayNumber)")
+                    .font(GS.Font.display(168)).foregroundStyle(GS.Palette.ink)
+                    .minimumScaleFactor(0.5).lineLimit(1)
+                    .padding(.top, -34).padding(.bottom, -30)
+            }
+            .fixedSize()
+            .overlay(alignment: .topTrailing) { MiniFlag(height: 46, delay: 0.3).offset(x: 40, y: 12) }
                 .accessibilityIdentifier("today.number")
         }
         .accessibilityElement(children: .combine)
