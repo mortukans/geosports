@@ -529,8 +529,9 @@ struct StoryCardMini: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(verbatim: "ON TARGET · 849").font(GS.Font.tier).tracking(0.8).foregroundStyle(.white)
-                .padding(.horizontal, 10).frame(height: 28).background(GS.Palette.pitch).offset(x: -18)
+                .padding(.horizontal, 10).frame(height: 28).background(GS.Palette.pitch)
                 .wipeIn(1.3)
+                .offset(x: -18)
             GSLabel("Tennis · Wimbledon · 1877")
             Text(verbatim: "STARTED TO PAY FOR A ROLLER").font(GS.Font.display(28)).foregroundStyle(GS.Palette.ink)
             Text(verbatim: "The club held its first lawn tennis championship in 1877 to buy a pony-drawn roller for its lawns. About 200 people paid a shilling each.")
