@@ -353,7 +353,7 @@ struct FlagStage: View {
     private let flag = CGPoint(x: 227, y: 340), answer = CGPoint(x: 163, y: 260)
     var body: some View {
         TimelineView(.animation) { t in
-            let p = LaunchConfig.isUITest ? 0.86 : t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 6) / 6     // 0…1
+            let p: Double = LaunchConfig.isUITest ? 0.86 : t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 6) / 6     // 0…1
             ZStack(alignment: .topLeading) {
                 Image("onb-map").resizable().frame(width: 390, height: 520)
                 Path { $0.move(to: flag); $0.addLine(to: answer) }
@@ -361,8 +361,8 @@ struct FlagStage: View {
                 AnswerSpot().scaleEffect(pop(p, at: 0.38)).position(answer)
                 // finger tap at the flag spot (0–13 %): scale 1.7 → 1 → 0.7 while it flashes in and out
                 Circle().stroke(GS.Palette.ink.opacity(0.7), lineWidth: 2.5).frame(width: 34, height: 34)
-                    .scaleEffect(p < 0.07 ? 1.7 - 0.7 * p / 0.07 : 1 - 0.3 * min(1, (p - 0.07) / 0.06))
-                    .opacity(p < 0.07 ? 0.95 * p / 0.07 : max(0, 0.95 * (1 - (p - 0.07) / 0.06)))
+                    .scaleEffect(tapScale(p))
+                    .opacity(tapOpacity(p))
                     .position(flag)
                 FlagPin(plantID: Int(t.date.timeIntervalSinceReferenceDate / 6), flutter: false).offset(x: flag.x - 2, y: flag.y - 46)
                     .opacity(p > 0.13 && p < 0.95 ? 1 : 0)
@@ -380,6 +380,14 @@ struct FlagStage: View {
         .accessibilityElement().accessibilityLabel(Text("onb.flag.a11y"))
     }
     private func ramp(_ p: Double, _ a: Double, _ b: Double) -> Double { p > 0.95 ? 0 : min(1, max(0, (p - a) / (b - a))) }
+    private func tapScale(_ p: Double) -> CGFloat {
+        if p < 0.07 { return CGFloat(1.7 - 0.7 * p / 0.07) }
+        return CGFloat(1 - 0.3 * min(1, (p - 0.07) / 0.06))
+    }
+    private func tapOpacity(_ p: Double) -> Double {
+        if p < 0.07 { return 0.95 * p / 0.07 }
+        return max(0, 0.95 * (1 - (p - 0.07) / 0.06))
+    }
     private func pop(_ p: Double, at a: Double) -> Double { let q = ramp(p, a, a + 0.1); return q < 0.6 ? q / 0.6 * 1.35 : 1.35 - (q - 0.6) / 0.4 * 0.35 }
 }
 
