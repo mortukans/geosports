@@ -11,6 +11,9 @@ struct RoundScreen: View {
     @State private var confirmLeave = false
     /// Markers of the reveal appear once the camera has landed.
     @State private var revealShown = false
+    /// EXPERIMENT: aim on a 3D globe; pinch in hands over to the flat atlas.
+    @State private var onGlobe = true
+    @State private var globe = GlobeCamera(lon: -20, lat: 15, radius: 170)
     /// Bumped when a lock-in fails: the button shakes.
     @State private var failTick = 0
 
@@ -60,6 +63,25 @@ struct RoundScreen: View {
             let top = geo.safeAreaInsets.top
             let interactive = model.phase == .aiming || model.phase == .planted
             ZStack(alignment: .top) {
+                if onGlobe && (model.phase == .aiming || model.phase == .planted || model.phase == .submitting) {
+                    GlobeMap(camera: $globe, interactive: interactive, onTap: { c in model.plant(at: Coordinate(c)) },
+                             onZoomIn: { c in
+                                 let p = EqualEarth.project(c)
+                                 model.map.fly(to: MapCamera(center: p, scale: 181.8026 * 1.7), duration: 0)
+                                 withAnimation(.easeInOut(duration: 0.35)) { onGlobe = false }
+                             }) { cam, center in
+                        if let f = model.flag {
+                            let (p, visible) = cam.project(lon: f.lon, lat: f.lat, center: center)
+                            if visible {
+                                FlagPin(plantID: model.plantID, flutter: !LaunchConfig.isUITest)
+                                    .position(x: p.x + 20, y: p.y - 20).allowsHitTesting(false)
+                            }
+                        }
+                    }
+                    .ignoresSafeArea()
+                    .transition(.opacity.combined(with: .scale(scale: 1.15)))
+                    .accessibilityIdentifier("round.globe")
+                } else {
                 AtlasMap(model: model.map, interactive: interactive, showLabels: true,
                          reserved: reserved(size: size, top: top),
                          onTap: { c in model.plant(at: Coordinate(c)) }) { cam, mapSize in
@@ -72,6 +94,21 @@ struct RoundScreen: View {
                     if let c = model.map.camera.coordinate(at: CGPoint(x: size.width / 2, y: size.height / 2), in: size) { model.plant(at: Coordinate(c)) }
                 }
                 .accessibilityIdentifier("round.map")
+                .transition(.opacity)
+                .overlay(alignment: .topTrailing) {
+                    if model.phase == .aiming || model.phase == .planted {
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.35)) { onGlobe = true }
+                        } label: {
+                            Image(systemName: "globe.europe.africa.fill").font(.system(size: 20)).foregroundStyle(GS.Palette.turf)
+                                .frame(width: 48, height: 48).background(.white, in: Circle()).gsFloat()
+                        }
+                        .accessibilityLabel(Text(verbatim: "Back to the globe"))
+                        .accessibilityIdentifier("round.toGlobe")
+                        .padding(.trailing, 16).padding(.top, 230)
+                    }
+                }
+                }
 
                 VStack(spacing: 12) {
                     topBar
@@ -98,9 +135,11 @@ struct RoundScreen: View {
         switch model.camera {
         case .world:
             revealShown = false
+            onGlobe = true
             model.map.fly(to: .world(fitting: size.width), duration: model.current == 0 ? 0 : 1.1)
         case .fit(let a, let b):
             revealShown = false
+            onGlobe = false
             let rect = CGRect(x: 60, y: 300, width: size.width - 120, height: max(110, size.height - 300 - 430))
             model.map.fly(to: .fit(a.coordinate, b.coordinate, in: rect, viewSize: size))
             Task {
