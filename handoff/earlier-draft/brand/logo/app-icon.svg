@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="GeoSports app icon">
+  <!-- Full-bleed square: iOS applies the corner mask. Mowing stripes = the brand's "world is the pitch" texture. -->
+  <rect width="1024" height="1024" fill="#0E8F47"/>
+  <g fill="#12A150"><rect x="0" width="128" height="1024"/><rect x="256" width="128" height="1024"/><rect x="512" width="128" height="1024"/><rect x="768" width="128" height="1024"/></g>
+  <g transform="translate(192 150) scale(10)">
+    <defs><clipPath id="p"><path d="M32 3C18.2 3 7 14.2 7 28c0 18 25 33 25 33s25-15 25-33C57 14.2 45.8 3 32 3z"/></clipPath></defs>
+    <path d="M32 6.5C18.2 6.5 7 17.7 7 31.500c0 18 25 33 25 33s25-15 25-33C57 17.7 45.8 6.5 32 6.5z" fill="#075C2B" opacity=".45"/>
+    <path d="M32 3C18.2 3 7 14.2 7 28c0 18 25 33 25 33s25-15 25-33C57 14.2 45.8 3 32 3z" fill="#FFFFFF"/>
+    <g clip-path="url(#p)" fill="none" stroke="#0B7A3B" stroke-width="3.2"><line x1="0" y1="28" x2="64" y2="28"/><circle cx="32" cy="28" r="12.5"/></g>
+    <circle cx="32" cy="28" r="3.4" fill="#0B7A3B"/>
+  </g>
+</svg>

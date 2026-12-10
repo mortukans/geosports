@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoSports — Brand book & screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pitch:#12A150; --pitch-deep:#0B7A3B; --pitch-dark:#075C2B; --mint:#E3F1EA; --mint-2:#D6EADF;
+  --chalk:#F6F8F3; --white:#FFFFFF; --ink:#0F1F17; --mute:#5C6B62; --hair:#DDE5DC;
+  --lime:#C6F24E; --gold:#F2B01E; --orange:#F08A24; --red:#E5484D; --sky:#2F7DD1;
+  --display:'Archivo','Arial Black',system-ui,sans-serif;
+  --body:-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--chalk);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.d{font-family:var(--display);font-stretch:118%;font-weight:800;letter-spacing:-.01em;line-height:1.05;text-wrap:balance}
+h2{font-size:34px;margin-bottom:6px}
+h3{font-size:17px;font-stretch:110%;margin-bottom:6px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pitch-deep);margin-bottom:10px}
+.lead{color:var(--mute);max-width:64ch;margin-bottom:28px}
+section{padding:64px 0;border-bottom:1px solid var(--hair)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--white);border:1px solid var(--hair);border-radius:20px;padding:22px}
+.card p,.card li{color:var(--mute);font-size:14.5px}
+.card ul{padding-left:18px}
+small,.cap{font-size:12.5px;color:var(--mute)}
+code{font-family:var(--mono);font-size:12.5px;background:var(--mint);padding:1px 6px;border-radius:6px;color:var(--pitch-dark)}
+
+/* cover */
+.cover{background:var(--pitch-deep);color:#fff;position:relative;overflow:hidden;border:0;padding:84px 0 76px}
+.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 90px,rgba(255,255,255,.055) 90px 180px)}
+.cover .wrap{position:relative}
+.cover h1{font-size:clamp(44px,8vw,92px);font-stretch:125%;margin:18px 0 14px}
+.cover h1 b{color:var(--lime);font-weight:800}
+.cover p{max-width:56ch;color:#D7EBDD;font-size:18px}
+.cover .eyebrow{color:var(--lime)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.toc a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.toc a:hover{background:#fff;color:var(--pitch-deep)}
+
+/* logo */
+.logobox{display:grid;place-items:center;min-height:190px;border-radius:20px;border:1px solid var(--hair);padding:22px}
+.wm{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-stretch:125%;font-size:36px;letter-spacing:-.02em}
+.wm i{font-style:normal;color:var(--pitch-deep)}
+.icon{width:120px;height:120px;border-radius:27px;overflow:hidden;box-shadow:0 10px 24px rgba(7,92,43,.25)}
+
+/* colour */
+.sw{border-radius:16px;overflow:hidden;border:1px solid var(--hair);background:#fff}
+.sw .c{height:86px}
+.sw .t{padding:10px 12px;font-size:13px}
+.sw .t b{display:block;font-size:14px}
+.sw .t span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.tier{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.tier:last-child{border:0}
+.dot{width:22px;height:22px;border-radius:7px;flex:none}
+.tier span{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+
+/* type */
+.spec{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--hair)}
+.spec:last-child{border:0}
+.spec .k{font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+/* components */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 24px;border-radius:16px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:16px;border:0;background:var(--pitch-deep);color:#fff;box-shadow:0 4px 0 var(--pitch-dark)}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--hair);border:1.5px solid var(--hair)}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:0 4px 0 #9BC72B}
+.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--mint);color:var(--pitch-dark);font-size:13px;font-weight:600}
+.chip.gold{background:#FDF1D2;color:#8A5E00}
+.chip.ink{background:var(--ink);color:#fff}
+
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:44px 28px;justify-items:center}
+.fig{width:320px}
+.fig figcaption{margin-top:14px}
+.fig figcaption b{font-family:var(--display);font-stretch:110%;font-size:15px;display:block}
+.fig figcaption span{font-size:13px;color:var(--mute);display:block;margin-top:3px}
+.ph{width:320px;height:692px;border-radius:46px;border:9px solid var(--ink);background:var(--chalk);overflow:hidden;position:relative;font-family:var(--body);font-size:14px;display:flex;flex-direction:column}
+.sb{height:42px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 6px;font-weight:600;font-size:13px}
+.sb i{font-style:normal;letter-spacing:1px;font-size:11px}
+.bd{flex:1;min-height:0;padding:8px 18px 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.tab{height:72px;flex:none;display:flex;background:#fff;border-top:1px solid var(--hair);padding:8px 10px 0}
+.tab div{flex:1;text-align:center;font-size:10.5px;color:var(--mute);font-weight:600}
+.tab div svg{display:block;margin:0 auto 3px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab .on{color:var(--pitch-deep)}
+.pc{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:16px}
+.hd{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:13.5px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{margin-left:auto}
+.num{font-family:var(--display);font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
+.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.map{display:block;width:100%;background:var(--mint)}
+.mapbox{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--hair)}
+.mapbox.full{border-radius:0;border:0;margin:0 -18px;flex:1;min-height:0}
+.mapbox.full .map{height:100%}
+.pin{position:absolute;width:26px;height:26px;transform:translate(-50%,-92%)}
+.tgt{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);transform:translate(-50%,-50%)}
+.clue{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(15,31,23,.08)}
+.clue p{font-size:16px;font-weight:600;line-height:1.3;color:var(--ink)}
+.float{position:absolute;left:14px;right:14px}
+.steps{display:flex;gap:5px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--hair)}
+.steps i.d{background:var(--pitch)} .steps i.n{background:var(--ink)}
+.sq{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px;color:#fff}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.li:last-child{border:0}
+.tight .li{padding:7px 0}
+.av{width:30px;height:30px;border-radius:50%;background:var(--mint-2);display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--pitch-dark);flex:none}
+.rk{width:20px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.seg{display:flex;background:var(--mint);border-radius:12px;padding:3px}
+.seg span{flex:1;text-align:center;padding:7px 0;border-radius:9px;font-size:13px;font-weight:600;color:var(--pitch-dark)}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal span{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--hair)}
+.cal .h{background:none;border:0;color:var(--mute);font-size:10px;aspect-ratio:auto}
+.cal .g{background:var(--pitch);color:#fff;border-color:var(--pitch)} .cal .y{background:var(--lime);border-color:var(--lime)} .cal .o{background:var(--orange);color:#fff;border-color:var(--orange)} .cal .l{color:#B5C2B8}
+.cal .t{box-shadow:0 0 0 2px var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.bar i{height:16px;border-radius:5px;background:var(--pitch)}
+.tog{width:44px;height:26px;border-radius:13px;background:var(--pitch);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tog.off{background:var(--hair)} .tog.off::after{right:auto;left:3px}
+.green{background:var(--pitch-deep);color:#fff}
+.green .sb{color:#fff}
+.stripes{background:repeating-linear-gradient(90deg,var(--pitch-deep) 0 40px,#0E8444 40px 80px)}
+.plan{border:2px solid var(--hair);border-radius:16px;padding:12px 14px;background:#fff;color:var(--ink)}
+.plan.on{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime)}
+.share{background:var(--pitch-deep);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.share::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.06) 34px 68px)}
+.share>*{position:relative}
+footer{padding:40px 0 70px;color:var(--mute);font-size:13px}
+@media (max-width:520px){.spec{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Reusable symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="pinclip"><path d="M32 3C18.2 3 7 14.2 7 28c0 18 25 33 25 33s25-15 25-33C57 14.2 45.8 3 32 3z"/></clipPath>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <path d="M32 3C18.2 3 7 14.2 7 28c0 18 25 33 25 33s25-15 25-33C57 14.2 45.8 3 32 3z" fill="#0B7A3B"/>
+      <g clip-path="url(#pinclip)" fill="none" stroke="#fff" stroke-width="3.2"><line x1="0" y1="28" x2="64" y2="28"/><circle cx="32" cy="28" r="12.5"/></g>
+      <circle cx="32" cy="28" r="3.2" fill="#C6F24E"/>
+    </symbol>
+    <symbol id="mark-w" viewBox="0 0 64 64">
+      <path d="M32 3C18.2 3 7 14.2 7 28c0 18 25 33 25 33s25-15 25-33C57 14.2 45.8 3 32 3z" fill="#fff"/>
+      <g clip-path="url(#pinclip)" fill="none" stroke="#0B7A3B" stroke-width="3.2"><line x1="0" y1="28" x2="64" y2="28"/><circle cx="32" cy="28" r="12.5"/></g>
+      <circle cx="32" cy="28" r="3.2" fill="#0B7A3B"/>
+    </symbol>
+    <symbol id="pin-ink" viewBox="0 0 64 64">
+      <path d="M32 3C18.2 3 7 14.2 7 28c0 18 25 33 25 33s25-15 25-33C57 14.2 45.8 3 32 3z" fill="#0F1F17" stroke="#fff" stroke-width="3"/>
+      <circle cx="32" cy="28" r="9" fill="#C6F24E"/>
+    </symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M12 22s7-5.2 7-11a7 7 0 0 0-14 0c0 5.800 7 11 7 11z"/><circle cx="12" cy="11" r="2.500"/></symbol>
+    <symbol id="i-rank" viewBox="0 0 24 24"><path d="M4 20V11M12 20V4M20 20v-6"/></symbol>
+    <symbol id="i-arch" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></symbol>
+  </defs>
+</svg>
+
+<section class="cover">
+  <div class="wrap">
+    <div class="eyebrow">Brand book &amp; screen design · v1.0 · light theme</div>
+    <svg width="72" height="72"><use href="#mark-w"/></svg>
+    <h1>Geo<b>Sports</b></h1>
+    <p>One clue. One pin. One true story. A daily geography game for people who love sports, history and the world. Five questions, about a minute, every day.</p>
+    <div class="toc">
+      <a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#map">Map style</a><a href="#components">Components</a><a href="#voice">Voice</a><a href="#screens">Screens</a><a href="#handoff">Developer hand-off</a>
+    </div>
+  </div>
+</section>
+
+<section id="idea"><div class="wrap">
+  <div class="eyebrow">01 · Brand idea</div>
+  <h2>The world is the pitch.</h2>
+  <p class="lead">Every visual choice comes from one picture: a freshly mown pitch seen from above, with a single pin dropped on it. Clean chalk lines, grass green, lots of white space. Nothing shouts, nothing scrolls forever.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Calm, not noisy</h3><p>No feeds, comments or badges begging for attention. One game a day, then the app is finished with you.</p></div>
+    <div class="card"><h3>Sporty, not macho</h3><p>Stadium energy in the type and the green. Friendly rounded corners and plain words everywhere else.</p></div>
+    <div class="card"><h3>True, not trivia</h3><p>The story after each answer is the reward. Every story is a real, sourced fact told in three or four sentences.</p></div>
+  </div>
+</div></section>
+
+<section id="logo"><div class="wrap">
+  <div class="eyebrow">02 · Logo</div>
+  <h2>Pin, pitch, planet.</h2>
+  <p class="lead">The mark is a map pin whose head carries a centre circle and halfway line. It reads three ways at once: a place on a map, the middle of a pitch, a globe with its equator. The lime dot is the kick-off spot, and the exact answer.</p>
+  <div class="grid g3">
+    <div class="logobox" style="background:#fff"><div class="wm"><svg width="56" height="56"><use href="#mark"/></svg><span>Geo<i>Sports</i></span></div></div>
+    <div class="logobox stripes" style="border:0"><div class="wm" style="color:#fff"><svg width="56" height="56"><use href="#mark-w"/></svg><span>Geo<i style="color:var(--lime)">Sports</i></span></div></div>
+    <div class="logobox" style="background:var(--mint)">
+      <div class="icon"><svg viewBox="0 0 1024 1024" width="120" height="120"><rect width="1024" height="1024" fill="#0E8F47"/><g fill="#12A150"><rect width="128" height="1024"/><rect x="256" width="128" height="1024"/><rect x="512" width="128" height="1024"/><rect x="768" width="128" height="1024"/></g><g transform="translate(192 150) scale(10)"><path d="M32 6.500C18.2 6.500 7 17.700 7 31.500c0 18 25 33 25 33s25-15 25-33C57 17.700 45.800 6.500 32 6.500z" fill="#075C2B" opacity=".45"/><use href="#mark-w" width="64" height="64"/></g></svg></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>Clear space</h3><p>Keep a margin equal to the lime dot's diameter ×3 on all sides. Minimum size: mark 20 pt, wordmark lock-up 96 pt wide.</p></div>
+    <div class="card"><h3>Wordmark</h3><p>Archivo ExtraBold at width 125. "Geo" in Ink, "Sports" in Pitch Deep. On green: white and Lime. One word, capital G and S.</p></div>
+    <div class="card"><h3>Don't</h3><ul><li>Recolour the pin outside the palette</li><li>Add a ball, flag or globe illustration</li><li>Tilt, outline or add a shadow to the mark</li><li>Write "Geo Sports" or "GEOSPORTS" in body text</li></ul></div>
+  </div>
+  <p class="cap" style="margin-top:14px">Files: <code>brand/logo/mark.svg</code> <code>mark-mono.svg</code> <code>wordmark.svg</code> <code>app-icon.svg</code> (1024, full bleed)</p>
+</div></section>
+
+<section id="colour"><div class="wrap">
+  <div class="eyebrow">03 · Colour</div>
+  <h2>Grass, chalk and one flash of lime.</h2>
+  <p class="lead">Green carries the brand. Chalk and white carry the reading. Lime is the highlight and is used sparingly: the exact answer, the selected plan, a new record.</p>
+  <div class="grid g4">
+    <div class="sw"><div class="c" style="background:var(--pitch-deep)"></div><div class="t"><b>Pitch Deep</b><span>#0B7A3B · buttons, links</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--pitch)"></div><div class="t"><b>Pitch</b><span>#12A150 · fills, charts</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--pitch-dark)"></div><div class="t"><b>Pitch Dark</b><span>#075C2B · pressed, shadows</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--lime)"></div><div class="t"><b>Lime</b><span>#C6F24E · highlight only</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--chalk)"></div><div class="t"><b>Chalk</b><span>#F6F8F3 · app background</span></div></div>
+    <div class="sw"><div class="c" style="background:#fff"></div><div class="t"><b>Line White</b><span>#FFFFFF · cards, land</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--mint)"></div><div class="t"><b>Mint</b><span>#E3F1EA · sea, chips</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--ink)"></div><div class="t"><b>Ink</b><span>#0F1F17 · text, your pin</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--mute)"></div><div class="t"><b>Mute</b><span>#5C6B62 · secondary text</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--hair)"></div><div class="t"><b>Hairline</b><span>#DDE5DC · borders</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--gold)"></div><div class="t"><b>Trophy Gold</b><span>#F2B01E · bullseye, Pro</span></div></div>
+    <div class="sw"><div class="c" style="background:var(--red)"></div><div class="t"><b>Card Red</b><span>#E5484D · miss, errors</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Score tiers</h3>
+      <div class="tier"><i class="dot" style="background:var(--gold)"></i><b>Bullseye</b> 950–1000<span>🎯 within ~100 km</span></div>
+      <div class="tier"><i class="dot" style="background:var(--pitch)"></i><b>Close</b> 700–949<span>🟩 ~100–700 km</span></div>
+      <div class="tier"><i class="dot" style="background:var(--lime)"></i><b>Right region</b> 400–699<span>🟨 ~700–1,800 km</span></div>
+      <div class="tier"><i class="dot" style="background:var(--orange)"></i><b>Wrong region</b> 150–399<span>🟧 ~1,800–3,800 km</span></div>
+      <div class="tier"><i class="dot" style="background:var(--red)"></i><b>Miles off</b> 0–149<span>🟥 beyond ~3,800 km</span></div>
+    </div>
+    <div class="card">
+      <h3>Contrast rules</h3>
+      <ul>
+        <li>White text only on Pitch Deep, Pitch Dark or Ink (≥ 5:1). Never white on Pitch or Lime.</li>
+        <li>Ink text on Lime, Gold, Mint and Chalk.</li>
+        <li>Tier colours never appear alone: always with a number, label or emoji.</li>
+        <li>Dark theme is planned for v1.1 and uses the same tokens with a second value each.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="type"><div class="wrap">
+  <div class="eyebrow">04 · Typography</div>
+  <h2>Scoreboard headlines, quiet reading.</h2>
+  <p class="lead">Two families. Archivo (open licence, variable width) set wide and heavy for headlines and numbers, like a stadium scoreboard. SF Pro, the iOS system font, for everything you read. All sizes scale with Dynamic Type.</p>
+  <div class="card">
+    <div class="spec"><span class="k">Display · 34/36<br>Archivo 800 · wdth 118</span><span class="d" style="font-size:34px">Drop your pin.</span></div>
+    <div class="spec"><span class="k">Title · 26/28<br>Archivo 800 · wdth 118</span><span class="d" style="font-size:26px">Today's five</span></div>
+    <div class="spec"><span class="k">Score · 56/56<br>Archivo 800 · tabular</span><span class="num" style="font-size:56px;line-height:1">4,215</span></div>
+    <div class="spec"><span class="k">Clue · 17/23<br>SF Pro Semibold</span><span style="font-size:17px;font-weight:600">The first World Cup final was played in this city in 1930.</span></div>
+    <div class="spec"><span class="k">Body · 16/24<br>SF Pro Regular</span><span style="font-size:16px">The stadium was built in nine months and opened five days after the tournament had already started.</span></div>
+    <div class="spec"><span class="k">Label · 11/14<br>SF Mono Medium · caps +10%</span><span class="lbl" style="font-size:11px">Question 3 of 5 · 204 km away</span></div>
+  </div>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <div class="eyebrow">05 · Map style</div>
+  <h2>A map that looks like a pitch.</h2>
+  <p class="lead">The map is the main character, so it gets its own style. White land, mint sea, and faint mowing stripes every 15° of longitude. No country labels, no city names, no roads: the player must know the place, not read it.</p>
+  <div class="grid g2">
+    <div class="mapbox"><svg class="map" data-vb="0 8 360 150" style="aspect-ratio:360/150"></svg>
+      <svg class="pin" style="left:34.4%;top:77.900%"><use href="#pin-ink"/></svg></div>
+    <div class="card">
+      <h3>Rules</h3>
+      <ul>
+        <li><b>Land</b> Line White with a 1 pt Hairline coast. Country borders at 0.5 pt, only when zoomed in past a continent.</li>
+        <li><b>Sea</b> Mint, with Mint-2 stripes.</li>
+        <li><b>Your pin</b> Ink with a Lime centre. <b>The answer</b> Gold dot with a white ring.</li>
+        <li><b>Distance line</b> dashed Ink, 2 pt, drawn as a great-circle arc, with the distance in a pill at its midpoint.</li>
+        <li><b>Labels</b> appear only after the reveal (answer name, country).</li>
+        <li>Built on MapKit with a custom overlay renderer. See the tech plan.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="components"><div class="wrap">
+  <div class="eyebrow">06 · Components</div>
+  <h2>Chunky, tappable, few.</h2>
+  <p class="lead">Corner radii 20 (cards), 16 (buttons), 12 (segments), full (chips). Buttons have a solid 4 pt bottom edge that collapses on press, like a physical button. Spacing on a 4 pt grid; screen margins 18.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Buttons</h3>
+      <div style="display:grid;gap:12px;margin-top:10px">
+        <span class="btn w">Confirm pin</span>
+        <span class="btn sec w">Share score</span>
+        <span class="btn lime w">Start free trial</span>
+      </div>
+      <p style="margin-top:12px">Height 54. One primary button per screen. Lime is reserved for Pro.</p>
+    </div>
+    <div class="card">
+      <h3>Chips, steps, tiers</h3>
+      <div class="row" style="flex-wrap:wrap;margin:10px 0 14px"><span class="chip">🔥 12-day streak</span><span class="chip gold">PRO</span><span class="chip ink">204 km</span></div>
+      <div class="steps" style="margin-bottom:14px"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div>
+      <div class="row"><span class="sq" style="background:var(--gold)">🎯</span><span class="sq" style="background:var(--pitch)">903</span><span class="sq" style="background:var(--lime);color:var(--ink)">610</span><span class="sq" style="background:var(--orange)">288</span><span class="sq" style="background:var(--red)">41</span></div>
+      <p style="margin-top:12px">Motion: pin drops with a spring (0.35 s), the distance line draws in 0.6 s, the score counts up in 0.8 s. With Reduce Motion on, all three appear instantly. Haptics: light on pin drop, success on bullseye.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="voice"><div class="wrap">
+  <div class="eyebrow">07 · Voice</div>
+  <h2>A friend who knows things.</h2>
+  <p class="lead">Short sentences. Plain words. Dry humour allowed, exclamation marks rationed. We never mock a bad guess.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Say</h3><ul><li>"Drop your pin."</li><li>"204 km away. Right river, wrong bank."</li><li>"Bullseye. You've been there, haven't you?"</li><li>"Back tomorrow. Five new places."</li></ul></div>
+    <div class="card"><h3>Don't say</h3><ul><li>"Awesome job, superstar!!!"</li><li>"Oops! That's wrong."</li><li>"Unlock unlimited premium content now"</li><li>"Did you know…?" (just tell the story)</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Writing a clue and a story</h3>
+    <ul>
+      <li><b>Clue</b> ≤ 110 characters, points to exactly one place, never names it or its country, answerable without a search.</li>
+      <li><b>Story</b> 40–70 words, one surprising true fact with a year, a name or a number in it. One source link stored with each story.</li>
+      <li><b>Mix of five</b> each day: two sports, one history, one culture or nature, one wildcard. Easy first, hardest fourth, a crowd-pleaser last.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <div class="eyebrow">08 · Screens</div>
+  <h2>Every screen, in order of play.</h2>
+  <p class="lead">18 screens at 390 pt width (shown at 320). Sample day: 14 June. Each caption names the SwiftUI view it maps to.</p>
+
+  <div class="phones">
+
+  <!-- 1 Onboarding -->
+  <figure class="fig"><div class="ph green stripes">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-bottom:26px;color:#fff">
+      <svg width="54" height="54" style="margin-top:22px"><use href="#mark-w"/></svg>
+      <div class="hd" style="font-size:34px;margin-top:8px">One clue.<br>One pin.<br><span style="color:var(--lime)">One true story.</span></div>
+      <div style="display:grid;gap:14px;margin-top:14px;font-size:15px">
+        <div class="row"><span class="sq" style="background:#fff;color:var(--pitch-deep)">1</span>Read a clue that points to one place on Earth.</div>
+        <div class="row"><span class="sq" style="background:#fff;color:var(--pitch-deep)">2</span>Drop your pin. Closer means more points.</div>
+        <div class="row"><span class="sq" style="background:#fff;color:var(--pitch-deep)">3</span>See your score, then read the story.</div>
+      </div>
+      <div style="margin-top:auto;display:grid;gap:10px">
+        <span class="btn lime w">Play today's five</span>
+        <div style="text-align:center;font-size:12.5px;color:#CFE6D6">Five questions a day. About a minute.</div>
+      </div>
+    </div>
+  </div><figcaption><b>01 · Welcome</b><span><code>WelcomeView</code> First launch only. No sign-in wall: the player goes straight into today's game.</span></figcaption></figure>
+
+  <!-- 2 Today -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div class="row"><svg width="30" height="30"><use href="#mark"/></svg><span class="chip sp">🔥 12</span></div>
+      <div><div class="lbl">Saturday 14 June · No. 214</div><div class="hd" style="margin-top:4px">Today's five</div></div>
+      <div class="mapbox"><svg class="map" data-vb="0 14 360 138" style="aspect-ratio:360/138"></svg>
+        <svg class="pin" style="left:50%;top:52%;width:34px;height:34px"><use href="#mark"/></svg></div>
+      <div class="pc"><div class="row"><div><div style="font-weight:700;font-size:15px">Five places. One minute.</div><div class="sub">2 sport · 1 history · 1 nature · 1 wildcard</div></div></div>
+        <span class="btn w" style="margin-top:14px">Play</span></div>
+      <div class="pc row"><div><div class="lbl">Yesterday</div><div class="num" style="font-size:22px">3,870</div></div><div class="sp" style="font-size:17px;letter-spacing:2px">🟩🎯🟨🟩🟧</div></div>
+    </div>
+    <div class="tab"><div class="on"><svg><use href="#i-today"/></svg>Today</div><div><svg><use href="#i-rank"/></svg>Ranks</div><div><svg><use href="#i-arch"/></svg>Archive</div><div><svg><use href="#i-me"/></svg>Me</div></div>
+  </div><figcaption><b>02 · Today (not played)</b><span><code>TodayView</code> Home tab. One action. Streak chip top right, yesterday's result below.</span></figcaption></figure>
+
+  <!-- 3 Clue + map -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-top:4px;gap:0">
+      <div class="row" style="padding-bottom:10px"><span style="font-size:20px;color:var(--mute)">✕</span><div class="steps" style="flex:1"><i class="n"></i><i></i><i></i><i></i><i></i></div><span class="lbl">1 / 5</span></div>
+      <div class="mapbox full"><svg class="map" data-vb="82 30 80 148" preserveAspectRatio="xMidYMid slice"></svg>
+        <div class="float" style="top:12px"><div class="clue"><div class="lbl" style="margin-bottom:5px;color:var(--pitch-deep)">⚽ Sport</div><p>The first World Cup final was played in this city in 1930.</p></div></div>
+        <div class="float" style="bottom:16px;text-align:center"><span class="chip ink" style="height:34px">Tap the map to drop your pin</span></div>
+      </div>
+    </div>
+  </div><figcaption><b>03 · Clue</b><span><code>RoundView</code> state <code>.aiming</code>. Map fills the screen, pinch to zoom. No timer. The clue card collapses to one line when the map is dragged.</span></figcaption></figure>
+
+  <!-- 4 Pin placed -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-top:4px;gap:0">
+      <div class="row" style="padding-bottom:10px"><span style="font-size:20px;color:var(--mute)">✕</span><div class="steps" style="flex:1"><i class="n"></i><i></i><i></i><i></i><i></i></div><span class="lbl">1 / 5</span></div>
+      <div class="mapbox full"><svg class="map" data-vb="114 112 18 26" preserveAspectRatio="xMidYMid slice"></svg>
+        <svg class="pin" style="left:42.200%;top:48.500%;width:34px;height:34px"><use href="#pin-ink"/></svg>
+        <div class="float" style="top:12px"><div class="clue" style="padding:10px 14px"><p style="font-size:13.500px">The first World Cup final was played in this city in 1930.</p></div></div>
+        <div class="float" style="bottom:16px"><span class="btn w">Confirm pin</span><div style="text-align:center;font-size:12px;color:var(--mute);margin-top:10px">Drag the pin to adjust</div></div>
+      </div>
+    </div>
+  </div><figcaption><b>04 · Pin placed</b><span><code>RoundView</code> state <code>.placed</code>. Pin is draggable until confirmed. The guess is sent to the server only on Confirm.</span></figcaption></figure>
+
+  <!-- 5 Reveal -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-top:4px;gap:0">
+      <div class="row" style="padding-bottom:10px"><span style="font-size:20px;color:var(--mute)">✕</span><div class="steps" style="flex:1"><i class="d"></i><i></i><i></i><i></i><i></i></div><span class="lbl">1 / 5</span></div>
+      <div class="mapbox full" style="flex:0 0 330px"><svg class="map" data-vb="114 115.5 18 18.6" preserveAspectRatio="xMidYMid slice"></svg>
+        <svg style="position:absolute;inset:0;width:100%;height:100%"><line x1="41.8%" y1="48.9%" x2="54.7%" y2="50.5%" stroke="#0F1F17" stroke-width="2" stroke-dasharray="5 5"/></svg>
+        <svg class="pin" style="left:41.8%;top:48.9%;width:30px;height:30px"><use href="#pin-ink"/></svg>
+        <i class="tgt" style="left:54.7%;top:50.5%"></i>
+        <span class="chip ink" style="position:absolute;left:44%;top:55%;transform:translateX(-50%)">204 km</span>
+        <span style="position:absolute;left:58.5%;top:53%;font-weight:700;font-size:13px">Montevideo<br><span class="sub" style="font-size:11.500px;font-weight:500">Uruguay</span></span>
+      </div>
+      <div style="padding:16px 0 0;display:grid;gap:12px">
+        <div class="row"><div><div class="lbl" style="color:var(--pitch-deep)">🟩 Close</div><div class="num" style="font-size:52px;line-height:1">903</div></div><div class="sp sub" style="text-align:right">Right river,<br>wrong bank.</div></div>
+        <span class="btn w">Read the story</span>
+      </div>
+    </div>
+  </div><figcaption><b>05 · Reveal</b><span><code>RoundView</code> state <code>.revealed</code>. Map zooms to fit both points, line draws, score counts up.</span></figcaption></figure>
+
+  <!-- 6 Story -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-top:4px">
+      <div class="row"><span style="font-size:20px;color:var(--mute)">✕</span><div class="steps" style="flex:1"><i class="d"></i><i></i><i></i><i></i><i></i></div><span class="lbl">1 / 5</span></div>
+      <div class="mapbox" style="height:120px"><svg class="map" data-vb="104 108 40 30" style="height:100%" preserveAspectRatio="xMidYMid slice"></svg><i class="tgt" style="left:49.5%;top:62%"></i></div>
+      <div><div class="lbl" style="color:var(--pitch-deep)">The story · Montevideo, Uruguay</div>
+      <div class="hd" style="font-size:23px;margin-top:6px">The stadium that wasn't ready</div></div>
+      <p style="font-size:15.500px;line-height:1.55">Uruguay built the Estadio Centenario in about nine months for the first World Cup. Heavy rain delayed the work, so the stadium opened on 18 July 1930, five days after the tournament had started. Twelve days later Uruguay beat Argentina 4–2 there to become the first world champions.</p>
+      <div class="row"><span class="chip">+903</span><span class="sub sp">Source ↗</span></div>
+      <span class="btn w" style="margin-top:auto;margin-bottom:22px">Next clue</span>
+    </div>
+  </div><figcaption><b>06 · Story</b><span><code>StoryView</code> The reward. Always shown, whatever the score. Source opens in an in-app Safari sheet.</span></figcaption></figure>
+
+  <!-- 7 Summary -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div style="text-align:center;margin-top:6px"><div class="lbl">Saturday 14 June · No. 214</div><div class="num" style="font-size:60px;line-height:1.05">4,215</div><div class="sub">out of 5,000 · better than 81% of players</div></div>
+      <div class="pc" style="padding:6px 16px">
+        <div class="li"><span class="sq" style="background:var(--pitch)">903</span><div><b>Montevideo</b><div class="sub" style="font-size:12px">204 km</div></div></div>
+        <div class="li"><span class="sq" style="background:var(--gold)">🎯</span><div><b>Marathon</b><div class="sub" style="font-size:12px">31 km</div></div></div>
+        <div class="li"><span class="sq" style="background:var(--pitch)">812</span><div><b>Kinshasa</b><div class="sub" style="font-size:12px">417 km</div></div></div>
+        <div class="li"><span class="sq" style="background:var(--lime);color:var(--ink)">610</span><div><b>Mexico City</b><div class="sub" style="font-size:12px">988 km</div></div></div>
+        <div class="li"><span class="sq" style="background:var(--pitch)">905</span><div><b>Wimbledon</b><div class="sub" style="font-size:12px">199 km</div></div></div>
+      </div>
+      <div class="row"><span class="chip">🔥 13-day streak</span><span class="sub sp">Next five in 14:18:02</span></div>
+      <span class="btn w">Share score</span>
+    </div>
+    <div class="tab"><div class="on"><svg><use href="#i-today"/></svg>Today</div><div><svg><use href="#i-rank"/></svg>Ranks</div><div><svg><use href="#i-arch"/></svg>Archive</div><div><svg><use href="#i-me"/></svg>Me</div></div>
+  </div><figcaption><b>07 · Day summary</b><span><code>SummaryView</code> Also the Today tab for the rest of the day. Tap a row to re-read its story.</span></figcaption></figure>
+
+  <!-- 8 Share -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="background:rgba(15,31,23,.5);margin-top:-42px;padding-top:70px;justify-content:flex-end;padding-bottom:0">
+      <div style="background:var(--chalk);border-radius:28px 28px 0 0;margin:0 -18px;padding:20px 18px 26px;display:grid;gap:14px">
+        <div style="width:40px;height:5px;border-radius:3px;background:var(--hair);margin:0 auto"></div>
+        <div class="share">
+          <div class="row"><svg width="26" height="26"><use href="#mark-w"/></svg><b style="font-family:var(--display);font-stretch:120%">GeoSports</b><span class="sp" style="font-family:var(--mono);font-size:11px;opacity:.8">No. 214</span></div>
+          <div class="num" style="font-size:54px;line-height:1.1;margin-top:10px">4,215</div>
+          <div style="font-size:26px;letter-spacing:4px;margin-top:4px">🟩🎯🟩🟨🟩</div>
+          <div style="font-size:12.500px;opacity:.85;margin-top:10px">🔥 13 days · geosports.app</div>
+        </div>
+        <div class="pc" style="font-family:var(--mono);font-size:12.500px;line-height:1.6">GeoSports No. 214 — 4,215/5,000<br>🟩🎯🟩🟨🟩 🔥13<br>geosports.app</div>
+        <div class="row"><span class="btn sec" style="flex:1;padding:0">Copy text</span><span class="btn" style="flex:1;padding:0">Share image</span></div>
+      </div>
+    </div>
+  </div><figcaption><b>08 · Share sheet</b><span><code>ShareSheet</code> Spoiler-free: squares and score only, never place names. Text and image versions.</span></figcaption></figure>
+
+  <!-- 9 Ranks free -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div class="hd">Ranks</div>
+      <div class="seg"><span class="on">Friends</span><span>World <b style="color:#8A5E00">PRO</b></span></div>
+      <div class="seg" style="background:none;padding:0;gap:6px"><span class="chip ink">Today</span><span class="chip">Week</span><span class="chip">All time</span></div>
+      <div class="pc" style="padding:4px 16px">
+        <div class="li"><span class="rk">1</span><span class="av">AK</span><b>anna.k</b><span class="num sp">4,640</span></div>
+        <div class="li" style="background:var(--mint);margin:0 -16px;padding:10px 16px"><span class="rk">2</span><span class="av" style="background:var(--pitch);color:#fff">MM</span><b>You</b><span class="num sp">4,215</span></div>
+        <div class="li"><span class="rk">3</span><span class="av">JB</span><b>janis_b</b><span class="num sp">3,980</span></div>
+        <div class="li"><span class="rk">4</span><span class="av">RO</span><b>rob</b><span class="num sp">3,120</span></div>
+        <div class="li"><span class="rk">–</span><span class="av">LS</span><span class="sub">liene hasn't played yet</span></div>
+      </div>
+      <span class="btn sec w">Invite a friend</span>
+    </div>
+    <div class="tab"><div><svg><use href="#i-today"/></svg>Today</div><div class="on"><svg><use href="#i-rank"/></svg>Ranks</div><div><svg><use href="#i-arch"/></svg>Archive</div><div><svg><use href="#i-me"/></svg>Me</div></div>
+  </div><figcaption><b>09 · Ranks · Friends (free)</b><span><code>RanksView</code> Friends board is free. Scores of others are hidden until you have played today.</span></figcaption></figure>
+
+  <!-- 10 Ranks Pro -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div class="row"><div class="hd">Ranks</div><span class="chip gold sp">PRO</span></div>
+      <div class="seg"><span>Friends</span><span class="on">World</span></div>
+      <div class="seg" style="background:none;padding:0;gap:6px"><span class="chip">Today</span><span class="chip ink">Week</span><span class="chip">All time</span></div>
+      <div class="pc" style="padding:4px 16px">
+        <div class="li"><span class="rk">1</span><span class="av" style="background:#FDF1D2;color:#8A5E00">🥇</span><b>cartographer</b><span class="num sp">33,910</span></div>
+        <div class="li"><span class="rk">2</span><span class="av">TS</span><b>tomasz</b><span class="num sp">33,402</span></div>
+        <div class="li"><span class="rk">3</span><span class="av">EL</span><b>elif</b><span class="num sp">33,155</span></div>
+        <div class="li"><span class="rk">4</span><span class="av">NP</span><b>north.pole</b><span class="num sp">32,870</span></div>
+        <div class="li"><span class="rk">5</span><span class="av">DV</span><b>davide</b><span class="num sp">32,514</span></div>
+      </div>
+      <div class="pc row" style="background:var(--ink);color:#fff;border:0;margin-top:auto;margin-bottom:12px"><span class="rk" style="color:#9FB3A6;width:auto">1,284</span><span class="av" style="background:var(--pitch);color:#fff">MM</span><b>You</b><span class="sp" style="text-align:right"><span class="num">27,430</span><div style="font-size:11px;color:#9FB3A6">top 9%</div></span></div>
+    </div>
+    <div class="tab"><div><svg><use href="#i-today"/></svg>Today</div><div class="on"><svg><use href="#i-rank"/></svg>Ranks</div><div><svg><use href="#i-arch"/></svg>Archive</div><div><svg><use href="#i-me"/></svg>Me</div></div>
+  </div><figcaption><b>10 · Ranks · World (Pro)</b><span><code>RanksView</code> Pro leaderboard. Your row is pinned at the bottom. Free players see the top 3 blurred with a Pro prompt.</span></figcaption></figure>
+
+  <!-- 11 Archive -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div class="row"><div class="hd">Archive</div><span class="chip gold sp">PRO</span></div>
+      <div class="row"><b>June</b><span class="sub sp">‹ &nbsp; ›</span></div>
+      <div class="cal">
+        <span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span>
+        <span class="g">2</span><span class="g">3</span><span class="y">4</span><span class="g">5</span><span>6</span><span class="g">7</span><span class="g">8</span>
+        <span class="o">9</span><span class="g">10</span><span class="g">11</span><span class="y">12</span><span class="g">13</span><span class="g t">14</span><span class="l">15</span>
+        <span class="l">16</span><span class="l">17</span><span class="l">18</span><span class="l">19</span><span class="l">20</span><span class="l">21</span><span class="l">22</span>
+      </div>
+      <div class="sub" style="font-size:12px">Green = 4,000+ · Lime = 2,500+ · Orange = below · White = missed</div>
+      <div class="lbl" style="margin-top:4px">More rounds</div>
+      <div class="pc row"><span class="sq" style="background:var(--ink)">★</span><div><b>Featured: Olympic host cities</b><div class="sub" style="font-size:12.500px">5 places · new every Friday</div></div><span class="sp">›</span></div>
+      <div class="pc row"><span class="sq" style="background:var(--pitch-deep)">⚄</span><div><b>Random round</b><div class="sub" style="font-size:12.500px">5 places you haven't seen</div></div><span class="sp">›</span></div>
+    </div>
+    <div class="tab"><div><svg><use href="#i-today"/></svg>Today</div><div><svg><use href="#i-rank"/></svg>Ranks</div><div class="on"><svg><use href="#i-arch"/></svg>Archive</div><div><svg><use href="#i-me"/></svg>Me</div></div>
+  </div><figcaption><b>11 · Archive &amp; extra rounds (Pro)</b><span><code>ArchiveView</code> Missed days, featured packs, random rounds. Archive scores never change the streak or the daily board.</span></figcaption></figure>
+
+  <!-- 12 Paywall -->
+  <figure class="fig"><div class="ph green stripes">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="color:#fff;padding-bottom:20px">
+      <div class="row"><span class="chip gold">GEOSPORTS PRO</span><span class="sp" style="font-size:20px;opacity:.8">✕</span></div>
+      <div class="hd" style="font-size:30px">More places.<br><span style="color:var(--lime)">Whenever you like.</span></div>
+      <div style="display:grid;gap:9px;font-size:14.500px">
+        <div>✓ &nbsp;Play any day you missed</div>
+        <div>✓ &nbsp;Featured and random rounds, anytime</div>
+        <div>✓ &nbsp;The world leaderboard</div>
+      </div>
+      <div class="plan on row" style="margin-top:6px"><div><b>Yearly</b> <span class="chip gold" style="height:22px;font-size:11px">SAVE 50%</span><div class="sub" style="font-size:12.500px">$29.99 a year · $2.50 a month</div></div><span class="sp" style="font-size:20px;color:var(--pitch-deep)">●</span></div>
+      <div class="plan row"><div><b>Monthly</b><div class="sub" style="font-size:12.500px">$4.99 a month</div></div><span class="sp" style="font-size:20px;color:var(--hair)">○</span></div>
+      <div style="margin-top:auto;display:grid;gap:9px">
+        <span class="btn lime w">Try 7 days free</span>
+        <div style="text-align:center;font-size:11.500px;color:#CFE6D6;line-height:1.45">Then $29.99 a year. Cancel anytime in Settings.<br><u>Restore</u> · <u>Terms</u> · <u>Privacy</u></div>
+      </div>
+    </div>
+  </div><figcaption><b>12 · Paywall</b><span><code>PaywallView</code> StoreKit 2. Opens from Archive, World ranks and Me. The daily game is never locked.</span></figcaption></figure>
+
+  <!-- 13 Me -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div class="row"><span class="av" style="width:44px;height:44px;font-size:15px;background:var(--pitch);color:#fff">MM</span><div><div class="hd" style="font-size:22px">martins</div><div class="sub" style="font-size:12.500px">Playing since April</div></div><span class="sp" style="font-size:20px;color:var(--mute)">⚙</span></div>
+      <div class="row" style="gap:8px">
+        <div class="pc" style="flex:1;padding:12px"><div class="num" style="font-size:24px">13</div><div class="sub" style="font-size:12px">Streak</div></div>
+        <div class="pc" style="flex:1;padding:12px"><div class="num" style="font-size:24px">58</div><div class="sub" style="font-size:12px">Played</div></div>
+        <div class="pc" style="flex:1;padding:12px"><div class="num" style="font-size:24px">3,912</div><div class="sub" style="font-size:12px">Average</div></div>
+      </div>
+      <div class="pc"><b>Your guesses</b>
+        <div style="margin-top:8px">
+          <div class="bar">🎯<i style="width:22%;background:var(--gold)"></i>41</div>
+          <div class="bar">🟩<i style="width:58%"></i>124</div>
+          <div class="bar">🟨<i style="width:34%;background:var(--lime)"></i>72</div>
+          <div class="bar">🟧<i style="width:16%;background:var(--orange)"></i>35</div>
+          <div class="bar">🟥<i style="width:8%;background:var(--red)"></i>18</div>
+        </div>
+      </div>
+      <div class="pc row"><div><b>Best at</b> ⚽ Sport<div class="sub" style="font-size:12.500px">Avg 870 · weakest: 🌋 Nature (640)</div></div></div>
+      <div class="pc row" style="background:var(--pitch-deep);color:#fff;border:0"><div><b>GeoSports Pro</b><div style="font-size:12.500px;color:#CFE6D6">Play missed days and more</div></div><span class="sp">›</span></div>
+    </div>
+    <div class="tab"><div><svg><use href="#i-today"/></svg>Today</div><div><svg><use href="#i-rank"/></svg>Ranks</div><div><svg><use href="#i-arch"/></svg>Archive</div><div class="on"><svg><use href="#i-me"/></svg>Me</div></div>
+  </div><figcaption><b>13 · Me</b><span><code>ProfileView</code> Streak, averages, tier distribution, best category. Pro row hides once subscribed.</span></figcaption></figure>
+
+  <!-- 14 Settings -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd tight" style="gap:9px">
+      <div class="row"><span style="font-size:20px;color:var(--pitch-deep)">‹</span><div class="hd" style="font-size:22px">Settings</div></div>
+      <div class="lbl">Game</div>
+      <div class="pc" style="padding:4px 16px">
+        <div class="li">Daily reminder<span class="sub sp">09:00</span><i class="tog"></i></div>
+        <div class="li">Distance units<span class="sub sp">km ›</span></div>
+        <div class="li">Haptics<i class="tog sp"></i></div>
+        <div class="li">Sound<i class="tog off sp"></i></div>
+      </div>
+      <div class="lbl">Account</div>
+      <div class="pc" style="padding:4px 16px">
+        <div class="li">Username<span class="sub sp">martins ›</span></div>
+        <div class="li">Signed in with Apple<span class="sub sp">›</span></div>
+        <div class="li">Manage subscription<span class="sub sp">›</span></div>
+        <div class="li">Restore purchases<span class="sub sp">›</span></div>
+      </div>
+      <div class="pc" style="padding:4px 16px">
+        <div class="li">How to play<span class="sub sp">›</span></div>
+        <div class="li">Send feedback<span class="sub sp">›</span></div>
+        <div class="li">Privacy · Terms<span class="sub sp">›</span></div>
+        <div class="li" style="color:var(--red)">Delete account</div>
+      </div>
+    </div>
+  </div><figcaption><b>14 · Settings</b><span><code>SettingsView</code> Pushed from Me. Delete account is required by App Review.</span></figcaption></figure>
+
+  <!-- 15 Username / save progress -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-bottom:22px">
+      <div style="margin-top:26px"><svg width="44" height="44"><use href="#mark"/></svg></div>
+      <div class="hd">Keep your streak safe</div>
+      <p class="sub" style="font-size:15px">Pick a name for the leaderboard and sign in so your streak follows you to a new phone.</p>
+      <div class="pc row" style="height:54px;padding:0 16px"><span class="sub">@</span><b>martins</b><span class="sp" style="color:var(--pitch-deep);font-size:13px;font-weight:600">✓ Available</span></div>
+      <span class="btn w" style="background:var(--ink);box-shadow:0 4px 0 #000"> Sign in with Apple</span>
+      <div style="text-align:center" class="sub">Not now</div>
+      <p class="sub" style="margin-top:auto;font-size:12px;text-align:center">We store your username and scores. Nothing else.</p>
+    </div>
+  </div><figcaption><b>15 · Save progress</b><span><code>AccountPromptView</code> Shown after the first finished day, and when opening Ranks without a username. Skippable.</span></figcaption></figure>
+
+  <!-- 16 Notifications prime -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="padding-bottom:22px">
+      <div class="pc" style="margin-top:40px;box-shadow:0 10px 26px rgba(15,31,23,.1)"><div class="row"><svg width="30" height="30"><use href="#mark"/></svg><div><b style="font-size:13px">GeoSports</b> <span class="sub" style="font-size:11px">now</span><div style="font-size:13.500px">Five new places are ready. 🔥 13 days.</div></div></div></div>
+      <div class="hd" style="margin-top:14px">One nudge a day. That's it.</div>
+      <p class="sub" style="font-size:15px">We'll tell you when the new five are ready, at a time you choose. No other notifications, ever.</p>
+      <div class="pc row" style="height:54px;padding:0 16px">Remind me at<b class="sp">09:00</b></div>
+      <div style="margin-top:auto;display:grid;gap:12px"><span class="btn w">Turn on reminder</span><div style="text-align:center" class="sub">Maybe later</div></div>
+    </div>
+  </div><figcaption><b>16 · Reminder prompt</b><span><code>ReminderPromptView</code> Shown once, after the second finished day. The iOS permission dialog comes only after "Turn on".</span></figcaption></figure>
+
+  <!-- 17 States -->
+  <figure class="fig"><div class="ph">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd">
+      <div class="lbl">Offline</div>
+      <div class="pc" style="text-align:center"><div style="font-size:26px">📡</div><b>No connection</b><div class="sub">Connect to play today's five. Your streak is safe until midnight.</div><span class="btn sec w" style="margin-top:12px;height:46px">Try again</span></div>
+      <div class="lbl">Couldn't load</div>
+      <div class="pc" style="text-align:center"><b>That didn't load</b><div class="sub">Check your connection and try again.</div><span class="btn sec w" style="margin-top:12px;height:46px">Try again</span></div>
+      <div class="lbl">Streak lost</div>
+      <div class="pc"><b>Your 13-day streak ended.</b><div class="sub">It happens. Best streak: 13. A new one starts today.</div></div>
+      <div class="lbl">Loading</div>
+      <div class="pc"><div style="height:14px;width:60%;border-radius:7px;background:var(--mint)"></div><div style="height:14px;width:90%;border-radius:7px;background:var(--mint);margin-top:8px"></div></div>
+    </div>
+  </div><figcaption><b>17 · States</b><span>Offline, error, streak lost and skeleton loading. Each is a reusable view in <code>DesignSystem/States</code>.</span></figcaption></figure>
+
+  <!-- 18 Widgets -->
+  <figure class="fig"><div class="ph" style="background:linear-gradient(160deg,#BFD9C8,#8FB8A0)">
+    <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+    <div class="bd" style="gap:16px;padding-top:26px">
+      <div class="row" style="gap:16px;align-items:stretch">
+        <div style="width:134px;height:134px;border-radius:26px;background:var(--pitch-deep);color:#fff;padding:14px;display:flex;flex-direction:column" class="stripes"><svg width="26" height="26"><use href="#mark-w"/></svg><div style="margin-top:auto"><div class="num" style="font-size:26px;line-height:1">🔥 13</div><div style="font-size:12px;color:#CFE6D6">Five new places</div></div></div>
+        <div style="width:134px;height:134px;border-radius:26px;background:#fff;padding:14px;display:flex;flex-direction:column"><div class="lbl">Today</div><div class="num" style="font-size:30px;margin-top:auto;line-height:1">4,215</div><div style="font-size:12px;white-space:nowrap;margin-top:4px">🟩🎯🟩🟨🟩</div></div>
+      </div>
+      <div style="border-radius:26px;background:#fff;padding:16px;display:flex;gap:14px;align-items:center"><div><div class="lbl">Friends today</div><div style="font-size:13.500px;margin-top:6px;line-height:1.7"><b>1</b> anna.k <b style="float:right;margin-left:30px">4,640</b><br><b>2</b> You <b style="float:right">4,215</b><br><b>3</b> janis_b <b style="float:right">3,980</b></div></div><svg width="46" height="46" style="margin-left:auto"><use href="#mark"/></svg></div>
+      <div style="align-self:center;border-radius:20px;background:rgba(15,31,23,.75);color:#fff;padding:10px 16px;font-size:13px">🔥 13 &nbsp;·&nbsp; New five in 14h</div>
+      <div style="text-align:center;font-size:12px;color:var(--ink);opacity:.7">Small · Small · Medium · Lock screen</div>
+    </div>
+  </div><figcaption><b>18 · Widgets</b><span><code>GeoSportsWidgets</code> target. Not played / played / friends / lock-screen. Planned for v1.1.</span></figcaption></figure>
+
+  </div>
+</div></section>
+
+<section id="handoff"><div class="wrap">
+  <div class="eyebrow">09 · Developer hand-off</div>
+  <h2>What ships with this book.</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><h3>Tokens in Swift</h3><p><code>ios/GeoSports/DesignSystem/Theme.swift</code> has every colour, type style, radius and spacing value on this page, plus the button, chip, tier square and step bar as SwiftUI views.</p></div>
+    <div class="card"><h3>Product plan</h3><p><code>docs/01-product-plan.md</code> covers the game loop, scoring formula, free and Pro, content rules and success numbers.</p></div>
+    <div class="card"><h3>Screen spec</h3><p><code>docs/02-screens-spec.md</code> lists each screen's view name, states, data and navigation.</p></div>
+    <div class="card"><h3>Tech plan</h3><p><code>docs/03-tech-plan.md</code> covers the SwiftUI project layout, backend tables, anti-cheat, StoreKit and the build order.</p></div>
+    <div class="card"><h3>Logo files</h3><p><code>brand/logo/</code> has the mark, the one-colour mark, the wordmark and the 1024 app icon as SVG.</p></div>
+    <div class="card"><h3>Open questions</h3><p>Listed at the end of the product plan: name of the Pro tier, currency, launch languages, who writes the daily content.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">GeoSports brand book v1.0 · The world map on this page is a simplified sketch for layout only; the app draws real coastlines.</div></footer>
+
+<script>
+// Simplified continents in [lon,lat]; projected to x=lon+180, y=90-lat (plate carrée). Layout sketch only.
+const LAND=[
+[[-166,66],[-156,71],[-128,70],[-110,68],[-95,72],[-82,73],[-78,62],[-65,60],[-56,52],[-66,48],[-70,43],[-76,35],[-81,31],[-80,25.5],[-82.5,29],[-90,30],[-97,26],[-97.5,21],[-94,18.5],[-90.5,21],[-87,21],[-88.5,16],[-83.5,15],[-83.5,10],[-77.5,8.8],[-79.5,7.5],[-85,10],[-92,14.5],[-97,16],[-105,20],[-110,23.5],[-113,31],[-117,32.5],[-124,40],[-124,48],[-131,55],[-140,60],[-152,59],[-158,57],[-165,61]],
+[[-52,82],[-22,82],[-20,70],[-42,60],[-52,66],[-58,76]],
+[[-48,-25],[-48.5,-28],[-52,-32],[-53.5,-34],[-54.9,-34.9],[-56.2,-34.9],[-57.8,-34.4],[-58.4,-33.9],[-58.3,-34.6],[-57.2,-35.3],[-57.3,-36.2],[-56.7,-36.9],[-57.6,-38.1],[-62,-38.9],[-62.3,-40.8],[-65,-41],[-63.7,-42.5],[-65.3,-45],[-67.5,-46],[-65.8,-47.9],[-69,-50.5],[-68.4,-52.4],[-71,-53.8],[-74,-52],[-75.5,-47],[-73,-42],[-73.5,-37],[-71.5,-30],[-70.3,-18.5],[-76,-13.5],[-81,-6],[-80,-2.5],[-78.5,2],[-77.3,7.5],[-75.5,10.8],[-71.5,12.2],[-64,10.6],[-60,8.5],[-51.5,4.3],[-50,0],[-44.5,-2.5],[-37,-4.8],[-35,-7.5],[-37.5,-12],[-39,-17.5],[-41,-22],[-44.5,-23.3]],
+[[-9,37],[-9.5,43],[-1.5,43.5],[-4.5,48.5],[2,51],[8,54],[8.5,57],[10.5,57.5],[12,54],[21,55],[24,59],[30,60],[22,60.5],[21,65],[17,62],[12,56],[5,59],[5,62],[14,68],[25,71],[40,67],[45,68.5],[68,69],[72,73],[105,77.5],[113,74],[140,72.5],[160,70],[178,69],[180,66],[170,60],[163,58],[156,51],[155,57],[142,54],[140,48],[130,42.5],[129,35.5],[126.5,34.5],[126,37.5],[121,39],[122,31],[120,26],[113,22],[108,21.5],[106,19],[109,12],[105,9],[100.5,13.5],[99,9],[103.5,1.5],[98.5,8],[97.5,16.5],[91,22.5],[87,21],[80,15],[78,8.5],[73,20],[67,24.5],[57,25.5],[56.5,27],[51,28],[48,30],[51.5,24],[56,24.5],[59.5,22.5],[52,17],[43.5,12.7],[39,21],[35,28],[34.5,31.5],[36,36.5],[30,36.5],[26.5,38.5],[29,41],[41,41.5],[39,47],[31,46],[28,41.5],[24,40.5],[23,38],[21.5,37],[19.5,41.5],[13.5,45.5],[18,40],[15.5,38],[12.5,42],[8.5,44.5],[3,41.5],[-0.3,39],[-2,36.8],[-5.5,36]],
+[[-6,35.8],[10,37],[11,33.5],[20,32],[25,31.7],[32,31],[34.5,28],[37,21],[43,12],[51,11.8],[40,-3],[39,-10],[40.5,-15.5],[35,-20],[35.5,-24],[32.5,-28.5],[27,-33.8],[19.5,-34.8],[18,-32],[15,-26.5],[12,-17],[13.5,-11],[12,-5],[9,-1],[9.5,4],[5,6],[-4,5],[-8,4.5],[-13,8.5],[-17,14.5],[-16,20],[-13,27.5],[-9.5,31.5]],
+[[114,-22],[122,-17],[129,-15],[131,-12],[136.5,-12],[136,-15.5],[141,-17],[142.5,-11],[146,-19],[153,-26],[151,-34],[146.5,-39],[140,-38],[135.5,-35],[131,-31.5],[124,-33],[115.5,-34.5]],
+[[-5.5,50],[1.5,51.3],[0,53.5],[-2,56],[-3,58.6],[-6,57.5],[-3,54],[-4.8,53]],
+[[-10,52],[-6,52],[-5.5,54.5],[-8,55.2],[-10,54]],
+[[130,31.5],[131,34],[136,35.5],[140,36],[141.5,40.5],[141,45],[145,43.5],[141.5,39],[140.5,35.5],[135.5,33.5]],
+[[44,-25],[47.5,-25],[50.5,-15],[49,-12],[44,-17]],
+[[166.5,-46],[170,-46.5],[174,-41],[178,-38],[174.5,-36.5],[174,-39.5],[170.5,-43]],
+[[95.5,5.5],[104,-2.5],[106,-6],[101,-3],[97,2]],
+[[109,1.5],[117.5,7],[118.5,1],[116,-4],[110.5,-3]],
+[[131,-1],[141,-2.7],[147,-6],[150.5,-10.5],[141,-9],[137.5,-5],[132.5,-4]],
+[[-24,65.5],[-14,66],[-13.5,64.5],[-22,63.5]],
+[[-85,22],[-74,20],[-78,19.5],[-84,21.5]],
+[[80,9.5],[82,7],[80.5,6]]
+];
+const NS='http://www.w3.org/2000/svg';
+document.querySelectorAll('svg.map').forEach(svg=>{
+  const vb=svg.dataset.vb; svg.setAttribute('viewBox',vb);
+  if(!svg.hasAttribute('preserveAspectRatio')) svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  const w=+vb.split(' ')[2];
+  // mowing stripes: every other 15° band of longitude
+  for(let x=0;x<360;x+=30){const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',-200);r.setAttribute('width',15);r.setAttribute('height',700);r.setAttribute('fill','#D6EADF');svg.appendChild(r);}
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d',LAND.map(poly=>'M'+poly.map(([lo,la])=>(lo+180).toFixed(2)+' '+(90-la).toFixed(2)).join('L')+'Z').join(''));
+  p.setAttribute('fill','#fff');p.setAttribute('stroke','#B9CDBF');p.setAttribute('stroke-width',1);p.setAttribute('vector-effect','non-scaling-stroke');p.setAttribute('stroke-linejoin','round');
+  svg.appendChild(p);
+});
+</script>
+</body>
+</html>
