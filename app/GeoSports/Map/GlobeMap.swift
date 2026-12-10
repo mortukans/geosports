@@ -179,18 +179,30 @@ struct GlobeMap<Overlay: View>: View {
                                              center: CGPoint(x: center.x - cam.radius * 0.35, y: center.y - cam.radius * 0.4),
                                              startRadius: 0, endRadius: cam.radius * 1.4))
         ctx.stroke(disc, with: .color(AtlasStyle.coast.opacity(0.5)), lineWidth: 1)
-        // labels: oceans and the 16 core cities on the near side
-        for s in data.seas {
-            let (pt, visible) = cam.project(lon: s.lon, lat: s.lat, center: center)
-            guard visible else { continue }
-            ctx.draw(Text(verbatim: s.name.uppercased()).font(.system(size: 9, weight: .semibold)).tracking(1.4).foregroundColor(AtlasStyle.seaLabel), at: pt)
+        // labels: oceans and the 16 core cities, only well inside the near side, never touching each other
+        var boxes: [CGRect] = []
+        func free(_ r: CGRect) -> Bool {
+            guard !boxes.contains(where: { $0.insetBy(dx: -8, dy: -6).intersects(r) }) else { return false }
+            boxes.append(r); return true
         }
+        func inner(_ pt: CGPoint) -> Bool { hypot(pt.x - center.x, pt.y - center.y) < cam.radius * 0.82 }
         for c in data.cities {
             let (pt, visible) = cam.project(lon: c.lon, lat: c.lat, center: center)
-            guard visible else { continue }
+            guard visible, inner(pt) else { continue }
+            let w = CGFloat(c.name.count) * 6.6 + 8
+            guard free(CGRect(x: pt.x - 3, y: pt.y - 6, width: w, height: 12)) else { continue }
             ctx.fill(Path(ellipseIn: CGRect(x: pt.x - 2, y: pt.y - 2, width: 4, height: 4)), with: .color(AtlasStyle.cityDot))
             ctx.draw(Text(verbatim: c.name.uppercased()).font(.system(size: 9, weight: .bold)).tracking(0.9).foregroundColor(AtlasStyle.coreCityLabel),
                      at: CGPoint(x: pt.x + 5, y: pt.y), anchor: .leading)
+        }
+        var seen = Set<String>()
+        for s in data.seas where !seen.contains(s.name) {
+            let (pt, visible) = cam.project(lon: s.lon, lat: s.lat, center: center)
+            guard visible, inner(pt) else { continue }
+            let w = CGFloat(s.name.count) * 6.4
+            guard free(CGRect(x: pt.x - w / 2, y: pt.y - 6, width: w, height: 12)) else { continue }
+            seen.insert(s.name)
+            ctx.draw(Text(verbatim: s.name.uppercased()).font(.system(size: 9, weight: .semibold)).tracking(1.4).foregroundColor(AtlasStyle.seaLabel), at: pt)
         }
     }
 
