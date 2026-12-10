@@ -114,8 +114,9 @@ struct RoundScreen: View {
             }
         case .fit(let a, let b):
             revealShown = false
-            let bottom = max(top + 160, size.height - 410)
-            let rect = CGRect(x: 40, y: top + 8, width: size.width - 80, height: bottom - top - 8)
+            // leave room above for the flag's pole and pennant (46 pt) so it never tucks under the clue card
+            let bottom = max(top + 200, size.height - 412)
+            let rect = CGRect(x: 40, y: top + 52, width: size.width - 80, height: bottom - top - 52)
             model.globe.fly(to: .fit(a.coordinate, b.coordinate, in: rect, size: size))
             Task {
                 try? await Task.sleep(for: .milliseconds(1150))

@@ -145,7 +145,7 @@ struct GlobeCamera: Equatable {
         let half = min(rect.width, rect.height) / 2 * 0.86
         let s = sin(min(d / 2, .pi / 2 * 0.98))
         var r = s < 1e-4 ? maxRadius : half / CGFloat(s)
-        r = min(max(r, minRadius), 5_000)
+        r = min(max(r, 92), 5_000)          // far-apart pairs may shrink the globe below the aiming minimum
         return GlobeCamera(lat: max(-80, min(80, lat)), lon: lon, radius: r, offsetY: rect.midY - size.height / 2)
     }
 
