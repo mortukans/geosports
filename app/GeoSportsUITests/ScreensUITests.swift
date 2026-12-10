@@ -75,7 +75,7 @@ final class ScreensUITests: XCTestCase {
         settle(1.5)
         Shot.save(app, "03a_clue_aiming")
 
-        let spots: [(CGFloat, CGFloat)] = [(0.30, 0.66), (0.55, 0.47), (0.52, 0.58), (0.22, 0.52), (0.48, 0.44)]
+        let spots: [(CGFloat, CGFloat)] = [(0.30, 0.63), (0.55, 0.55), (0.52, 0.60), (0.22, 0.56), (0.70, 0.52)]   // inside the whole-world band
         for (i, spot) in spots.enumerated() {
             tapMap(app, spot.0, spot.1)
             XCTAssertTrue(app.buttons["round.lockIn"].waitForExistence(timeout: 6), "clue \(i + 1): LOCK IT IN appears after planting")
