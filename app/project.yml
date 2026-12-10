@@ -1,0 +1,106 @@
+# XcodeGen spec. `xcodegen generate` (run in app/) produces GeoSports.xcodeproj on the macOS runner.
+# The project is generated, never committed, so it cannot drift from the sources.
+name: GeoSports
+options:
+  bundleIdPrefix: lv.geosports
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+  minimumXcodeGenVersion: "2.38.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  GeoSports:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: GeoSports
+    info:
+      path: GeoSports/Info.plist
+      properties:
+        CFBundleDisplayName: "GeoSports"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - BigShouldersDisplay-Bold.ttf
+          - BigShouldersDisplay-ExtraBold.ttf
+          - BigShouldersDisplay-Black.ttf
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: GeoSports/GeoSports.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.geosports.app
+        PRODUCT_NAME: GeoSports
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Apple Distribution"
+
+  GeoSportsTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: GeoSportsTests
+    dependencies:
+      - target: GeoSports
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.geosports.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/GeoSports.app/GeoSports
+        BUNDLE_LOADER: $(TEST_HOST)
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: ""
+
+  GeoSportsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: GeoSportsUITests
+    dependencies:
+      - target: GeoSports
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.geosports.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: GeoSports
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: ""
+
+schemes:
+  GeoSports:
+    build:
+      targets:
+        GeoSports: all
+        GeoSportsTests: [test]
+        GeoSportsUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - GeoSportsTests
+        - GeoSportsUITests
+    archive:
+      config: Release
+    run:
+      config: Debug

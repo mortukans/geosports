@@ -1,0 +1,201 @@
+//  TableView.swift — boards 09 and 10. Friends | World, Today · Week · Season.
+//  While the game runs on the in-app database there are no other players yet: the table shows your own row,
+//  and says plainly that friends and the world table arrive with online play.
+
+import SwiftUI
+
+struct TableView: View {
+    @Environment(AppState.self) private var app
+    @State private var scope = 0          // 0 friends, 1 world
+    @State private var period = 0         // 0 today, 1 week, 2 season
+    @State private var showScoring = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    ScreenTitle(key: "table.title")
+                    Spacer()
+                    ShareLink(item: L("table.invite.text")) {
+                        Text("table.invite").font(.system(size: 15, weight: .semibold)).foregroundStyle(GS.Palette.ink)
+                            .padding(.horizontal, 14).frame(height: 38).overlay(Capsule().stroke(GS.Palette.ink, lineWidth: 1.5))
+                    }
+                }
+                HStack(spacing: 0) {
+                    segment(0, "table.friends", pro: false)
+                    segment(1, "table.world", pro: true)
+                }
+                .padding(4).background(GS.Palette.mint, in: RoundedRectangle(cornerRadius: 16))
+                HStack(spacing: 8) {
+                    chip(0, "table.today"); chip(1, "table.week"); chip(2, "table.season")
+                    Spacer()
+                }
+                if scope == 0 { friends } else { world }
+                Button("table.howScoring") { showScoring = true }.font(.system(size: 15, weight: .semibold)).tint(GS.Palette.turf)
+                    .frame(maxWidth: .infinity).padding(.top, 4)
+                    .accessibilityIdentifier("table.howScoring")
+            }
+            .padding(.horizontal, 16).padding(.top, 8)
+            .tabBarClearance()
+        }
+        .background(GS.Palette.chalk)
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear { app.feedback.currentScreen = "table" }
+        .sheet(isPresented: $showScoring) { HowScoringView().presentationDetents([.large]).presentationCornerRadius(GS.Radius.sheet) }
+    }
+
+    private func segment(_ i: Int, _ key: LocalizedStringKey, pro: Bool) -> some View {
+        Button { withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) { scope = i } } label: {
+            HStack(spacing: 6) {
+                Text(key).font(.system(size: 16, weight: .semibold)).foregroundStyle(GS.Palette.ink)
+                if pro { ProChip() }
+            }
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .background(scope == i ? Color.white : Color.clear, in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(scope == i ? .isSelected : [])
+        .accessibilityIdentifier("table.scope.\(i)")
+    }
+
+    private func chip(_ i: Int, _ key: LocalizedStringKey) -> some View {
+        Button { period = i } label: {
+            Text(key).font(.system(size: 15, weight: .semibold)).foregroundStyle(period == i ? Color.white : GS.Palette.ink)
+                .padding(.horizontal, 14).frame(height: 36)
+                .background(period == i ? GS.Palette.ink : Color.white, in: Capsule())
+                .overlay(Capsule().stroke(period == i ? Color.clear : GS.Palette.line, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(period == i ? .isSelected : [])
+    }
+
+    // MARK: your numbers
+
+    private var points: Int {
+        let results = app.store.onTimeResults
+        switch period {
+        case 0: return app.todayResult?.onTime == true ? (app.todayResult?.total ?? 0) : 0
+        case 1:
+            let cal = DayClock.calendar
+            let week = cal.dateInterval(of: .weekOfYear, for: DayClock.date(for: app.today))
+            return results.filter { r in week.map { $0.contains(DayClock.date(for: r.day)) } ?? false }.map(\.total).reduce(0, +)
+        default: return results.map(\.total).reduce(0, +)
+        }
+    }
+    private var played: Int {
+        let results = app.store.onTimeResults
+        switch period {
+        case 0: return app.todayResult == nil ? 0 : 1
+        case 1:
+            let week = DayClock.calendar.dateInterval(of: .weekOfYear, for: DayClock.date(for: app.today))
+            return results.filter { r in week.map { $0.contains(DayClock.date(for: r.day)) } ?? false }.count
+        default: return results.count
+        }
+    }
+
+    private var friends: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(spacing: 0) {
+                HStack {
+                    GSLabel(text: "table.pos", color: GS.Palette.mute).frame(width: 44, alignment: .leading)
+                    GSLabel(text: "table.player", color: GS.Palette.mute)
+                    Spacer()
+                    GSLabel(text: "table.days", color: GS.Palette.mute).frame(width: 44, alignment: .trailing)
+                    GSLabel(text: "table.pts", color: GS.Palette.mute).frame(width: 80, alignment: .trailing)
+                }
+                .padding(.horizontal, 14).frame(height: 38)
+                Divider()
+                HStack {
+                    Text(verbatim: "1").font(GS.Font.display(24)).frame(width: 44, alignment: .leading)
+                    Avatar(name: app.displayName, size: 32)
+                    Text(verbatim: L("table.you", app.displayName)).font(.system(size: 16, weight: .semibold)).lineLimit(1)
+                    Spacer()
+                    Text(verbatim: "\(played)").font(GS.Font.data).foregroundStyle(GS.Palette.mute).frame(width: 30, alignment: .trailing)
+                    Text(verbatim: period == 0 && app.todayResult == nil ? "–" : points.grouped).font(GS.Font.display(26)).frame(width: 84, alignment: .trailing)
+                }
+                .foregroundStyle(GS.Palette.ink)
+                .padding(.horizontal, 14).frame(height: 56)
+                .background(GS.Palette.floodlight.opacity(0.28))
+                .overlay(alignment: .leading) { Rectangle().fill(GS.Palette.floodlight).frame(width: 4) }
+                .accessibilityElement(children: .combine)
+            }
+            .gsCard()
+            .clipShape(RoundedRectangle(cornerRadius: GS.Radius.card))
+            VStack(alignment: .leading, spacing: 6) {
+                Text("table.friends.soon.title").font(GS.Font.display(26)).textCase(.uppercase)
+                Text("table.friends.soon.body").font(.system(size: 15)).foregroundStyle(GS.Palette.mute)
+            }
+            .padding(18).frame(maxWidth: .infinity, alignment: .leading).gsCard()
+        }
+    }
+
+    private var world: some View {
+        VStack(spacing: 10) {
+            Text("table.world.lockTitle").font(GS.Font.display(30)).textCase(.uppercase).foregroundStyle(.white)
+            Text("table.world.soon").font(.system(size: 15)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+        }
+        .padding(24).frame(maxWidth: .infinity)
+        .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: GS.Radius.card))
+    }
+}
+
+struct ProChip: View {
+    var body: some View {
+        Text(verbatim: "PRO").font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(0.8).foregroundStyle(GS.Palette.ink)
+            .padding(.horizontal, 6).frame(height: 18).background(GS.Palette.floodlight, in: RoundedRectangle(cornerRadius: 5))
+    }
+}
+
+struct Avatar: View {
+    let name: String
+    var size: CGFloat = 36
+    var lime = true
+    var body: some View {
+        Text(verbatim: String(name.prefix(2)).uppercased()).font(.system(size: size * 0.36, weight: .bold, design: .monospaced))
+            .foregroundStyle(GS.Palette.ink).frame(width: size, height: size)
+            .background(lime ? GS.Palette.floodlight : GS.Palette.mint, in: Circle())
+            .overlay(Circle().stroke(GS.Palette.ink, lineWidth: lime ? 1.5 : 0))
+            .accessibilityHidden(true)
+    }
+}
+
+/// "How scoring works": the formula in plain words and the five tiers.
+struct HowScoringView: View {
+    @Environment(\.dismiss) private var dismiss
+    private let tiers: [(ScoreTier, String)] = [(.topBins, "950–1,000"), (.onTarget, "700–949"), (.offThePost, "400–699"), (.wide, "150–399"), (.rowZ, "0–149")]
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Text("scoring.title").font(GS.Font.display(40)).textCase(.uppercase)
+                    Spacer()
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").font(.system(size: 13, weight: .bold)).foregroundStyle(GS.Palette.ink)
+                            .frame(width: 36, height: 36).background(.white, in: Circle())
+                    }
+                    .accessibilityLabel(Text("common.close"))
+                }
+                Text("scoring.body1").font(.system(size: 16))
+                Text("scoring.body2").font(.system(size: 16)).foregroundStyle(GS.Palette.mute)
+                VStack(spacing: 0) {
+                    ForEach(Array(tiers.enumerated()), id: \.offset) { i, t in
+                        HStack {
+                            Text(verbatim: t.0.name.uppercased()).font(GS.Font.tier).tracking(0.8).foregroundStyle(t.0.text)
+                                .padding(.horizontal, 12).frame(height: 30).background(t.0.fill, in: RoundedRectangle(cornerRadius: 6))
+                            Spacer()
+                            Text(verbatim: t.1).font(GS.Font.data.weight(.bold))
+                            Text(verbatim: t.0.shareGlyph)
+                        }
+                        .padding(.horizontal, 14).frame(height: 50)
+                        if i < tiers.count - 1 { Divider() }
+                    }
+                }
+                .gsCard(radius: 18)
+                Text("scoring.body3").font(.system(size: 16))
+                Text("scoring.body4").font(.system(size: 16)).foregroundStyle(GS.Palette.mute)
+            }
+            .padding(20)
+        }
+        .background(GS.Palette.chalk)
+    }
+}
