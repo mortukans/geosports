@@ -355,7 +355,7 @@ final class GlobeTests: XCTestCase {
         let finger = CGPoint(x: 260, y: 380)
         guard let anchor = start.coordinate(at: finger, in: size) else { return XCTFail() }
         let v = unitVector(lat: anchor.latitude, lon: anchor.longitude)
-        let zoomed = GlobeView<EmptyView>.zoomed(start, to: 900, keeping: v)
+        let zoomed = GlobeView<EmptyView>.zoomed(start, to: 900, keeping: v, finger: finger, size: size)
         let (p, visible) = zoomed.project(anchor, in: size)
         XCTAssertTrue(visible)
         XCTAssertEqual(p.x, finger.x, accuracy: 1.5)

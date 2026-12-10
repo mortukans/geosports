@@ -331,7 +331,8 @@ struct GlobeView<Overlay: View>: View {
                         pinchBase = (model.camera, anchor)
                     }
                     guard let s = pinchBase else { return }
-                    model.camera = Self.zoomed(s.camera, to: s.camera.radius * v.magnification, keeping: s.anchor)
+                    model.camera = Self.zoomed(s.camera, to: s.camera.radius * v.magnification, keeping: s.anchor,
+                                               finger: v.startLocation, size: size)
                 }
                 .onEnded { _ in pinchBase = nil; dragBase = nil }
         )
@@ -347,7 +348,8 @@ struct GlobeView<Overlay: View>: View {
     }
 
     /// Zooms while keeping the coordinate under the fingers where it is.
-    static func zoomed(_ s: GlobeCamera, to radius: CGFloat, keeping anchor: Vec3?) -> GlobeCamera {
+    /// `finger` and `size` let it correct the small drift that keeping north up adds.
+    static func zoomed(_ s: GlobeCamera, to radius: CGFloat, keeping anchor: Vec3?, finger: CGPoint? = nil, size: CGSize? = nil) -> GlobeCamera {
         var c = s
         c.radius = min(max(radius, GlobeCamera.minRadius), GlobeCamera.maxRadius)
         guard let a = anchor else { return c.clamped() }
@@ -363,7 +365,17 @@ struct GlobeView<Overlay: View>: View {
         let v = nc / n
         c.lat = asin(max(-1, min(1, v.z))) * 180 / .pi
         c.lon = atan2(v.y, v.x) * 180 / .pi
-        return c.clamped()
+        c = c.clamped()
+        if let finger, let size {
+            for _ in 0..<3 {
+                let (p, visible) = c.project(a, basis: c.basis, centre: c.centre(in: size))
+                guard visible else { break }
+                let d = CGSize(width: finger.x - p.x, height: finger.y - p.y)
+                if hypot(d.width, d.height) < 0.2 { break }
+                c = dragged(c, by: d)
+            }
+        }
+        return c
     }
 }
 
