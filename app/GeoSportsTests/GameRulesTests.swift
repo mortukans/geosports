@@ -312,85 +312,55 @@ final class RoundFlowTests: XCTestCase {
     }
 }
 
-final class GlobeTests: XCTestCase {
+final class WrappingMapTests: XCTestCase {
     private let size = CGSize(width: 402, height: 874)
 
-    func testProjectionRoundTrip() {
-        let cam = GlobeCamera(lat: 30, lon: -20, radius: 600, offsetY: 40)
-        for (lat, lon) in [(51.43, -0.21), (-34.89, -56.15), (40.7, -74.0), (14.7, -17.4), (30.0, -20.0)] {
-            let c = CLLocationCoordinate2D(latitude: lat, longitude: lon)
-            let (p, visible) = cam.project(c, in: size)
-            XCTAssertTrue(visible, "\(lat), \(lon) faces the viewer")
-            guard let back = cam.coordinate(at: p, in: size) else { return XCTFail("no inverse for \(lat), \(lon)") }
-            XCTAssertEqual(back.latitude, lat, accuracy: 0.01)
-            XCTAssertEqual(back.longitude, lon, accuracy: 0.01)
-        }
-        // the camera's centre point sits at the globe's centre on screen
-        let (centre, _) = cam.project(CLLocationCoordinate2D(latitude: 30, longitude: -20), in: size)
-        XCTAssertEqual(centre.x, size.width / 2, accuracy: 0.01)
-        XCTAssertEqual(centre.y, size.height / 2 + 40, accuracy: 0.01)
-        // the far side is hidden, and a point off the disc has no coordinate
-        XCTAssertFalse(cam.project(CLLocationCoordinate2D(latitude: -30, longitude: 160), in: size).1)
-        XCTAssertNil(cam.coordinate(at: CGPoint(x: -900, y: 0), in: size))
-    }
-
-    func testRevealFitsBothPointsInTheFreeArea() {
-        let rect = CGRect(x: 40, y: 262, width: 322, height: 202)
-        let pairs: [(CLLocationCoordinate2D, CLLocationCoordinate2D)] = [
-            (.init(latitude: -34.6, longitude: -58.4), .init(latitude: -34.9, longitude: -56.15)),   // 200 km
-            (.init(latitude: 48.85, longitude: 2.35), .init(latitude: 14.6, longitude: 121.0)),      // Paris → Manila
-            (.init(latitude: -33.9, longitude: 151.2), .init(latitude: 51.5, longitude: -0.1))]      // nearly antipodal
-        for (a, b) in pairs {
-            let cam = GlobeCamera.fit(a, b, in: rect, size: size)
-            for c in [a, b] {
-                let (p, visible) = cam.project(c, in: size)
-                XCTAssertTrue(visible, "both points face the viewer")
-                XCTAssertTrue(rect.insetBy(dx: -24, dy: -24).contains(p), "\(c) lands in the free area: \(p)")
-            }
+    func testEveryClueStartsWithTheWholeWorldOnScreen() {
+        let home = MapCamera.wholeWorld(size: size, top: 254, bottom: 764)
+        for (lat, lon) in [(35.68, 139.69), (1.29, 103.85), (-33.86, 151.21), (14.65, 121.0), (-34.9, -56.15), (64.1, -21.9), (-17.7, 178.0), (21.3, -157.8)] {
+            let p = home.point(for: CLLocationCoordinate2D(latitude: lat, longitude: lon), in: size)
+            XCTAssertTrue(p.x >= -1 && p.x <= size.width + 1, "\(lat), \(lon) is on screen horizontally: \(p.x)")
+            XCTAssertTrue(p.y > 254 && p.y < 764, "\(lat), \(lon) sits between the clue card and the hint: \(p.y)")
         }
     }
 
-    func testPinchKeepsTheCoordinateUnderTheFingers() {
-        let start = GlobeCamera(lat: 20, lon: 10, radius: 300)
-        let finger = CGPoint(x: 260, y: 380)
-        guard let anchor = start.coordinate(at: finger, in: size) else { return XCTFail() }
-        let v = unitVector(lat: anchor.latitude, lon: anchor.longitude)
-        let zoomed = GlobeView<EmptyView>.zoomed(start, to: 900, keeping: v, finger: finger, size: size)
-        let (p, visible) = zoomed.project(anchor, in: size)
-        XCTAssertTrue(visible)
-        XCTAssertEqual(p.x, finger.x, accuracy: 1.5)
-        XCTAssertEqual(p.y, finger.y, accuracy: 1.5)
-        XCTAssertEqual(zoomed.radius, 900)
+    func testTappingAWrappedCopyGivesTheRealCoordinate() {
+        var cam = MapCamera.wholeWorld(size: size, top: 254, bottom: 764)
+        cam.scale *= 4
+        cam.center.x += MapCamera.worldWidth * 0.48           // panned more than a half lap east
+        cam = cam.clamped()
+        let tokyo = CLLocationCoordinate2D(latitude: 35.68, longitude: 139.69)
+        let p = cam.point(for: tokyo, in: size)
+        guard let back = cam.coordinate(at: p, in: size) else { return XCTFail("no coordinate") }
+        XCTAssertEqual(back.latitude, tokyo.latitude, accuracy: 0.01)
+        XCTAssertEqual(back.longitude, tokyo.longitude, accuracy: 0.01)
+        XCTAssertLessThanOrEqual(abs(cam.center.x), MapCamera.worldWidth / 2 + 1e-6, "the centre stays in the first lap")
     }
 
-    func testDragMovesTheGlobeWithTheFinger() {
-        let start = GlobeCamera(lat: 0, lon: 0, radius: 400)
-        let moved = GlobeView<EmptyView>.dragged(start, by: CGSize(width: 100, height: 0))
-        XCTAssertLessThan(moved.lon, 0, "dragging right brings the west into view")
-        XCTAssertEqual(moved.lat, 0, accuracy: 1e-9)
-        let up = GlobeView<EmptyView>.dragged(GlobeCamera(lat: 80, lon: 0, radius: 400), by: CGSize(width: 0, height: 900))
-        XCTAssertLessThanOrEqual(up.lat, 85, "never past the pole")
-    }
-
-    @MainActor func testSpinTurnsWestToEastAndStopFreezesIt() async throws {
-        let model = GlobeModel(camera: GlobeCamera(lat: 10, lon: 50, radius: 200))
-        model.startSpin(rate: 20)
-        try await Task.sleep(for: .milliseconds(300))
-        let during = model.displayCamera(at: Date())
-        XCTAssertLessThan(during.lon, 50)
-        model.stop()
-        XCTAssertFalse(model.isMoving)
-        XCTAssertEqual(model.camera.lon, during.lon, accuracy: 2)
-    }
-
-    func testGlobeDataLoads() {
-        let data = GlobeData.shared
-        XCTAssertGreaterThan(data.coarse.countries.count, 150)
-        XCTAssertGreaterThan(data.cityLabels.count, 300)
-        XCTAssertEqual(Set(data.seaLabels.map(\.name)).count, data.seaLabels.count, "each sea named once")
-        for c in data.coarse.countries.prefix(50) {
-            XCTAssertEqual((c.centre * c.centre).sum(), 1, accuracy: 1e-6)
-            XCTAssertLessThanOrEqual(c.reach, .pi)
+    @MainActor func testRevealAcrossTheDateLineTakesTheShortWay() {
+        let fiji = CLLocationCoordinate2D(latitude: -17.7, longitude: 178.0), samoa = CLLocationCoordinate2D(latitude: -13.8, longitude: -171.8)
+        let rect = CGRect(x: 50, y: 306, width: 302, height: 156)
+        let cam = MapCamera.fit(fiji, samoa, in: rect, viewSize: size, wraps: true)
+        for c in [fiji, samoa] {
+            let p = cam.point(for: c, in: size)
+            XCTAssertTrue(rect.insetBy(dx: -4, dy: -4).contains(p), "\(c) inside the reveal area: \(p)")
         }
+        XCTAssertGreaterThan(cam.scale, 500, "zoomed in on two islands ~1,100 km apart, not out to the whole world")
+        let line = RoundScreen.chalkPoints(from: fiji, to: samoa, cam: cam, size: size)
+        for i in line.indices.dropFirst() { XCTAssertLessThan(abs(line[i].x - line[i - 1].x), 60, "the chalk line never jumps a lap") }
+    }
+
+    func testLerpGoesTheShortWayRound() {
+        let a = MapCamera(center: CGPoint(x: 2.5, y: 0), scale: 100, wraps: true)
+        let b = MapCamera(center: CGPoint(x: -2.5, y: 0), scale: 100, wraps: true)
+        let mid = MapCamera.lerp(a, b, 0.5)
+        XCTAssertGreaterThan(abs(mid.center.x), 2.4, "crosses the seam instead of sweeping across the whole world")
+    }
+
+    func testNonWrappingMapsAreUnchanged() {
+        let me = MapCamera.wholeWorld(width: 362)
+        XCTAssertFalse(me.wraps)
+        let p = me.point(unit: CGPoint(x: 2.6, y: 0), in: CGSize(width: 362, height: 170))
+        XCTAssertGreaterThan(p.x, 181, "the east stays on the right on the Me map")
     }
 }
