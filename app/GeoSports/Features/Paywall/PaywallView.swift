@@ -22,8 +22,13 @@ struct PaywallView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("paywall.title").font(GS.Font.label).tracking(1.3).textCase(.uppercase).foregroundStyle(GS.Palette.ink)
                     .padding(.horizontal, 10).frame(height: 24).background(GS.Palette.floodlight, in: RoundedRectangle(cornerRadius: 6))
-                Text("paywall.headline").font(GS.Font.display(64)).textCase(.uppercase).foregroundStyle(.white)
-                    .lineSpacing(-8).fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: -14) {
+                    ForEach(L("paywall.headline").split(separator: ". ").map(String.init), id: \.self) { line in
+                        Text(verbatim: line.hasSuffix(".") ? line : line + ".").font(GS.Font.display(60)).textCase(.uppercase).foregroundStyle(.white)
+                            .lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                }
+                .accessibilityElement(children: .combine)
                 VStack(alignment: .leading, spacing: 10) {
                     benefit("paywall.b1"); benefit("paywall.b2"); benefit("paywall.b3")
                 }

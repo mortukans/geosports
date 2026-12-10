@@ -97,7 +97,7 @@ struct RoundScreen: View {
             model.map.fly(to: .world(fitting: size.width), duration: model.current == 0 ? 0 : 1.1)
         case .fit(let a, let b):
             revealShown = false
-            let rect = CGRect(x: 56, y: 250, width: size.width - 112, height: max(120, size.height - 250 - 400))
+            let rect = CGRect(x: 60, y: 300, width: size.width - 120, height: max(110, size.height - 300 - 430))
             model.map.fly(to: .fit(a.coordinate, b.coordinate, in: rect, viewSize: size))
             Task {
                 try? await Task.sleep(for: .milliseconds(1150))

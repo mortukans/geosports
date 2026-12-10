@@ -78,6 +78,7 @@ struct MainTabs: View {
             .background(GS.Palette.chalk)
             GSTabBar()
         }
+        .overlay(alignment: .top) { GS.Palette.chalk.frame(height: 0).background(GS.Palette.chalk.ignoresSafeArea(edges: .top)) }
         .ignoresSafeArea(.keyboard)
     }
 }
@@ -155,7 +156,7 @@ struct ToastView: View {
 
 /// Space for the floating tab bar at the bottom of every tab's scroll view.
 extension View {
-    func tabBarClearance() -> some View { padding(.bottom, 96) }
+    func tabBarClearance() -> some View { padding(.bottom, 112) }
 }
 
 /// A screen title in the display face: TABLE, ARCHIVE, SETTINGS.

@@ -198,14 +198,14 @@ struct TierBanner: View {
     var body: some View {
         HStack(spacing: -12) {
             Text(tier.title)
-                .font(GS.Font.tier).tracking(0.8)
+                .font(GS.Font.tier).tracking(0.8).textCase(.uppercase)
                 .foregroundStyle(tier.text)
                 .padding(.leading, 12).padding(.trailing, 20)
                 .frame(height: 34)
                 .background(tier.fill)
                 .clipShape(SlantedRight())
             Text(data)
-                .font(GS.Font.data.weight(.bold))
+                .font(GS.Font.data.weight(.bold)).textCase(.uppercase)
                 .foregroundStyle(.white)
                 .padding(.leading, 24).padding(.trailing, 14)
                 .frame(height: 34)
