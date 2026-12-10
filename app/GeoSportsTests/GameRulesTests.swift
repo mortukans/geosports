@@ -1,5 +1,6 @@
 import XCTest
 import CoreLocation
+import SwiftUI
 @testable import GeoSports
 
 final class ScoringTests: XCTestCase {
