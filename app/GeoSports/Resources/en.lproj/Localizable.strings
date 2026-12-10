@@ -1,0 +1,324 @@
+/* GeoSports — English. Keys follow handoff docs/05-strings.md. Voice: short, sporty, warm. No exclamation marks. */
+
+/* Common */
+"common.close" = "Close";
+"common.done" = "Done";
+"common.back" = "Back";
+"common.cancel" = "Cancel";
+"common.tryAgain" = "Try again";
+"common.later" = "Later";
+"common.notNow" = "Not now";
+"common.loading" = "Loading";
+
+/* Tabs */
+"tab.today" = "Today";
+"tab.table" = "Table";
+"tab.archive" = "Archive";
+"tab.me" = "Me";
+
+/* Onboarding */
+"onb.splash.tagline" = "Plant your flag on the world of sport. Five places a day, about a minute.";
+"onb.getStarted" = "Get started";
+"onb.alreadyPlaying" = "Already playing?";
+"onb.signIn" = "Sign in";
+"onb.skip" = "Skip";
+"onb.next" = "Next";
+"onb.continue" = "Continue";
+"onb.progress" = "Step %lld of %lld";
+"onb.clue.kicker" = "Every sport, every day";
+"onb.clue.label" = "Clue 1 of 5 · Tennis";
+"onb.clue.chip" = "Points to exactly one place";
+"onb.1.kicker" = "How it works · 1 of 3";
+"onb.1.title" = "Read the clue.";
+"onb.1.body" = "Five clues a day from every corner of sport. Each one points to exactly one place on Earth.";
+"onb.2.kicker" = "How it works · 2 of 3";
+"onb.2.title" = "Plant your flag.";
+"onb.2.body" = "Tap the map where you think it is. The closer your flag, the more points. Up to 1,000 each.";
+"onb.3.kicker" = "How it works · 3 of 3";
+"onb.3.title" = "Get the story.";
+"onb.3.body" = "Every answer ends with a short, true story. Share your score, keep your run going, come back tomorrow.";
+"onb.flag.a11y" = "Example: a flag planted in Paris for Wimbledon, 328 km away, scores 849, on target.";
+"onb.sports.kicker" = "Optional · %lld picked";
+"onb.sports.title" = "What do you follow?";
+"onb.sports.body" = "We'll show Specials for these first. The daily five always covers every sport.";
+
+/* Sign in */
+"login.title" = "Your run, on every phone.";
+"login.body" = "Sign in to keep your run and your stats safe. Online accounts and friends' tables are on the way.";
+"login.guest" = "Play as a guest";
+"login.legal" = "Guests keep their run on this phone only. By continuing you accept the Terms and Privacy policy.";
+"login.error.apple" = "Sign in didn't finish. Try again, or play as a guest.";
+"settings.signOut" = "Sign out";
+"settings.guest" = "Guest · Sign in";
+
+/* Specials */
+"specials.title" = "Specials";
+"specials.free" = "Free";
+"specials.chip" = "Special · Free";
+"specials.seeAll" = "See all ›";
+"specials.sub" = "The biggest moments in sport, as bundles of clues. A new one every month.";
+"specials.new" = "New";
+"specials.playFree" = "Play free";
+"specials.play" = "Play the special";
+"specials.carryOn" = "Carry on";
+"specials.review" = "See your result";
+"specials.footnote" = "Free for everyone. Never changes your run or today's table.";
+"specials.meta" = "%lld clues · %@ points · 1 stamp";
+"specials.complete" = "Special complete";
+"specials.stamp.earned" = "Stamp earned";
+"specials.stamp.locked" = "Finish to collect the stamp";
+"me.stamps" = "Stamps · %lld of %lld";
+
+/* Today */
+"today.run" = "%lld-day run";
+"today.matchday" = "Matchday";
+"today.five" = "Today's five";
+"today.five.sub" = "About a minute · no timer";
+"today.cta" = "Kick off";
+"today.carryOn" = "Carry on · clue %lld of 5";
+"today.yesterday" = "Yesterday · %lld";
+"today.yesterday.play" = "Play it";
+"today.yesterday.sub" = "Yesterday's five is free. It won't change your run.";
+"today.best" = "Best day";
+"today.best.sub" = "Matchday %lld";
+"today.best.empty" = "Finish a Matchday to set it.";
+"today.next" = "Next matchday in %@";
+"today.next.label" = "Next matchday in";
+
+/* Round */
+"round.title.matchday" = "Matchday %lld";
+"round.clueLabel" = "Clue %lld of %lld · %@";
+"round.hint" = "Tap the map to plant your flag";
+"round.moveIt" = "Tap again to move it";
+"round.lockIn" = "Lock it in";
+"round.tryAgain" = "Try again";
+"round.kmTag" = "%@ km";
+"round.kmOff" = "%@ km off";
+"round.spotOn" = "Spot on";
+"round.answer" = "The answer";
+"round.readStory" = "Read the story";
+"round.nextClue" = "Next clue";
+"round.seeFullTime" = "See full time";
+"round.source" = "Source: %@";
+"round.reportQuestion" = "Report this question";
+"round.leave.title" = "Leave %@?";
+"round.leave.body" = "Your locked flags stay locked.";
+"round.leave.confirm" = "Leave";
+"story.label" = "The story · %@";
+"tier.topBins" = "Top bins";
+"tier.onTarget" = "On target";
+"tier.offThePost" = "Off the post";
+"tier.wide" = "Wide";
+"tier.rowZ" = "Row Z";
+"quip.perfect.1" = "Dead centre. You couldn't place it better.";
+"quip.perfect.2" = "A perfect 1,000. Take a bow.";
+"quip.topBins.1" = "Top corner. Nothing the keeper could do.";
+"quip.topBins.2" = "That's local knowledge.";
+"quip.onTarget.1" = "Close enough to hear the crowd.";
+"quip.onTarget.2" = "Right region, nearly the right seat.";
+"quip.onTarget.3" = "A good, honest shot.";
+"quip.offThePost.1" = "Off the post. Right idea, wrong postcode.";
+"quip.offThePost.2" = "Same part of the world, at least.";
+"quip.wide.1" = "Wide. A long way to walk for the ball.";
+"quip.wide.2" = "The right planet. Work to do on the rest.";
+"quip.rowZ.1" = "Row Z. Someone in the top tier caught that.";
+"quip.rowZ.2" = "Out of the ground. Tomorrow is another Matchday.";
+"a11y.map" = "Map. Double-tap to plant your flag at the centre.";
+"a11y.plantCentre" = "Plant flag at centre";
+"a11y.flagNear" = "Flag planted near %@";
+"a11y.flag" = "Your flag";
+"a11y.answer" = "The answer";
+"a11y.score" = "%lld points out of 1000";
+
+/* Full time and share */
+"fullTime.label" = "Full time · Matchday %lld";
+"fullTime.labelOther" = "Full time · %@";
+"fullTime.outOf" = "/5,000";
+"fullTime.best" = "Best flag: %@, %@ km off.";
+"fullTime.bestSpotOn" = "Best flag: %@, spot on.";
+"fullTime.share" = "Share the score";
+"fullTime.share.short" = "Share";
+"fullTime.back" = "Back to Today";
+"share.title" = "Share Matchday %lld";
+"share.note" = "No place names, so nobody's game is spoiled.";
+"share.copy" = "Copy text";
+"share.copied" = "Copied";
+"share.image" = "Share image";
+
+/* Table */
+"table.title" = "Table";
+"table.invite" = "+ Invite";
+"table.invite.text" = "I'm playing GeoSports: five sport clues, five flags on the map, about a minute a day. geosports.app";
+"table.friends" = "Friends";
+"table.world" = "World";
+"table.today" = "Today";
+"table.week" = "Week";
+"table.season" = "Season";
+"table.pos" = "Pos";
+"table.player" = "Player";
+"table.days" = "Days";
+"table.pts" = "Pts";
+"table.you" = "You · %@";
+"table.friends.soon.title" = "Friends are on the way";
+"table.friends.soon.body" = "Friends' tables open with online accounts. Your Matchday scores are saved on this phone and will join the table then.";
+"table.world.lockTitle" = "The world table";
+"table.world.soon" = "The top 100 and exactly where you rank, every day, every week, all season. It opens when online play launches.";
+"table.howScoring" = "How scoring works";
+"scoring.title" = "How scoring works";
+"scoring.body1" = "Every flag scores up to 1,000 points. Land inside the answer's circle and you get all 1,000.";
+"scoring.body2" = "Outside it, the score falls with the distance: about 780 at 500 km, 600 at 1,000 km, 370 at 2,000 km. Five clues a day, 5,000 at most. There is no timer and no time bonus.";
+"scoring.body3" = "Your run counts the days in a row you finish the Matchday. Every 7-day run earns one rain delay, which covers one missed day.";
+"scoring.body4" = "Specials, the archive and extra rounds never change your run or today's table.";
+
+/* Archive */
+"archive.title" = "Archive";
+"archive.below" = "below";
+"archive.missed" = "missed";
+"archive.prevMonth" = "Previous month";
+"archive.nextMonth" = "Next month";
+"archive.a11y.locked" = "missed, needs a Season Ticket";
+"archive.a11y.missed" = "missed, free to play";
+"archive.extraTime" = "Extra time";
+"archive.featured" = "Featured: %@";
+"archive.sample" = "Free sample";
+"archive.random.label" = "Pro · Unlimited";
+"archive.random" = "Random round";
+"archive.random.sub" = "5 you haven't seen";
+"archive.footnote" = "Archive and extra rounds never change your run or today's table.";
+
+/* Me */
+"me.guest" = "Guest";
+"me.since" = "Playing since %@ · %lld Matchdays";
+"me.stat.run" = "Day run";
+"me.stat.best" = "Best run";
+"me.stat.played" = "Played";
+"me.stat.average" = "Average";
+"me.flags" = "Your %lld flags";
+"me.closest" = "Closest: %@ km · %@";
+"me.tiers" = "How your flags landed";
+"me.bestSport" = "Best sport";
+"me.bestSport.value" = "%@ · avg %lld";
+"me.save.title" = "Keep your run safe";
+"me.save.sub" = "Sign in with Apple so your run is tied to you.";
+"me.getTicket" = "Get a Season Ticket";
+"me.trial" = "7 days free →";
+
+/* Season Ticket */
+"paywall.title" = "Season Ticket";
+"paywall.headline" = "Every matchday. Any time.";
+"paywall.b1" = "Play any matchday you missed";
+"paywall.b2" = "Friday packs and random rounds";
+"paywall.b3" = "The world table, when it opens";
+"paywall.yearly" = "Season · yearly";
+"paywall.yearly.price" = "%@ a year · %@ a month";
+"paywall.save" = "Save 50%";
+"paywall.monthly" = "Matchday pass · monthly";
+"paywall.monthly.price" = "%@ a month";
+"paywall.priceSoon" = "Price loading";
+"paywall.ctaTrial" = "Try 7 days free";
+"paywall.cta" = "Continue";
+"paywall.active" = "Your Season Ticket is active";
+"paywall.terms.trial" = "Free for 7 days, then %@ a year. Renews automatically. Cancel any time in Settings.";
+"paywall.terms.yearly" = "%@ a year. Renews automatically. Cancel any time in Settings.";
+"paywall.terms" = "%@ a month. Renews automatically. Cancel any time in Settings.";
+"paywall.notOnSale" = "The Season Ticket isn't on sale yet in this build.";
+"paywall.loading" = "Loading prices from the App Store.";
+"paywall.failed" = "The purchase didn't go through. You were not charged.";
+"paywall.restore" = "Restore";
+"paywall.termsLink" = "Terms";
+"paywall.privacy" = "Privacy";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.game" = "Game";
+"settings.reminder" = "Daily reminder";
+"settings.haptics" = "Haptics";
+"settings.account" = "Account";
+"settings.username" = "Username";
+"settings.username.none" = "Pick one";
+"settings.apple" = "Sign in with Apple";
+"settings.apple.linked" = "Linked";
+"settings.ticket" = "Season Ticket";
+"settings.ticket.off" = "Not active";
+"settings.ticket.on" = "Active until %@";
+"settings.ticket.active" = "Active";
+"settings.help" = "Help and feedback";
+"settings.reportBug" = "Report a bug";
+"settings.requestFeature" = "Request a feature";
+"settings.shakeToReport" = "Shake to report";
+"settings.howScoring" = "How scoring works";
+"settings.legal" = "Legal";
+"settings.terms" = "Terms of use";
+"settings.privacy" = "Privacy policy";
+"settings.delete" = "Delete account";
+"settings.delete.confirm" = "Delete your account, scores and run? This can't be undone.";
+"settings.shakeNote" = "With Shake to report on, shake your phone anywhere in the app to report what's on screen.";
+"settings.credits" = "Map data: Natural Earth, GeoNames";
+
+/* Feedback */
+"fb.bug.title" = "Report a bug";
+"fb.bug.intro" = "Tell us what went wrong. Your screen and device details help us fix it fast.";
+"fb.bug.where" = "Where did it happen?";
+"fb.bug.what" = "What happened?";
+"fb.bug.placeholder" = "The km tag covered the answer marker when my flag was very close to it.";
+"fb.area.round" = "Round and map";
+"fb.area.reveal" = "Reveal and story";
+"fb.area.fullTime" = "Full time";
+"fb.area.table" = "Table";
+"fb.area.archive" = "Archive";
+"fb.area.pro" = "Season Ticket";
+"fb.area.other" = "Other";
+"fb.addScreenshot" = "+ Add screenshot";
+"fb.removeScreenshot" = "Remove screenshot";
+"fb.deviceInfo" = "Include device info";
+"fb.shake.sub" = "Shake anywhere to open this page";
+"fb.bug.send" = "Send report";
+"fb.feature.title" = "Request a feature";
+"fb.feature.intro" = "What would make your daily five better? Every idea is read by a person.";
+"fb.feature.about" = "What's it about?";
+"fb.feature.idea" = "Your idea";
+"fb.feature.placeholder" = "A weekly Formula 1 pack: circuits, first races, famous corners.";
+"fb.area.gameplay" = "Gameplay";
+"fb.area.sports" = "New sports";
+"fb.area.stories" = "Stories";
+"fb.area.friends" = "Table and friends";
+"fb.feature.importance" = "How much would it change your game?";
+"fb.importance.nice" = "Nice to have";
+"fb.importance.more" = "I'd play more";
+"fb.importance.must" = "Must have";
+"fb.feature.notify" = "Tell me when it ships";
+"fb.offlineNote" = "Replies by email start with online accounts";
+"fb.feature.shake.sub" = "Shake anywhere to report or suggest";
+"fb.feature.send" = "Send idea";
+"fb.sent.title" = "Thanks. It's on the team sheet.";
+"fb.sent.body" = "We read every report. It's saved with your ticket number.";
+"fb.sent.ticket" = "Ticket %@";
+"shake.title" = "Spotted something?";
+"shake.sub" = "You shook your phone.";
+"shake.attached" = "This screen is attached. You can remove it on the next page.";
+"shake.bug" = "Report a bug";
+"shake.feature" = "Request a feature";
+"shake.turnOff" = "Turn off Shake to report";
+"shake.toast" = "Shake to report is off. Turn it back on in Settings.";
+
+/* Account, reminder, states */
+"save.title" = "Keep your run safe.";
+"save.body" = "Pick a name for the table and sign in, so your run and scores stay yours.";
+"save.username" = "Username";
+"save.username.placeholder" = "username";
+"save.available" = "Looks good";
+"save.invalid" = "3–16 letters, digits or _";
+"save.rule" = "3 to 16 characters: letters, digits or underscore.";
+"save.footnote" = "You can keep playing without an account.";
+"reminder.title" = "Want a daily nudge?";
+"reminder.body" = "One notification a day, at the time you pick. Nothing else, ever.";
+"reminder.other" = "Other";
+"reminder.cta" = "Turn on reminder";
+"reminder.push" = "Today's Matchday has kicked off. Five new places, about a minute. Keep the run going.";
+"reminder.denied" = "Notifications are off for GeoSports. Turn them on in the Settings app.";
+"state.offline.title" = "The floodlights are out.";
+"state.offline.body" = "Connect to play today's five. We'll keep trying in the background.";
+"state.runEnded.title" = "Run ended at %lld days";
+"state.runEnded.body" = "No rain delay left. Your best stays %lld. Kick off a new one today.";
+"state.flagFailed.title" = "Your flag didn't reach us";
+"error.load" = "Couldn't load the matchday. Try again.";
