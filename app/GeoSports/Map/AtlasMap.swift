@@ -19,6 +19,11 @@ import CoreLocation
 struct MapCamera: Equatable {
     var center: CGPoint            // Equal Earth unit coordinates (y up)
     var scale: CGFloat             // points per unit (1 unit ≈ 6,371 km)
+    /// The game map repeats sideways without end, so the Pacific is never a dead end.
+    var wraps = false
+
+    /// Width of the world in units (Equal Earth, ±180°): one lap of the wrap.
+    static let worldWidth: CGFloat = 2 * 2.65544
 
     static let minScale: CGFloat = 60
     static let maxScale: CGFloat = 22_000
@@ -32,27 +37,50 @@ struct MapCamera: Equatable {
     static func world(fitting width: CGFloat) -> MapCamera {
         MapCamera(center: EqualEarth.project(CLLocationCoordinate2D(latitude: 8, longitude: -35)), scale: max(minScale, 181.8026 * width / 390))
     }
+    /// The start of every clue: the whole world, edge to edge across the screen, centred between the clue card
+    /// (`top`) and the hint (`bottom`). Nothing is off screen, so no answer starts out of sight.
+    static func wholeWorld(size: CGSize, top: CGFloat, bottom: CGFloat) -> MapCamera {
+        let s = size.width / worldWidth
+        let midY = (top + bottom) / 2
+        // the world's vertical middle (y ≈ 0.05, between the Arctic and Antarctic coasts) drawn at midY
+        return MapCamera(center: CGPoint(x: 0.17, y: 0.05 - (size.height / 2 - midY) / s), scale: s, wraps: true)
+    }
     /// The whole world in one view (Me, small previews).
     static func wholeWorld(width: CGFloat) -> MapCamera { MapCamera(center: CGPoint(x: 0.1, y: 0.12), scale: max(20, width / 5.5)) }
 
-    static func fit(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D, in rect: CGRect, viewSize: CGSize) -> MapCamera {
-        let pa = EqualEarth.project(a), pb = EqualEarth.project(b)
+    static func fit(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D, in rect: CGRect, viewSize: CGSize, wraps: Bool = false) -> MapCamera {
+        let pa = EqualEarth.project(a)
+        var pb = EqualEarth.project(b)
+        // on a wrapping map, take the copy of b nearest a: a flag in Fiji and an answer in Samoa sit side by side
+        if wraps { pb.x = MapCamera.nearestCopy(pb.x, to: pa.x) }
         let w = max(abs(pa.x - pb.x), 0.0005), h = max(abs(pa.y - pb.y), 0.0005)
         var s = min(rect.width / w, rect.height / h)
         s = min(max(s, minScale), 2_900)                 // never closer than a big city region
         let mid = CGPoint(x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2)
         let dx = (rect.midX - viewSize.width / 2) / s, dy = (rect.midY - viewSize.height / 2) / s
-        return MapCamera(center: CGPoint(x: mid.x - dx, y: mid.y + dy), scale: s)
+        return MapCamera(center: CGPoint(x: mid.x - dx, y: mid.y + dy), scale: s, wraps: wraps)
     }
+
+    /// x moved by whole laps of the world so it sits within half a lap of `ref`.
+    static func nearestCopy(_ x: CGFloat, to ref: CGFloat) -> CGFloat {
+        x - (((x - ref) / worldWidth).rounded()) * worldWidth
+    }
+    /// x brought into the first lap (−180°…180°).
+    static func firstLap(_ x: CGFloat) -> CGFloat { nearestCopy(x, to: 0) }
 
     func point(for c: CLLocationCoordinate2D, in size: CGSize) -> CGPoint { point(unit: EqualEarth.project(c), in: size) }
     func point(unit p: CGPoint, in size: CGSize) -> CGPoint {
-        CGPoint(x: size.width / 2 + (p.x - center.x) * scale, y: size.height / 2 - (p.y - center.y) * scale)
+        let x = wraps ? MapCamera.nearestCopy(p.x, to: center.x) : p.x
+        return CGPoint(x: size.width / 2 + (x - center.x) * scale, y: size.height / 2 - (p.y - center.y) * scale)
     }
     func unit(at pt: CGPoint, in size: CGSize) -> CGPoint {
         CGPoint(x: center.x + (pt.x - size.width / 2) / scale, y: center.y - (pt.y - size.height / 2) / scale)
     }
-    func coordinate(at pt: CGPoint, in size: CGSize) -> CLLocationCoordinate2D? { EqualEarth.invert(unit(at: pt, in: size)) }
+    func coordinate(at pt: CGPoint, in size: CGSize) -> CLLocationCoordinate2D? {
+        var u = unit(at: pt, in: size)
+        if wraps { u.x = MapCamera.firstLap(u.x) }
+        return EqualEarth.invert(u)
+    }
     /// Unit space → screen.
     func transform(in size: CGSize) -> CGAffineTransform {
         CGAffineTransform(a: scale, b: 0, c: 0, d: -scale, tx: size.width / 2 - scale * center.x, ty: size.height / 2 + scale * center.y)
@@ -65,17 +93,25 @@ struct MapCamera: Equatable {
     /// Keeps the centre inside the world so the map can't be lost off screen.
     func clamped() -> MapCamera {
         let b = MapCamera.worldBounds
-        return MapCamera(center: CGPoint(x: min(max(center.x, b.minX), b.maxX), y: min(max(center.y, b.minY), b.maxY)),
-                         scale: min(max(scale, MapCamera.minScale), MapCamera.maxScale))
+        let x = wraps ? MapCamera.firstLap(center.x) : min(max(center.x, b.minX), b.maxX)
+        return MapCamera(center: CGPoint(x: x, y: min(max(center.y, b.minY), b.maxY)),
+                         scale: min(max(scale, MapCamera.minScale), MapCamera.maxScale), wraps: wraps)
     }
+    /// A copy of this camera moved and zoomed (keeps `wraps`).
+    func with(center c: CGPoint, scale s: CGFloat) -> MapCamera { MapCamera(center: c, scale: s, wraps: wraps) }
     static func lerp(_ a: MapCamera, _ b: MapCamera, _ t: CGFloat) -> MapCamera {
         let ls = log(a.scale) + (log(b.scale) - log(a.scale)) * t
-        return MapCamera(center: CGPoint(x: a.center.x + (b.center.x - a.center.x) * t, y: a.center.y + (b.center.y - a.center.y) * t), scale: exp(ls))
+        // on a wrapping map go the short way round
+        let bx = b.wraps ? MapCamera.nearestCopy(b.center.x, to: a.center.x) : b.center.x
+        return MapCamera(center: CGPoint(x: a.center.x + (bx - a.center.x) * t, y: a.center.y + (b.center.y - a.center.y) * t),
+                         scale: exp(ls), wraps: b.wraps)
     }
 }
 
 @Observable final class MapModel {
     var camera: MapCamera
+    /// Pinching out stops here (the round sets it to the whole-world view).
+    var minScale: CGFloat = MapCamera.minScale
     private var flight: Flight?
     private struct Flight { let from: MapCamera; let to: MapCamera; let start: Date; let duration: Double }
 
@@ -256,20 +292,20 @@ struct AtlasMap<Overlay: View>: View {
                     if dragBase == nil { model.stop(); dragBase = (model.camera, v.translation) }
                     guard let base = dragBase else { return }
                     let dx = v.translation.width - base.translation.width, dy = v.translation.height - base.translation.height
-                    model.camera = MapCamera(center: CGPoint(x: base.camera.center.x - dx / base.camera.scale,
-                                                             y: base.camera.center.y + dy / base.camera.scale),
-                                             scale: base.camera.scale).clamped()
+                    model.camera = base.camera.with(center: CGPoint(x: base.camera.center.x - dx / base.camera.scale,
+                                                                    y: base.camera.center.y + dy / base.camera.scale),
+                                                    scale: base.camera.scale).clamped()
                 }
                 .onEnded { _ in dragBase = nil },
             MagnifyGesture()
                 .onChanged { v in
                     if pinchStart == nil { model.stop(); pinchStart = model.camera }
                     guard let s = pinchStart else { return }
-                    let newScale = min(MapCamera.maxScale, max(MapCamera.minScale, s.scale * v.magnification))
+                    let newScale = min(MapCamera.maxScale, max(model.minScale, s.scale * v.magnification))
                     let a = v.startLocation
                     let u = s.unit(at: a, in: size)
-                    model.camera = MapCamera(center: CGPoint(x: u.x - (a.x - size.width / 2) / newScale,
-                                                             y: u.y + (a.y - size.height / 2) / newScale), scale: newScale).clamped()
+                    model.camera = s.with(center: CGPoint(x: u.x - (a.x - size.width / 2) / newScale,
+                                                          y: u.y + (a.y - size.height / 2) / newScale), scale: newScale).clamped()
                 }
                 .onEnded { _ in pinchStart = nil; dragBase = nil }
         )
@@ -278,8 +314,8 @@ struct AtlasMap<Overlay: View>: View {
     private func zoom(by f: CGFloat, around a: CGPoint, size: CGSize) {
         let s = model.camera, newScale = min(MapCamera.maxScale, s.scale * f)
         let u = s.unit(at: a, in: size)
-        model.fly(to: MapCamera(center: CGPoint(x: u.x - (a.x - size.width / 2) / newScale, y: u.y + (a.y - size.height / 2) / newScale),
-                                scale: newScale), duration: 0.35)
+        model.fly(to: s.with(center: CGPoint(x: u.x - (a.x - size.width / 2) / newScale, y: u.y + (a.y - size.height / 2) / newScale),
+                             scale: newScale), duration: 0.35)
     }
 }
 
@@ -293,6 +329,19 @@ extension AtlasMap where Overlay == EmptyView {
 
 enum AtlasRenderer {
     static func drawMap(_ ctx: inout GraphicsContext, size: CGSize, cam: MapCamera, data: AtlasData) {
+        guard cam.wraps else { drawLap(&ctx, size: size, cam: cam, data: data); return }
+        let visible = cam.visibleUnitRect(in: size)
+        for k in -2...2 {
+            let lap = MapCamera.worldBounds.offsetBy(dx: CGFloat(k) * MapCamera.worldWidth, dy: 0)
+            guard lap.intersects(visible) else { continue }
+            var c = cam
+            c.wraps = false
+            c.center.x -= CGFloat(k) * MapCamera.worldWidth
+            drawLap(&ctx, size: size, cam: c, data: data)
+        }
+    }
+
+    private static func drawLap(_ ctx: inout GraphicsContext, size: CGSize, cam: MapCamera, data: AtlasData) {
         let z = cam.worldZoom
         let layer = z < 1.6 ? data.world : data.detail
         let visible = cam.visibleUnitRect(in: size)
