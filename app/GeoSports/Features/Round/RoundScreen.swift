@@ -241,7 +241,10 @@ struct RoundScreen: View {
                 .buttonStyle(GSButtonStyle())
                 .disabled(model.phase == .submitting)
                 .keyframeAnimator(initialValue: CGFloat(0), trigger: failTick) { v, x in v.offset(x: x) } keyframes: { _ in
-                    KeyframeTrack { for d: CGFloat in [-6, 6, -6, 6, -6, 0] { LinearKeyframe(d, duration: 0.05) } }
+                    KeyframeTrack {
+                        LinearKeyframe(-6, duration: 0.05); LinearKeyframe(6, duration: 0.05); LinearKeyframe(-6, duration: 0.05)
+                        LinearKeyframe(6, duration: 0.05); LinearKeyframe(-6, duration: 0.05); LinearKeyframe(0, duration: 0.05)
+                    }
                 }
                 .sensoryFeedback(.error, trigger: failTick) { _, _ in Haptics.enabled }
                 .accessibilityIdentifier("round.lockIn")
