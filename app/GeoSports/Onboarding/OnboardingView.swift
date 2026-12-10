@@ -243,7 +243,7 @@ struct FlagStage: View {
                 Path { $0.move(to: flag); $0.addLine(to: answer) }
                     .trim(from: 0, to: ramp(p, 0.46, 0.58)).stroke(GS.Palette.ink, style: .init(lineWidth: 3, lineCap: .round))
                 AnswerSpot().scaleEffect(pop(p, at: 0.38)).position(answer)
-                FlagPin(plantID: Int(t.date.timeIntervalSinceReferenceDate / 6), flutter: false).position(x: flag.x + 20, y: flag.y - 20)
+                FlagPin(plantID: Int(t.date.timeIntervalSinceReferenceDate / 6), flutter: false).offset(x: flag.x - 2, y: flag.y - 46)
                     .opacity(p > 0.13 && p < 0.95 ? 1 : 0)
                 Text(verbatim: "328 KM").font(GS.Font.data.weight(.bold)).foregroundStyle(.white)
                     .padding(.horizontal, 9).padding(.vertical, 4).background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 8))
