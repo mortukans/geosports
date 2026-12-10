@@ -174,6 +174,7 @@ struct HowScoringView: View {
                             .frame(width: 36, height: 36).background(.white, in: Circle())
                     }
                     .accessibilityLabel(Text("common.close"))
+                    .accessibilityIdentifier("scoring.close")
                 }
                 Text("scoring.body1").font(.system(size: 16))
                 Text("scoring.body2").font(.system(size: 16)).foregroundStyle(GS.Palette.mute)

@@ -241,6 +241,7 @@ struct ShareSheet: View {
                         .frame(width: 36, height: 36).background(.white, in: Circle())
                 }
                 .accessibilityLabel(Text("common.close"))
+                .accessibilityIdentifier("share.close")
             }
             ShareCard(data: data).clipShape(RoundedRectangle(cornerRadius: 22)).scaleEffect(0.62).frame(width: 360 * 0.62, height: 450 * 0.62)
                 .rotationEffect(.degrees(-2)).frame(maxWidth: .infinity)

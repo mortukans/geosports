@@ -237,7 +237,7 @@ struct FlagStage: View {
     private let flag = CGPoint(x: 227, y: 340), answer = CGPoint(x: 163, y: 260)
     var body: some View {
         TimelineView(.animation) { t in
-            let p = t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 6) / 6     // 0…1
+            let p = LaunchConfig.isUITest ? 0.86 : t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 6) / 6     // 0…1
             ZStack(alignment: .topLeading) {
                 Image("onb-map").resizable().frame(width: 390, height: 520)
                 Path { $0.move(to: flag); $0.addLine(to: answer) }
@@ -254,8 +254,9 @@ struct FlagStage: View {
             .frame(width: 390, height: 520).clipped()
         }
         .frame(width: 390, height: 520)
-        .scaleEffect(0.82, anchor: .top).frame(height: 520 * 0.82)
-        .frame(maxWidth: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 28))
+        .scaleEffect(0.74, anchor: .top).frame(height: 520 * 0.74)
+        .frame(maxWidth: .infinity).padding(.top, 10)
         .accessibilityElement().accessibilityLabel(Text("onb.flag.a11y"))
     }
     private func ramp(_ p: Double, _ a: Double, _ b: Double) -> Double { p > 0.95 ? 0 : min(1, max(0, (p - a) / (b - a))) }
