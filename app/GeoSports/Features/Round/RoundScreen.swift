@@ -95,6 +95,7 @@ struct RoundScreen: View {
             .animation(.spring(response: 0.45, dampingFraction: 0.82), value: model.phase)
             .animation(.spring(response: 0.45, dampingFraction: 0.82), value: model.current)
             .onChange(of: model.cameraTick, initial: true) { _, _ in fly(size: size) }
+            .onChange(of: cardBottom) { _, _ in if !revealShownOnce && model.phase == .aiming { fly(size: size) } }   // card measured after the first frame
         }
     }
 
@@ -108,17 +109,8 @@ struct RoundScreen: View {
             model.map.minScale = world.scale
             guard let lon = model.clue?.hintLon else { model.map.fly(to: world, duration: 0); break }
             let region = MapCamera.clueRegion(lon: lon, size: size, top: top, bottom: bottom)
-            if !revealShownOnce {
-                // the first clue on this screen: show the whole world, then glide into the region (the hint, as a motion)
-                model.map.fly(to: world, duration: 0)
-                let tick = model.cameraTick
-                DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 0 : 0.45)) {
-                    guard model.cameraTick == tick, model.phase == .aiming else { return }
-                    model.map.fly(to: region, duration: reduceMotion ? 0 : 1.25)
-                }
-            } else {
-                model.map.fly(to: region, duration: reduceMotion ? 0 : 1.1)    // reveal → next clue's region
-            }
+            // every clue opens straight on its region: the first one in place, later ones fly in from the reveal
+            model.map.fly(to: region, duration: revealShownOnce && !reduceMotion ? 1.1 : 0)
         case .fit(let a, let b):
             revealShown = false
             // between the clue card (with room for the flag's pole above) and the result sheet
