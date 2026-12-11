@@ -150,6 +150,9 @@ struct Clue: Identifiable, Codable, Hashable {
     let index: Int
     let sport: String
     let text: String
+    /// Where the map opens: a longitude within ±30° of the answer (a small hint where to look, never the spot).
+    /// The server will send the same field; nil = open on the whole world.
+    var hintLon: Double? = nil
 }
 
 struct Coordinate: Codable, Hashable {

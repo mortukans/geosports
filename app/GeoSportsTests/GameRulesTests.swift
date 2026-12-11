@@ -436,3 +436,61 @@ final class DesignPackage2Tests: XCTestCase {
         XCTAssertNil(proj.point(7.4 + 180, -43.7), "the far side is hidden")
     }
 }
+
+final class ClueRegionTests: XCTestCase {
+    private let size = CGSize(width: 402, height: 874)
+
+    func testHintIsNearTheAnswerButNotOnIt() {
+        let content = GameContent.load()
+        var offsets: [Double] = []
+        for p in content.places.values {
+            let h = LocalGameAPI.hintLongitude(for: p)
+            var d = h - p.lon
+            if d > 180 { d -= 360 }
+            if d < -180 { d += 360 }
+            XCTAssertLessThanOrEqual(abs(d), 30.001, p.id)
+            XCTAssertEqual(h, LocalGameAPI.hintLongitude(for: p), "stable for the same clue")
+            offsets.append(d)
+        }
+        XCTAssertGreaterThan(Set(offsets.map { Int($0 / 5) }).count, 6, "offsets are spread, not all the same")
+    }
+
+    func testTheMapFillsTheSpaceBetweenTheCardAndTheHintAndShowsTheAnswer() {
+        let content = GameContent.load()
+        let top: CGFloat = 270, bottom: CGFloat = 770
+        for p in content.places.values {
+            let cam = MapCamera.clueRegion(lon: LocalGameAPI.hintLongitude(for: p), size: size, top: top, bottom: bottom)
+            // the 80°N and 58°S lines sit on the card's bottom and the hint's top
+            let north = cam.point(for: CLLocationCoordinate2D(latitude: 80, longitude: p.lon), in: size)
+            let south = cam.point(for: CLLocationCoordinate2D(latitude: -58, longitude: p.lon), in: size)
+            XCTAssertEqual(north.y, top, accuracy: 1, p.id)
+            XCTAssertEqual(south.y, bottom, accuracy: 1, p.id)
+            // the answer is on screen, away from the edges
+            let a = cam.point(for: p.coordinate, in: size)
+            XCTAssertTrue(a.x > 20 && a.x < size.width - 20, "\(p.id) answer on screen: \(a.x)")
+            XCTAssertTrue(a.y >= top - 1 && a.y <= bottom + 1, "\(p.id) answer between card and hint: \(a.y)")
+            // zoomed in compared with the whole world
+            XCTAssertGreaterThan(cam.scale, MapCamera.wholeWorld(size: size, top: top, bottom: bottom).scale * 2.5)
+            XCTAssertTrue(cam.wraps)
+        }
+    }
+
+    @MainActor func testCluesCarryTheirHint() async throws {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-10")
+        defer { DayClock.nowOverride = nil }
+        let api = LocalGameAPI(content: GameContent.load(), store: LocalStore(persistent: false))
+        let round = try await api.getRound(.daily("2026-12-10"))
+        XCTAssertTrue(round.clues.allSatisfy { $0.hintLon != nil })
+    }
+
+    @MainActor func testAppleNameShowsUntilAUsernameIsPicked() {
+        let app = AppState(content: GameContent.load(), store: LocalStore(persistent: false), shop: Shop())
+        XCTAssertEqual(app.displayName, "Guest")
+        app.signedInWithApple(userID: "u1", email: nil, givenName: "Martins")
+        XCTAssertEqual(app.displayName, "Martins")
+        app.signedInWithApple(userID: "u1", email: nil, givenName: nil)       // Apple sends the name only once
+        XCTAssertEqual(app.displayName, "Martins")
+        app.setUsername("martins_m")
+        XCTAssertEqual(app.displayName, "martins_m")
+    }
+}

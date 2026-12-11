@@ -12,6 +12,7 @@ struct Profile: Codable, Equatable {
     var signedInWith: String?        // "apple" once signed in; nil = guest
     var appleUserID: String?
     var email: String?
+    var givenName: String?           // from Sign in with Apple (first sign-in only), shown until a username is picked
     var localID = UUID().uuidString  // becomes the guest id for merge_guest
 }
 

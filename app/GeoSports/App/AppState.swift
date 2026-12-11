@@ -86,8 +86,10 @@ final class AppState {
     var isPro: Bool { shop.isPro || store.db.isProOverride }
     var isGuest: Bool { store.db.profile.signedInWith == nil }
     var displayName: String {
-        let n = store.db.profile.username
-        return n.isEmpty ? L("me.guest") : n
+        let p = store.db.profile
+        if !p.username.isEmpty { return p.username }
+        if let g = p.givenName, !g.isEmpty { return g }
+        return p.signedInWith == nil ? L("me.guest") : L("me.player")
     }
 
     // MARK: navigation
@@ -136,11 +138,12 @@ final class AppState {
 
     // MARK: account (local for now; Supabase auth later)
 
-    func signedInWithApple(userID: String, email: String?) {
+    func signedInWithApple(userID: String, email: String?, givenName: String? = nil) {
         store.mutate { db in
             db.profile.signedInWith = "apple"
             db.profile.appleUserID = userID
             if let email, !email.isEmpty { db.profile.email = email }
+            if let givenName, !givenName.isEmpty { db.profile.givenName = givenName }   // Apple sends it only the first time
         }
     }
     func signOut() {

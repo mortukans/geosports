@@ -374,7 +374,7 @@ struct SaveRunSheet: View {
             Text("save.body").font(.system(size: 16)).foregroundStyle(GS.Palette.mute)
             GSLabel(text: "save.username", color: GS.Palette.ink).padding(.top, 6)
             UsernameField(name: $name)
-            SignInWithAppleButton(.signIn) { $0.requestedScopes = [.email] } onCompletion: { result in
+            SignInWithAppleButton(.signIn) { $0.requestedScopes = [.fullName, .email] } onCompletion: { result in
                 if AppleSignIn.handle(result, app: app) { save(); dismiss() }
             }
             .signInWithAppleButtonStyle(.black).frame(height: 56).clipShape(Capsule())
