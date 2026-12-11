@@ -133,11 +133,9 @@ struct FloatingGlobe: View {
                         .animation(.spring(response: 0.8, dampingFraction: 0.7).delay(0.1), value: shown)
                     if flag, let pt = proj.point(focus.longitude, focus.latitude) {
                         if loops { RippleRings(color: GS.Palette.floodlight, size: 24).frame(width: 24, height: 24).offset(x: pt.x - 12, y: pt.y - 12) }
-                        // FlagPin's foot is at (2, 46) in its 44 × 52 frame; scaled 0.78 from the bottom-left that is (1.6, 47.3)
-                        FlagPin(plantID: planted ? 1 : 0, flutter: loops)
-                            .scaleEffect(0.78, anchor: .bottomLeading)
-                            .opacity(planted || reduce ? 1 : 0)
-                            .offset(x: pt.x - 1.6, y: pt.y - 47.3)
+                        PlantedFlagMark(foot: pt, drop: planted || reduce ? 1 : 0)
+                            .frame(width: Self.size.width, height: Self.size.height)
+                            .animation(reduce ? nil : .spring(response: 0.38, dampingFraction: 0.55), value: planted)
                     }
                 }
                 .offset(y: -6 * lift)
@@ -150,6 +148,37 @@ struct FloatingGlobe: View {
             planted = true
         }
         .accessibilityHidden(true)
+    }
+}
+
+/// The lime flag planted on the small globe, drawn (pole, pennant, foot) so it sits exactly on its spot.
+/// `drop` 0 → 1 drops it from 40 pt above with a little squash as it lands.
+private struct PlantedFlagMark: View, Animatable {
+    let foot: CGPoint
+    var drop: CGFloat
+    var animatableData: CGFloat { get { drop } set { drop = newValue } }
+    var body: some View {
+        Canvas { ctx, _ in
+            guard drop > 0.01 else { return }
+            let lift = (1 - min(1, drop)) * 40
+            let squash = drop > 1 ? max(0.86, 1 - (drop - 1) * 1.2) : 1          // spring overshoot reads as squash
+            let x = foot.x, y = foot.y - lift
+            let pole: CGFloat = 36 * squash
+            ctx.opacity = Double(min(1, drop * 1.5))
+            var pennant = Path()
+            pennant.move(to: CGPoint(x: x + 1, y: y - pole))
+            pennant.addCurve(to: CGPoint(x: x + 27, y: y - pole + 2.5), control1: CGPoint(x: x + 10, y: y - pole - 2), control2: CGPoint(x: x + 16, y: y - pole + 3))
+            pennant.addCurve(to: CGPoint(x: x + 1, y: y - pole + 16), control1: CGPoint(x: x + 19, y: y - pole + 6), control2: CGPoint(x: x + 10, y: y - pole + 11))
+            pennant.closeSubpath()
+            ctx.fill(pennant, with: .color(GS.Palette.floodlight))
+            ctx.stroke(pennant, with: .color(GS.Palette.ink), style: StrokeStyle(lineWidth: 1.6, lineJoin: .round))
+            ctx.stroke(Path { $0.move(to: CGPoint(x: x, y: y)); $0.addLine(to: CGPoint(x: x, y: y - pole)) },
+                       with: .color(GS.Palette.ink), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+            let footDot = Path(ellipseIn: CGRect(x: x - 4.5, y: y - 4.5, width: 9, height: 9))
+            ctx.fill(footDot, with: .color(GS.Palette.floodlight))
+            ctx.stroke(footDot, with: .color(GS.Palette.ink), lineWidth: 2)
+        }
+        .allowsHitTesting(false)
     }
 }
 
