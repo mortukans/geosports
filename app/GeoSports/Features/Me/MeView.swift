@@ -143,16 +143,17 @@ struct MeView: View {
         let earned = all.filter { app.store.db.stamps[$0.id] != nil }.count
         return VStack(alignment: .leading, spacing: 10) {
             GSLabel(L("me.stamps", earned, all.count), color: GS.Palette.ink)
-            HStack(spacing: 12) {
+            // one stamp per Special: a wrapping grid, so more Specials never widen the screen
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: 10, alignment: .top)], alignment: .leading, spacing: 12) {
                 ForEach(all) { s in
                     VStack(spacing: 4) {
                         StampBadge(earned: app.store.db.stamps[s.id] != nil, onLight: true).frame(width: 52, height: 52)
-                        Text(verbatim: s.title).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(GS.Palette.mute).lineLimit(1)
+                        Text(verbatim: s.title).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(GS.Palette.mute)
+                            .lineLimit(2).multilineTextAlignment(.center)
                             .frame(width: 76)
                     }
                     .accessibilityElement(children: .combine)
                 }
-                Spacer(minLength: 0)
             }
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading).gsCard()
