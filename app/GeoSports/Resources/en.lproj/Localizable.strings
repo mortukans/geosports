@@ -159,7 +159,7 @@
 /* Table */
 "table.title" = "Table";
 "table.invite" = "+ Invite";
-"table.invite.text" = "I'm playing GeoSports: five sport clues, five flags on the map, about a minute a day. geosports.app";
+"table.invite.text" = "I'm playing GeoSports: five sport clues, five flags on the map, about a minute a day. Find it on the App Store.";
 "table.friends" = "Friends";
 "table.world" = "World";
 "table.today" = "Today";
@@ -349,3 +349,18 @@
 "state.runEnded.body" = "No rain delay left. Your best stays %lld. Kick off a new one today.";
 "state.flagFailed.title" = "Your flag didn't reach us";
 "error.load" = "Couldn't load the matchday. Try again.";
+
+/* Online play */
+"online.usernameTaken" = "That username is taken. Pick another one in Settings.";
+"online.deleteNeedsConnection" = "Deleting your account needs a connection. Try again when you're online.";
+"table.loading" = "Loading the table…";
+"table.offline" = "Can't reach the table right now. Your scores are saved and will count.";
+"table.empty.friends" = "No friends yet. Share your code and add theirs.";
+"table.addFriend" = "Add a friend";
+"table.addFriend.placeholder" = "Friend code";
+"table.addFriend.done" = "%@ is on your table.";
+"table.addFriend.failed" = "No player with that code.";
+"table.invite.code" = "Plant your flag against me on GeoSports. My friend code: %@";
+"table.yourCode" = "Your code %@";
+"table.world.locked" = "The world table is part of the Season Ticket.";
+"table.world.cta" = "Get Season Ticket";

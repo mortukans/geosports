@@ -12,7 +12,7 @@ struct GeoSportsApp: App {
                 .preferredColorScheme(.light)
                 .tint(GS.Palette.turf)
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { app.clockTick += 1 }
+                    if phase == .active { app.clockTick += 1; app.online?.flush() }
                 }
         }
     }

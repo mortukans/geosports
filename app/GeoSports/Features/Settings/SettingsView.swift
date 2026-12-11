@@ -118,7 +118,7 @@ struct SettingsView: View {
             Button("common.cancel", role: .cancel) { }
         } message: { Text("save.rule") }
         .alert(Text("settings.delete"), isPresented: $confirmDelete) {
-            Button("settings.delete", role: .destructive) { app.deleteAccount() }
+            Button("settings.delete", role: .destructive) { Task { await app.deleteAccount() } }
             Button("common.cancel", role: .cancel) { }
         } message: { Text("settings.delete.confirm") }
         .sheet(isPresented: $showScoring) { HowScoringView().presentationDetents([.large]).presentationCornerRadius(GS.Radius.sheet) }
