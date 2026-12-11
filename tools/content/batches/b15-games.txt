@@ -1,0 +1,60 @@
+# Batch 15: multi-sport Games hosts
+kl-1998 | Other | 2 | 15 | Kuala Lumpur | Malaysia | Bukit Jalil National Stadium, Kuala Lumpur | 1998 | 1998 Commonwealth Games | Bukit Jalil National Stadium
+C: The 1998 Commonwealth Games, the first ever held in Asia, took place in this capital city.
+T: Team sports at last
+S: The 1998 Commonwealth Games were the first to be held in Asia and the last of the 20th century. For the first time the Games included team sports. Around 3,638 athletes from 70 Commonwealth nations took part, and the National Stadium at Bukit Jalil staged the ceremonies and the athletics.
+V: first to be held in Asia; last Commonwealth Games of the 20th century; team sports; 3,638; 70; Bukit Jalil
+
+bangkok-1966 | Other | 2 | 15 | Bangkok | Thailand | Bangkok | 1966 | 1966 Asian Games | Bangkok
+C: The 1966 Asian Games, held over twelve December days, took place in this river capital.
+T: The fifth Asiad
+S: The fifth Asian Games were held from 9 to 20 December 1966. Around 2,500 athletes contested 142 events in 16 sports. They were the first Asian Games to include women's volleyball, and Japan topped the medal table for the fifth time in a row.
+V: 9 to 20 December 1966; 2,500; 142 events; 16 sports; women's volleyball; fifth consecutive
+
+nairobi-1987 | Other | 2 | 15 | Nairobi | Kenya | Kasarani Stadium, Nairobi | 1987 | 1987 All-Africa Games | Nairobi
+C: The 4th All-Africa Games, delayed five years, were finally held in this East African capital in 1987.
+T: Five years late
+S: The fourth All-Africa Games were originally scheduled for 1982, but a weak economy slowed the preparations. Chinese help provided funds and workers to build the Kasarani Stadium. The Games were finally held from 1 to 12 August 1987, with 42 countries taking part in fourteen sports.
+V: Originally scheduled for 1982; Kasarani Stadium; Chinese; 1 to 12 August 1987; 42 countries; fourteen sports
+
+santiago-2023 | Other | 2 | 15 | Santiago | Chile | Estadio Nacional, Santiago | 2023 | 2023 Pan American Games | Santiago
+C: The 2023 Pan American Games, the first ever held in this long, thin country, were based in its capital.
+T: A first for the country
+S: The 2023 Pan American Games were held from 20 October to 5 November, with some preliminary rounds starting on 18 October. They were the first Pan American Games ever held in Chile. The Games were governed by Panam Sports, which organises the event every four years.
+V: 20 October to 5 November 2023; 18 October 2023; first Pan American Games to be held in Chile; Panam Sports
+
+hamilton-1930 | Other | 3 | 15 | Hamilton | Ontario, Canada | Hamilton, Ontario | 1930 | 1930 British Empire Games | Hamilton, Ontario
+C: The very first Commonwealth Games, then called the British Empire Games, were held in this lake port in 1930.
+T: The first podium
+S: The first British Empire Games were held from 16 to 23 August 1930. They were organised by sportswriter Bobby Robinson, who had been inspired as a team manager at the 1928 Amsterdam Olympics. Medals were presented on pedestals, an idea of Robinson's that inspired the Olympic medal podium.
+V: 16 to 23 August 1930; Bobby Robinson; 1928 Summer Olympics; pedestals; Olympic medal podiu
+
+birmingham-2022 | Other | 2 | 15 | Birmingham | England, UK | Alexander Stadium, Birmingham | 2022 | 2022 Commonwealth Games | Alexander Stadium
+C: The 2022 Commonwealth Games, the first big multi-sport event with more events for women than men, were here.
+T: More events for women
+S: The 22nd Commonwealth Games took place from 28 July to 8 August 2022, with the renovated Alexander Stadium staging the ceremonies and athletics. They were the first major multi-sport event to have more events for women than for men, and had the largest integrated parasport programme in the history of the Games.
+V: 28 July and 8 August 2022; 22nd; Alexander Stadium; more events for women than men; largest integrated parasports
+
+hiroshima-1994 | Other | 3 | 15 | Hiroshima | Japan | Hiroshima Big Arch | 1994 | 1994 Asian Games | Hiroshima
+C: The 1994 Asian Games were the first ever held in a city that was not a national capital, this one.
+T: Not a capital
+S: The 12th Asian Games were held from 2 to 16 October 1994. They were the first Asian Games in history to be hosted by a city that was not a national capital, and their theme was peace and harmony among Asian nations. In all, 6,828 athletes and officials from 42 countries took part in 34 sports.
+V: October 2 to 16, 1994; first Asian Games in history to be hosted in a non-capital; peace and harmony; 6,828; 42 countries; 34 sports
+
+winnipeg-1967 | Other | 3 | 15 | Winnipeg | Manitoba, Canada | Winnipeg | 1967 | 1967 Pan American Games | Winnipeg
+C: The 1967 Pan American Games came to this prairie city at its second attempt, after losing to São Paulo.
+T: Second time lucky
+S: The fifth Pan American Games were held from 23 July to 6 August 1967. The city had first bid for the 1963 Games at a meeting in Chicago in 1959, but lost to São Paulo. It was finally chosen at its second try.
+V: July 23 to August 6, 1967; second try; 1963; 1959; Chicago; São Paulo
+
+victoria-1994 | Other | 3 | 15 | Victoria | British Columbia, Canada | Victoria, British Columbia | 1994 | 1994 Commonwealth Games | Victoria, British Columbia
+C: The 15th Commonwealth Games, the most recent held in the country, took place in 1994 in this island city.
+T: Canada's fourth Games
+S: The 1994 Commonwealth Games were held from 18 to 28 August and featured ten sports, including athletics, aquatics, badminton and boxing. They were the fourth and most recent Games hosted by Canada, after Hamilton in 1930, Vancouver in 1954 and Edmonton in 1978.
+V: 18 and 28 August 1994; ten sports; fourth and most recent; Hamilton 1930; Vancouver 1954; Edmonton 1978
+
+mar-del-plata-1995 | Other | 3 | 15 | Mar del Plata | Argentina | Mar del Plata | 1995 | 1995 Pan American Games | Mar del Plata
+C: The 1995 Pan American Games were held in this Atlantic seaside resort, 44 years after the first Games.
+T: Back where it began
+S: The 12th Pan American Games were held from 12 to 26 March 1995 in this seaside resort city. After 44 years, it was the first time the Games had returned to the country that hosted the first edition in 1951.
+V: 12 to 26 March 1995; seaside resort; 44 years; 1951

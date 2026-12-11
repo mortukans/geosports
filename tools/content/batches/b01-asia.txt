@@ -1,0 +1,463 @@
+# Batch 1: Asia
+hakone-ekiden | Athletics | 4 | 20 | Hakone | Kanagawa, Japan | Lake Ashi, Hakone | 1920 | Hakone Ekiden | Hakone, Kanagawa
+C: University relay teams race from Tokyo to this hot-spring mountain town and back every 2 and 3 January.
+T: A sash instead of a baton
+S: The Hakone Ekiden was first run in 1920 and is now one of the most watched sporting events of the Japanese New Year. Ten runners from each university cover about 217 kilometres over two days, handing over a cloth sash called a tasuki instead of a baton. The race starts at Ōtemachi in Tokyo, with five legs on each day, and the first leg alone is 21.3 kilometres.
+V: 1920; 217; tasuki; Ōtemachi; five legs; 21.3 km
+
+fukuoka-marathon | Athletics | 3 | 15 | Fukuoka | Japan | Heiwadai Athletic Stadium, Fukuoka | 1967 | Fukuoka Marathon | Fukuoka
+C: Frank Shorter won this southern port city's December marathon four years in a row, from 1971 to 1974.
+T: The first under 2:10
+S: For decades this invitation-only race was treated as the unofficial world championship of the marathon. In December 1967 the Australian Derek Clayton ran 2:09:36.4 here, the first time anyone had broken two hours and ten minutes for the distance. The race was held for the last time in 2021, after 75 editions.
+V: Derek Clayton; 2:09:36; Shorter; 1971; 1974
+
+tokyo-2021 | Olympics | 2 | 10 | Tokyo | Japan | Japan National Stadium, Tokyo | 2021 | Japan National Stadium
+C: The first Summer Olympics ever postponed were held a year late, in 2021, in this capital city.
+T: Timber from every prefecture
+S: Kengo Kuma's new National Stadium was built on the site of the stadium used for the 1964 Games. Its eaves are lined with wood gathered from all 47 of the country's prefectures. When the Olympics finally opened there on 23 July 2021, a year late, the stands were almost empty because spectators had been barred.
+V: Kengo Kuma; 47 prefectures; 1964
+
+shanghai-2004 | Formula 1 | 2 | 15 | Shanghai | China | Shanghai International Circuit | 2004 | Shanghai International Circuit
+C: This city's Formula 1 track, first raced in 2004, is shaped like the Chinese character meaning 'above'.
+T: A track you can read
+S: German designer Hermann Tilke laid out the circuit in the shape of the character shang, the first syllable of the city's name. It was built on marshland, so engineers sank thousands of piles and laid the track on a foundation of polystyrene blocks. Rubens Barrichello won the first Chinese Grand Prix there in September 2004.
+V: Tilke; 2004; Barrichello; polystyrene; marsh
+
+shougang-2022 | Winter sports | 2 | 15 | Beijing | China | Big Air Shougang, Beijing | 2022 | Big Air Shougang
+C: Freestyle skiers jumped beside the cooling towers of an old steelworks at the 2022 Winter Games in this capital.
+T: Skiing at the steelworks
+S: Big Air Shougang was built on the site of the Shougang steel mill, which closed its blast furnaces before the 2008 Olympics. In 2022 it became the first permanent big air venue in the world, a ramp about 60 metres tall. The host city also became the first ever to stage both the Summer and the Winter Olympics.
+V: steel; first permanent; 2022
+
+wuhan-li-na | Tennis | 3 | 15 | Wuhan | China | Wuhan, Hubei | 2011 | Li Na | Wuhan
+C: Li Na, Asia's first Grand Slam singles champion, was born in this big industrial city on the Yangtze.
+T: Badminton first, then tennis
+S: Li Na started out as a badminton player before a coach switched her to tennis at the age of eight. In 2011 she won the French Open, the first Grand Slam singles title for an Asian player, and in 2014 she added the Australian Open. In 2019 she became the first Asian-born player elected to the International Tennis Hall of Fame.
+V: badminton; 2011; French Open; 2014; Hall of Fame
+
+hong-kong-sevens | Rugby | 2 | 10 | Hong Kong | Hong Kong | Hong Kong Stadium, So Kon Po | 1976 | Hong Kong Sevens | Hong Kong Stadium
+C: Since 1976 this harbour city has thrown a famous rugby sevens party every spring, with fancy dress in the South Stand.
+T: The party in the South Stand
+S: The tournament began in 1976 and quickly became the most famous event in sevens rugby. Fiji have won it more often than any other team. For decades it was played at the stadium at So Kon Po, where the South Stand was known for its fancy dress, and in 2025 it moved to the new Kai Tak Stadium.
+V: 1976; Fiji; South Stand; Kai Tak
+
+happy-valley-1845 | Other | 2 | 10 | Hong Kong | Hong Kong | Happy Valley Racecourse | 1845 | Happy Valley Racecourse
+C: Horses race under floodlights on Wednesday nights at this city's racecourse, ringed by skyscrapers, opened in 1845.
+T: A swamp turned racetrack
+S: British settlers drained a malaria-ridden swamp to build the racecourse, and the first races were run in 1845. Today it is boxed in by tower blocks, so residents can watch from their windows. Night meetings are held most Wednesdays during the season, and the course holds about 55,000 people.
+V: 1845; swamp; Wednesday; 55,000
+
+macau-grand-prix | Motorsport | 2 | 10 | Macau | Macau | Guia Circuit, Macau | 1954 | Macau Grand Prix | Guia Circuit
+C: Ayrton Senna in 1983 and Michael Schumacher in 1990 both won this city's November street race.
+T: The narrowest hairpin in racing
+S: The Macau Grand Prix was first conceived in 1954 as a treasure hunt around the streets of the city, but it soon became a race on the twisting Guia Circuit. In 1983 the organisers made the main race a Formula Three event, which is how young drivers such as Ayrton Senna and Michael Schumacher came to win there.
+V: 1954; treasure hunt; Guia Circuit; 1983; Formula Three; Senna; Schumacher
+
+seoul-1988 | Athletics | 2 | 10 | Seoul | South Korea | Seoul Olympic Stadium | 1988 | Florence Griffith Joyner | Seoul Olympic Stadium
+C: Florence Griffith-Joyner set a 200 metres world record at the 1988 Olympics in this city that still stands.
+T: Records that still stand
+S: At the 1988 Olympics Florence Griffith Joyner, known as Flo-Jo, won three gold medals and a silver. Her 200 metres final time of 21.34 seconds is still the world record, and so is her 100 metres time of 10.49, set at the US trials that summer. She was also known for her long, brightly painted fingernails.
+V: 21.34; 10.49; fingernails; 1988
+
+kumble-delhi-1999 | Cricket | 2 | 10 | Delhi | India | Feroz Shah Kotla, Delhi | 1999 | Anil Kumble | Arun Jaitley Stadium
+C: Anil Kumble took all ten wickets in an innings against Pakistan at this capital's Kotla ground in 1999.
+T: Ten for 74
+S: Only one man, Jim Laker in 1956, had taken all ten wickets in a Test innings before. In February 1999 the leg-spinner Anil Kumble did it against Pakistan, finishing with figures of 10 for 74. He went on to take 619 Test wickets, then a record for an Indian bowler.
+V: Laker; 10/74; 619; 1999
+
+chennai-tie-1986 | Cricket | 3 | 10 | Chennai | India | Chepauk, Chennai | 1986 | M. A. Chidambaram Stadium
+C: Only the second tied Test in history was played in 1986 at the Chepauk ground in this southern city.
+T: Heat, cramp and a tie
+S: The 1986 Test between India and Australia ended in a tie with the last Indian batsman out leg before wicket with one ball left. Dean Jones made 210 in ferocious heat and was so ill afterwards that he was taken to hospital. The ground is home to Tamil Nadu and one of the oldest in India, founded in 1916.
+V: tied; 1986; Dean Jones; 1916
+
+dharamsala-hpca | Cricket | 4 | 10 | Dharamshala | India | HPCA Stadium, Dharamshala | 2003 | HPCA Stadium
+C: Snow-capped peaks of the Dhauladhar range tower behind this Himalayan town's cricket ground, at about 1,457 metres.
+T: Cricket below the snowline
+S: The Himachal Pradesh Cricket Association Stadium sits about 1,457 metres above sea level, among the highest international cricket grounds in the world. It was built in 2003, and its backdrop of snow-capped mountains makes it one of the most photographed. It staged its first international, a one-day match between India and England, in 2013.
+V: 1,457; 2003; Dhauladhar; 2013
+
+mohun-bagan-1911 | Football | 3 | 10 | Kolkata | India | Calcutta Football Club ground, Kolkata | 1911 | Mohun Bagan AC | Kolkata
+C: In 1911 a club playing mostly barefoot beat a British regiment in this city to win the IFA Shield.
+T: Barefoot champions
+S: On 29 July 1911 Mohun Bagan beat the East Yorkshire Regiment 2–1 to become the first Indian club to win the IFA Shield, which until then only British teams had won. Most of the Mohun Bagan players played barefoot. The club still celebrates 29 July every year as Mohun Bagan Day.
+V: East Yorkshire Regiment; barefoot; 29 July; Mohun Bagan Day
+
+everest-1953 | Other | 1 | 50 | Mount Everest | Nepal | Mount Everest, Nepal–China border | 1953 | Mount Everest
+C: Edmund Hillary and Tenzing Norgay were the first people confirmed to stand on top of it, on 29 May 1953.
+T: The news arrived on Coronation Day
+S: Hillary and Tenzing reached the 8,849-metre summit at 11:30 in the morning on 29 May 1953 and stayed there about 15 minutes. The news reached London by coded message just in time for the coronation of Queen Elizabeth II on 2 June. Tenzing had been to the mountain six times before.
+V: 8,849; 29 May 1953; coronation; Tenzing
+
+sialkot-footballs | Football | 4 | 15 | Sialkot | Pakistan | Sialkot, Punjab | 2014 | Sialkot | Sialkot
+C: A huge share of the world's hand-stitched footballs come from this city in Punjab, including World Cup balls.
+T: The football factory town
+S: Sialkot's craftsmen have been stitching sports goods since the British era, and the city makes a large share of the world's hand-sewn footballs. Factories here made the official Brazuca ball for the 2014 World Cup in Brazil. The city also exports cricket bats, hockey sticks and boxing gloves around the world.
+V: football; 2014; Brazuca
+
+lahore-1996 | Cricket | 2 | 10 | Lahore | Pakistan | Gaddafi Stadium, Lahore | 1996 | Gaddafi Stadium
+C: Sri Lanka beat Australia in the 1996 Cricket World Cup final under lights at this city's main stadium.
+T: The first final under lights
+S: The Gaddafi Stadium was built in 1959 and is one of the largest cricket grounds in Pakistan. On 17 March 1996 it staged the World Cup final, the first played as a day-night match, and Aravinda de Silva's unbeaten century won the trophy for Sri Lanka. It was the island nation's first World Cup title.
+V: 1959; 1996; Aravinda de Silva; day/night
+
+colombo-952 | Cricket | 3 | 10 | Colombo | Sri Lanka | R. Premadasa Stadium, Colombo | 1997 | R. Premadasa Stadium
+C: Sri Lanka piled up 952 for 6, the highest total in Test history, at this capital's Premadasa stadium in 1997.
+T: A match that would not end
+S: Against India in August 1997, Sri Lanka batted for most of five days and declared at 952 for 6, still the highest team score in Test cricket. Sanath Jayasuriya made 340 and Roshan Mahanama 225, and they added 576 together for the second wicket. With so many runs scored, the match ended as a draw.
+V: 952; 1997; Jayasuriya; 340; 576
+
+rajadamnern-1945 | Other | 2 | 10 | Bangkok | Thailand | Rajadamnern Stadium, Bangkok | 1945 | Rajadamnern Stadium
+C: This city's Rajadamnern Stadium, opened in 1945, is the oldest arena built for Muay Thai.
+T: The home of Muay Thai
+S: Rajadamnern Stadium opened on 23 December 1945 and was the first stadium built for Muay Thai, the kickboxing art known as the art of eight limbs. Its roof was not added until 1951. Fighters who win titles at the stadium are treated as national champions, and live music from a small band plays during every bout.
+V: 1945; 1951; Muay Thai
+
+sepang-1999 | Formula 1 | 3 | 15 | Sepang | Malaysia | Sepang International Circuit | 1999 | Sepang International Circuit
+C: This circuit near Kuala Lumpur's airport hosted Formula 1 from 1999 to 2017, famous for afternoon thunderstorms.
+T: Rain at four o'clock
+S: Designed by Hermann Tilke and opened in 1999, Sepang was the first of a new generation of purpose-built Asian circuits. The first Malaysian Grand Prix that October marked Michael Schumacher's return after breaking his leg. The race was held in the humid afternoon, and sudden tropical downpours often turned it upside down.
+V: Tilke; 1999; Schumacher; 2017
+
+jakarta-1962 | Other | 3 | 10 | Jakarta | Indonesia | Gelora Bung Karno Stadium, Jakarta | 1962 | Gelora Bung Karno Stadium
+C: A huge stadium with a ring-shaped roof was built in this capital for the 1962 Asian Games.
+T: Built for the Asian Games
+S: Gelora Bung Karno Stadium opened in 1962 for the fourth Asian Games, built with help from the Soviet Union. Its steel roof forms a continuous ring around the stands. The city hosted the Asian Games again in 2018, and after a renovation the stadium was used for the opening and closing ceremonies.
+V: 1962; Soviet; 2018
+
+general-santos-pacquiao | Boxing | 4 | 15 | General Santos | Philippines | General Santos, Mindanao | 1995 | Manny Pacquiao | General Santos
+C: Manny Pacquiao, boxing's only eight-division world champion, built his career from this tuna-fishing city on Mindanao.
+T: From bread seller to eight titles
+S: Manny Pacquiao left school young and sold bread and other goods to help his family before boxing for small prizes. He turned professional in 1995 at the age of 16. He went on to win world titles in eight weight divisions, a record no other boxer has matched, and later served as a senator.
+V: 1995; eight divisions; senator
+
+-dubai-helipad-2005 | Tennis | 2 | 15 | Dubai | United Arab Emirates | Burj Al Arab, Dubai | 2005 | Burj Al Arab
+C: Roger Federer and Andre Agassi played tennis on a hotel helipad 211 metres up in this city in 2005.
+T: Tennis in the sky
+S: The Burj Al Arab, a hotel shaped like a billowing sail, stands on its own artificial island. In February 2005 its helipad was turned into a grass tennis court for a publicity match between Roger Federer and Andre Agassi, with no fence around the edge. Tiger Woods later teed off from the same pad.
+V: Federer; Agassi; helipad; Tiger Woods
+
+meydan-dubai-world-cup | Other | 2 | 15 | Dubai | United Arab Emirates | Meydan Racecourse, Dubai | 1996 | Dubai World Cup | Meydan Racecourse
+C: One of the richest horse races on Earth, run since 1996, is held each March in this Gulf city.
+T: Twelve million dollars
+S: The Dubai World Cup was first run in 1996, when the American horse Cigar won it. The prize money has reached 12 million US dollars, making it one of the richest races in the world. Since 2010 it has been held at Meydan Racecourse, whose grandstand is more than a kilometre long.
+V: 1996; Cigar; 12 million; Meydan
+
+sakhir-2004 | Formula 1 | 2 | 15 | Sakhir | Bahrain | Bahrain International Circuit | 2004 | Bahrain International Circuit
+C: The first Formula 1 Grand Prix in the Middle East was raced in 2004 in this desert, south of the capital Manama.
+T: Glue on the sand
+S: The circuit was built in the desert and opened in 2004, when Michael Schumacher won the first Bahrain Grand Prix. To stop sand blowing onto the track, the organisers sprayed the surrounding desert with an adhesive. In 2014 it switched to a night race under floodlights.
+V: 2004; Schumacher; adhesive; 2014
+
+diriyah-2019 | Boxing | 3 | 15 | Diriyah | Saudi Arabia | Diriyah Arena, Riyadh | 2019 | Andy Ruiz Jr. vs. Anthony Joshua II | Diriyah
+C: Anthony Joshua won back his world titles from Andy Ruiz Jr. in 2019 in a temporary arena at this historic town by Riyadh.
+T: A stadium built for one night
+S: Six months after losing his belts to Andy Ruiz Jr. in New York, Anthony Joshua won the rematch on points on 7 December 2019. The fight, nicknamed the Clash on the Dunes, took place in a purpose-built outdoor arena for about 15,000 people. It was the first world heavyweight title fight held in the Middle East.
+V: Clash on the Dunes; 7 December 2019; 15,000
+
+doha-2019 | Athletics | 2 | 10 | Doha | Qatar | Khalifa International Stadium, Doha | 2019 | 2019 World Athletics Championships | Khalifa International Stadium
+C: The first World Athletics Championships in the Middle East were held in an air-conditioned stadium in this city in 2019.
+T: Marathon at midnight
+S: The 2019 World Championships ran from 27 September to 6 October in the Khalifa International Stadium, which was cooled by air conditioning. Because of the heat outside, the marathons started at midnight. They were also the first World Championships held in the Middle East.
+V: 2019; Khalifa International Stadium; midnight
+
+medeu-1951 | Winter sports | 3 | 15 | Almaty | Kazakhstan | Medeu, Almaty | 1951 | Medeu
+C: Speed skaters set world records on the Medeu, a rink 1,691 metres up in the mountains above this city.
+T: Fast ice, thin air
+S: Construction of the Medeu began in 1949, and on its opening day in February 1951 skaters set two world records. Thin air, strong sunshine, little wind and ice made from mountain river water all helped skaters go fast. More than 200 world records have been set there, and it was renovated for the 2011 Asian Winter Games.
+V: 1,691; 1949; 1951; 200; 2011
+
+naadam-ulaanbaatar | Other | 3 | 15 | Ulaanbaatar | Mongolia | National Sports Stadium, Ulaanbaatar | 2010 | Naadam | Ulaanbaatar
+C: Every July this capital hosts the 'three games of men': wrestling, horse racing and archery.
+T: Child jockeys and wrestlers
+S: Naadam is held every year from 11 to 15 July and is one of the oldest festivals of its kind. In the horse races the riders are children, and the races run across open country for up to 25 kilometres. Women and girls compete in the archery and horse racing, and in 2010 the festival was added to UNESCO's heritage list.
+V: 11 to 15 July; children; archery; 2010
+
+qingdao-2008-sailing | Other | 3 | 15 | Qingdao | China | Olympic Sailing Center, Qingdao | 2008 | Qingdao Olympic Sailing Center
+C: The 2008 Olympic sailing races were held off this beer-brewing port city, far from the host capital.
+T: Sailing a long way from Beijing
+S: Beijing is far from the sea, so the 2008 Olympic sailing regattas were held about 550 kilometres away at a purpose-built marina on the Yellow Sea. The sailing centre was built on the site of a former shipyard. The city is also home to the Tsingtao brewery, founded by German settlers in 1903.
+V: 2008; shipyard
+
+daegu-2011 | Athletics | 4 | 10 | Daegu | South Korea | Daegu Stadium | 2011 | 2011 World Championships in Athletics
+C: Usain Bolt was disqualified for a false start in the 100 metres final at the 2011 world championships in this city.
+T: One twitch too early
+S: The 2011 World Championships in Athletics were held at Daegu Stadium from 27 August to 4 September. Under a new rule that disqualified any athlete for a single false start, Usain Bolt was thrown out of the 100 metres final and his teammate Yohan Blake took gold. Bolt came back to win the 200 metres a week later.
+V: 27 August; Bolt; false start; Yohan Blake
+
+shivaji-park | Cricket | 3 | 10 | Mumbai | India | Shivaji Park, Mumbai | 1925 | Shivaji Park
+C: Sachin Tendulkar learned his cricket on this huge open maidan in a western coastal megacity, home to dozens of club pitches.
+T: The nursery of Indian batsmen
+S: Shivaji Park is a large public park in the Dadar area, opened in 1925, where many cricket games are played at the same time. Sachin Tendulkar learned his batting there under coach Ramakant Achrekar, and Sunil Gavaskar also played there as a young man. The park is also where the 2011 World Cup victory parade began.
+V: 1925; Achrekar; Gavaskar
+
+nehru-trophy-1952 | Other | 4 | 15 | Alappuzha | Kerala, India | Punnamada Lake, Alappuzha | 1952 | Nehru Trophy Boat Race | Alappuzha
+C: Snake boats with about 100 rowers each race on Punnamada Lake in this backwater town every August.
+T: A prime minister's trophy
+S: The race began in 1952, when the boats raced for Prime Minister Jawaharlal Nehru during his visit. He was so excited that he jumped into the winning boat, and later donated a silver trophy. The long chundan vallam, or snake boats, carry around 100 rowers and singers who keep the rhythm.
+V: 1952; Nehru; snake boat
+
+chail-1893 | Cricket | 5 | 15 | Chail | Himachal Pradesh, India | Chail Cricket Ground | 1893 | Chail Cricket Ground
+C: Built by a maharaja in 1893 at about 2,444 metres, this hill station has one of the world's highest cricket grounds.
+T: A pitch above the clouds
+S: The Maharaja of Patiala levelled a hilltop at Chail in 1893 to make a cricket ground, which sits about 2,444 metres above sea level. It is often called the highest cricket ground in the world and is surrounded by deodar trees. Today it belongs to a military school, and it also has a polo ground.
+V: 1893; 2,444; Patiala; military school
+
+k2-1954 | Other | 3 | 50 | K2 | Pakistan | K2, Karakoram | 1954 | K2
+C: The world's second-highest mountain, known as the Savage Mountain, was first climbed by an Italian team in 1954.
+T: The savage mountain
+S: K2 stands 8,611 metres high on the border between Pakistan and China, in the Karakoram range. Achille Compagnoni and Lino Lacedelli of an Italian expedition reached the top on 31 July 1954. It is far harder to climb than Everest, and was not climbed in winter until a Nepali team did it in January 2021.
+V: 8,611; Compagnoni; Lacedelli; 1954; 2021
+
+jahangir-khan | Other | 3 | 15 | Karachi | Pakistan | Karachi, Sindh | 1981 | Jahangir Khan | Karachi
+C: Squash great Jahangir Khan, unbeaten for 555 matches in a row, was born in this port city.
+T: Five and a half years unbeaten
+S: Jahangir Khan became world champion in 1981 at just 17, the youngest ever. Between 1981 and 1986 he went unbeaten in 555 consecutive matches, one of the longest winning runs in any professional sport. He also won the British Open ten times in a row.
+V: 555; 1981; 17; British Open; ten
+
+jeddah-2021 | Formula 1 | 3 | 15 | Jeddah | Saudi Arabia | Jeddah Corniche Circuit | 2021 | Jeddah Corniche Circuit
+C: Formula 1's fastest street circuit, opened in 2021, winds along this Red Sea port's waterfront.
+T: A street track at 250 km/h
+S: The Jeddah Corniche Circuit was built along the Red Sea coast in less than a year and hosted its first Grand Prix in December 2021. With 27 corners and an average speed of more than 250 km/h, it is the fastest street circuit in Formula 1. Lewis Hamilton won the first race there.
+V: 2021; 27; 250; Hamilton
+
+singapore-yog-2010 | Olympics | 2 | 10 | Singapore | Singapore | Marina Bay, Singapore | 2010 | 2010 Summer Youth Olympics
+C: The first ever Youth Olympic Games, for athletes aged 14 to 18, were held in this island city-state in 2010.
+T: Olympians aged 14 to 18
+S: The first Youth Olympic Games ran from 14 to 26 August 2010 with about 3,600 athletes aged 14 to 18. They introduced new events such as mixed-gender and mixed-nation teams, where young athletes from different countries competed side by side. The cauldron was lit on a floating platform at Marina Bay.
+V: 14 to 26 August 2010; 3,600; mixed; floating
+
+delhi-1951 | Other | 3 | 10 | New Delhi | India | Major Dhyan Chand National Stadium, New Delhi | 1951 | 1951 Asian Games
+C: The very first Asian Games were held in this capital city in March 1951, with 11 nations.
+T: The first Asian Games
+S: The first Asian Games opened on 4 March 1951 at the National Stadium, built in 1933 by the Maharaja of Bhavnagar. About 489 athletes from 11 countries took part in just six sports. The Games had been planned for 1950 but were postponed because the organisers needed more time.
+V: 4 March 1951; 11; 489; 1950
+
+beijing-bolt-2008 | Athletics | 2 | 10 | Beijing | China | Beijing National Stadium | 2008 | Athletics at the 2008 Summer Olympics – Men's 100 metres | Beijing National Stadium
+C: Usain Bolt won the 2008 Olympic 100 metres in 9.69 seconds, slowing down to celebrate, in this city's 'Bird's Nest'.
+T: Celebrating before the line
+S: In the final on 16 August 2008 Usain Bolt spread his arms and began celebrating before he reached the finish, yet still set a world record of 9.69 seconds. One of his shoelaces was also untied. He went on to win the 200 metres and the relay too, although the relay gold was later taken away because of a teammate's doping case.
+V: 9.69; 16 August; shoelace
+
+yao-ming-shanghai | Basketball | 2 | 15 | Shanghai | China | Shanghai | 2002 | Yao Ming | Shanghai
+C: Yao Ming, the 2.29-metre centre picked first in the 2002 NBA draft, was born in this city.
+T: The son of two basketball players
+S: Yao Ming's parents were both professional basketball players, and he grew to 2.29 metres tall. After playing for the Shanghai Sharks, he became the first international player picked first in the NBA draft without having played US college basketball, joining the Houston Rockets in 2002. He was an All-Star eight times.
+V: 2002; Houston Rockets; Shanghai Sharks; eight
+
+okinawa-karate | Other | 3 | 25 | Okinawa | Japan | Okinawa Island | 2020 | Karate | Okinawa Island
+C: Karate, which made its Olympic debut at the Tokyo Games, was born on this southern island chain.
+T: The empty hand
+S: Karate grew out of local fighting arts on Okinawa, the main island of the old Ryukyu Kingdom, influenced by Chinese martial arts. The name came to mean empty hand. It spread to the mainland in the 1920s and was added to the Olympic programme for the 2020 Games, held in 2021, though it was dropped again for Paris 2024.
+V: Ryukyu; empty hand; 2020
+
+# ---- corrections after first verification
+tokyo-2021 | Olympics | 2 | 10 | Tokyo | Japan | Japan National Stadium, Tokyo | 2021 | Japan National Stadium
+C: The first Summer Olympics ever postponed were held a year late, in 2021, in this capital city.
+T: Timber from every prefecture
+S: Kengo Kuma designed the new National Stadium with deep wooden eaves. The certified wood was sourced from all 47 of the country's prefectures, following a tradition started by the Meiji Shrine. During the 2020 Olympics, held in 2021, the stadium was called the Olympic Stadium and staged the athletics and the opening and closing ceremonies.
+V: Kengo Kuma; 47 prefectures; Meiji Shrine
+
+shanghai-2004 | Formula 1 | 2 | 15 | Shanghai | China | Shanghai International Circuit | 2004 | Shanghai International Circuit
+C: This city's Formula 1 track, first raced in 2004, is shaped like the first character of the city's name.
+T: Built on a swamp
+S: Hermann Tilke designed the circuit so that its layout traces the Chinese character shang, meaning above. The site was swampland, once used for rice paddy fields, so extensive groundworks were needed before building could start. The track hosted the Chinese Grand Prix from 2004 to 2019 and again from 2024.
+V: Tilke; swampland; rice paddy; 2004 to 2019
+
+shougang-2022 | Winter sports | 2 | 15 | Beijing | China | Big Air Shougang, Beijing | 2022 | Big Air Shougang
+C: Freestyle skiers jumped beside the cooling towers of an old steelworks at the 2022 Winter Games in this city.
+T: Skiing at the steelworks
+S: Big Air Shougang was built for the big air events of the 2022 Winter Olympics on the site of a Shougang Group steel mill, which closed in January 2011 because of its air pollution. It is the world's first permanent big air venue. The host city became the first ever to stage both the Summer and the Winter Olympics.
+V: first permanent; January 2011; air pollution
+
+hong-kong-sevens | Rugby | 2 | 10 | Hong Kong | Hong Kong | Hong Kong Stadium, So Kon Po | 1976 | Hong Kong Sevens | Hong Kong Stadium
+C: Since 1976 this harbour city has thrown a famous rugby sevens party, with fancy dress in the stands.
+T: The party in the South Stand
+S: The tournament began in 1976 and quickly became the most famous event in sevens rugby. Fiji have won it more often than any other team. For decades it was played at the stadium at So Kon Po, where the South Stand was known for its fancy dress, and in 2025 it moved to the new Kai Tak Stadium.
+V: 1976; Fiji; South Stand; Kai Tak
+
+happy-valley-1845 | Other | 2 | 10 | Hong Kong | Hong Kong | Happy Valley Racecourse | 1845 | Happy Valley Racecourse
+C: Horses race under floodlights on Wednesday nights at this city's skyscraper-ringed racecourse, opened in 1845.
+T: A swamp turned racetrack
+S: British settlers drained a malaria-ridden swamp to build the racecourse, and the first races were run in 1845. Today it is boxed in by tower blocks, so residents can watch from their windows. Night meetings are held most Wednesdays during the season, and the course holds about 55,000 people.
+V: 1845; swamp; Wednesday; 55,000
+
+seoul-1988 | Athletics | 2 | 10 | Seoul | South Korea | Seoul Olympic Stadium | 1988 | Florence Griffith Joyner | Seoul Olympic Stadium
+C: Florence Griffith-Joyner set a 200 metres world record at the 1988 Olympics in this city that still stands.
+T: Records that still stand
+S: Florence Griffith Joyner, known as Flo-Jo, had worked in a bank and styled hair and nails in her spare time before returning to the track in 1987. At the 1988 Olympics she won the 200 metres in 21.34 seconds, still the world record, as is her 100 metres time of 10.49 from the US trials that summer.
+V: 21.34; 10.49; nails; 1987
+
+chennai-tie-1986 | Cricket | 3 | 10 | Chennai | India | Chepauk, Chennai | 1986 | Tied Test | M. A. Chidambaram Stadium
+C: Only the second tied Test in history was played in 1986 at the Chepauk ground in this southern city.
+T: Two ties in 2,500 Tests
+S: Only two Test matches have ever ended in a tie, the first in 1960 and the second here in September 1986, between India and Australia. The match was played in extremely hot and humid conditions, and both teams finished with exactly the same aggregate score. The ground also saw India's first ever Test victory, against England in 1952.
+V: 1960; 1986; extremely hot; 1952
+
+mohun-bagan-1911 | Football | 3 | 10 | Kolkata | India | Calcutta Football Club ground, Kolkata | 1911 | Mohun Bagan AC | Kolkata
+C: In 1911 a local club beat a British army regiment in this city to win the IFA Shield.
+T: The day that became a holiday
+S: On 29 July 1911 Mohun Bagan beat the East Yorkshire Regiment to win the IFA Shield, a victory that made the club a major force in Indian football. The win became a symbol of national pride, and many of the players played without boots. The club is now the most successful in the country.
+V: East Yorkshire Regiment; 29 July 1911; most successful
+
+everest-1953 | Other | 1 | 50 | Mount Everest | Nepal | Mount Everest, Nepal–China border | 1953 | 1953 British Mount Everest expedition | Mount Everest
+C: Edmund Hillary and Tenzing Norgay were the first people confirmed to stand on top of it, on 29 May 1953.
+T: News for Coronation Day
+S: Tenzing Norgay and Edmund Hillary reached the summit at 11:30 a.m. on 29 May 1953, as part of a British expedition led by Colonel John Hunt. The news reached London just in time to be released on the morning of Queen Elizabeth II's coronation on 2 June. The mountain is 8,848.86 metres high, measured in 2020.
+V: 11:30; John Hunt; coronation; 8,848.86
+
+sialkot-footballs | Football | 4 | 15 | Sialkot | Pakistan | Sialkot, Punjab | 2017 | Sialkot | Sialkot
+C: More than 70% of the world's footballs are made in this city in Punjab, at the foot of the Himalayas.
+T: The football capital of the world
+S: Sialkot has been called the football manufacturing capital of the world, producing over 70% of all footballs made anywhere. Its craftsmen also make surgical instruments, leather goods and other sports equipment. The city exported about 2.5 billion US dollars of goods in 2017, around a tenth of the country's total exports.
+V: 70%; Football manufacturing capital; 2017
+
+mohun-bagan-1911 | Football | 3 | 10 | Kolkata | India | Calcutta Football Club ground, Kolkata | 1911 | Mohun Bagan AC | Kolkata
+C: In 1911 a local club beat a British army regiment in this city to win the IFA Shield.
+T: A shield that made history
+S: On 29 July 1911 Mohun Bagan beat the East Yorkshire Regiment to win the IFA Shield, a historic victory that made the club a major force in Indian football. Until then the trophy had been won only by British teams. Mohun Bagan is now the most successful football club in India.
+V: East Yorkshire Regiment; 29 July 1911; most successful
+
+sialkot-footballs | Football | 4 | 15 | Sialkot | Pakistan | Sialkot, Punjab | 2017 | Sialkot | Sialkot
+C: More than 70% of the world's footballs are stitched in this city in Punjab.
+T: The football capital of the world
+S: Sialkot has been called the football manufacturing capital of the world, producing over 70% of all footballs made anywhere. Its workshops were already making surgical instruments for all of British India by the 1920s. The city exported about 2.5 billion US dollars of goods in 2017, around 10% of the country's total exports.
+V: 70%; Football manufacturing capital; 1920s; 2.5 billion
+
+lahore-1996 | Cricket | 2 | 10 | Lahore | Pakistan | Gaddafi Stadium, Lahore | 1996 | Gaddafi Stadium
+C: Sri Lanka beat Australia to win the 1996 Cricket World Cup final at this city's Gaddafi Stadium.
+T: Aravinda's final
+S: The Gaddafi Stadium was built in 1959 and renovated for the 1996 Cricket World Cup. On 17 March 1996 it staged the final, where Australia made 241 for 7 and Sri Lanka chased it down with 245 for 3. Aravinda de Silva took three wickets and then made an unbeaten 107 to win the island nation its first World Cup.
+V: 1959; 17 March; 241/7; 245/3; 107
+
+colombo-952 | Cricket | 3 | 10 | Colombo | Sri Lanka | R. Premadasa Stadium, Colombo | 1997 | R. Premadasa Stadium
+C: The highest team total in Test history, 952 runs, was made at this capital's Premadasa Stadium in 1997.
+T: Nine hundred and fifty-two
+S: The highest score ever made in a Test match, 952 runs, was made at this ground by the home side against India in 1997. The stadium's capacity is bigger than that of Lord's in England. It also hosted matches at the 1996, 2011 and 2023 Cricket World Cups.
+V: 952; Lord's
+
+rajadamnern-1945 | Other | 2 | 10 | Bangkok | Thailand | Rajadamnern Stadium, Bangkok | 1945 | Rajadamnern Stadium
+C: Muay Thai fights have been staged at Rajadamnern Stadium in this capital since December 1945.
+T: Built in four months
+S: Work on Rajadamnern Stadium started in 1941 but stopped during the Second World War, as building materials ran out. When work resumed in August 1945 it took only four months to finish, and the first fight was held on 23 December 1945. The stadium was open to the sky until a concrete roof was added in 1951.
+V: 1941; four months; 23 December 1945; 1951
+
+sepang-1999 | Formula 1 | 3 | 15 | Sepang | Malaysia | Sepang International Circuit | 1999 | Sepang International Circuit
+C: This circuit next to Kuala Lumpur's international airport hosted a Formula 1 Grand Prix from 1999 to 2017.
+T: A Tilke original
+S: Sepang was designed by the German Hermann Tilke, who went on to design circuits in Shanghai, Bahrain, Istanbul, Singapore and Abu Dhabi. It hosted the Malaysian Grand Prix from 1999 to 2017 and is also home to the Malaysian motorcycle Grand Prix. In 2026 it even staged a relocated Bahrain Grand Prix.
+V: Tilke; 1999 to 2017; 2026
+
+general-santos-pacquiao | Boxing | 4 | 15 | General Santos | Philippines | General Santos, Mindanao | 1995 | Manny Pacquiao | General Santos
+C: Manny Pacquiao, boxing's only eight-division world champion, made his home in this tuna port on Mindanao.
+T: Eight divisions, one boxer
+S: At 15 Manny Pacquiao was already the best junior boxer in the southern Philippines, and he moved to Manila. He made his professional debut in January 1995, aged 16, as a junior flyweight. He became the only eight-division world champion in boxing history and served as a senator from 2016.
+V: age 15; January 1995; eight-division; senator
+
+-dubai-helipad-2005 | Tennis | 2 | 15 | Dubai | United Arab Emirates | Burj Al Arab, Dubai | 2005 | Burj Al Arab
+C: Roger Federer and Andre Agassi played tennis on a hotel helipad, more than 200 metres up, in this city in 2005.
+T: Tennis on the helipad
+S: The Burj Al Arab stands on its own artificial island and is shaped like the sail of a ship. Its helipad has been used as a tennis court, a car race track and a boxing ring, and as the launch point for the highest kite surfing jump in history. In 2005 Roger Federer and Andre Agassi hit balls there.
+V: helipad; tennis match; kite surfing; artificial island
+
+sakhir-2004 | Formula 1 | 2 | 15 | Sakhir | Bahrain | Bahrain International Circuit | 2004 | Bahrain International Circuit
+C: The first Formula 1 Grand Prix in the Middle East was raced in 2004 at this desert circuit.
+T: Glue on the sand
+S: Built in the middle of a desert, the circuit faced a problem nobody else had: sand blowing onto the track. The organisers solved it by spraying an adhesive on the sand around the circuit. The first race there in 2004 was the first Formula 1 race in the Middle East, and in 2014 it became a night race under lights.
+V: adhesive; first Formula One race held in the Middle East; 2014
+
+diriyah-2019 | Boxing | 3 | 15 | Diriyah | Saudi Arabia | Diriyah Arena | 2019 | Andy Ruiz Jr. vs. Anthony Joshua II | Diriyah
+C: Anthony Joshua won back his world titles from Andy Ruiz Jr. in 2019 at a new arena in this historic town.
+T: The Clash on the Dunes
+S: Six months after Andy Ruiz Jr. had taken his belts in a huge upset in New York, Anthony Joshua won the rematch on 7 December 2019 by unanimous decision. The fight was billed as the Clash on the Dunes. Joshua won back the WBA, IBF, WBO and IBO heavyweight titles.
+V: Clash On The Dunes; December 7, 2019; unanimous decision; IBO
+
+doha-2019 | Athletics | 2 | 10 | Doha | Qatar | Khalifa International Stadium, Doha | 2019 | 2019 World Athletics Championships | Khalifa International Stadium
+C: The 2019 World Athletics Championships, the first held in the Middle East, came to this Gulf capital.
+T: Marathons at midnight
+S: Because of the hot climate there were no morning sessions at the 2019 World Championships, and the long-distance road races started around midnight. The stadium itself was air-conditioned, but the road events were held outside. It was also the first time the championships ended in October.
+V: midnight; Middle East; October; air-conditioned
+
+naadam-ulaanbaatar | Other | 3 | 15 | Ulaanbaatar | Mongolia | National Sports Stadium, Ulaanbaatar | 2010 | Naadam | Ulaanbaatar
+C: Each July this capital hosts the 'three games of men': wrestling, horse racing and archery.
+T: Jockeys aged five to 13
+S: The national Naadam festival is held from 11 to 13 July at the National Sports Stadium. Its horse races are cross-country, over 15 to 30 kilometres, and the jockeys are children aged 5 to 13. Both men and women take part in the archery, and in 2010 Naadam was added to UNESCO's list of intangible cultural heritage.
+V: 11 to 13 July; 15–30 km; 5 to 13; 2010
+
+qingdao-2008-sailing | Other | 3 | 15 | Qingdao | China | Qingdao International Sailing Centre | 2008 | Qingdao International Sailing Centre
+C: The 2008 Olympic sailing races were held on the Yellow Sea off this coastal city in Shandong.
+T: Sailing far from Beijing
+S: The host city of the 2008 Olympics is far from the sea, so the sailing events were held at a new marina built here from 2004. Since then it has been a stopover for round-the-world races such as the Volvo Ocean Race. The centre has since hosted World Championships and Sailing World Cup events.
+V: 2004; Volvo Ocean Race; Yellow Sea; World Championships; Sailing World Cup
+
+colombo-952 | Cricket | 3 | 10 | Colombo | Sri Lanka | R. Premadasa Stadium, Colombo | 1997 | R. Premadasa Stadium
+C: The highest team total in Test history, 952 runs, was made at this capital's Premadasa Stadium in 1997.
+T: Nine hundred and fifty-two
+S: The highest score ever made in a Test match, 952 runs, was made at this ground by the home side against India in 1997. The stadium holds more people than Lord's in London. It also staged the 2002 Champions Trophy final against India and a semi-final of the 2011 World Cup against New Zealand.
+V: 952; Lord's; 2002; 2011
+
+dubai-helipad | Tennis | 2 | 15 | Dubai | United Arab Emirates | Burj Al Arab, Dubai | | Burj Al Arab
+C: Roger Federer and Andre Agassi once played tennis on a hotel helipad 210 metres up in this Gulf city.
+T: Tennis on the helipad
+S: The Burj Al Arab stands on an artificial island 280 metres from the beach and is shaped like the sail of a dhow. Its helipad, 210 metres above the ground, has been used as a tennis court, a car race track and a boxing ring, and as the launch point for the highest kite surfing jump in history.
+V: helipad; tennis match; kite surfing; 280 m; dhow; 210 m
+
+hong-kong-sevens | Rugby | 2 | 10 | Hong Kong | Hong Kong | Hong Kong Stadium, So Kon Po | 1976 | Hong Kong Sevens | Hong Kong Stadium
+C: Since 1976 this harbour city has thrown a famous rugby sevens party, with fancy dress in the stands.
+T: The party in the South Stand
+S: The first tournament was played on 28 March 1976 at the Hong Kong Football Club, with teams from around Asia and the Pacific, including Fiji and Tonga. It is now considered the premier tournament of the World Rugby Sevens Series. Fans in the South Stand dress up and dance all day, and in 2026 the event was played at the new Kai Tak Stadium.
+V: 28 March 1976; Tonga; premier tournament; South Stand; Kai Tak
+
+happy-valley-1845 | Other | 2 | 10 | Hong Kong | Hong Kong | Happy Valley Racecourse | 1845 | Happy Valley Racecourse
+C: Horses race under floodlights on Wednesday nights at this city's skyscraper-ringed racecourse, opened in 1845.
+T: The only flat ground
+S: The racecourse was first built in 1845 to provide horse racing for the British in the colony. The area was swampland, but it was the only flat ground on the island large enough for a racetrack. Races usually take place on Wednesday nights, and the course can hold 55,000 people.
+V: 1845; swampland; only flat ground; Wednesday nights; 55,000
+
+dharamsala-hpca | Cricket | 4 | 10 | Dharamshala | India | HPCA Stadium, Dharamshala | 2003 | Himachal Pradesh Cricket Association Stadium
+C: Snow-capped Himalayan peaks rise behind this hill town's cricket ground, 1,457 metres above sea level.
+T: Cricket below the snowline
+S: The Himachal Pradesh Cricket Association Stadium was established in 2003 and sits 1,457 metres above sea level, with the Dhauladhar range as its backdrop. Its first one-day international was played on 27 January 2013, when England beat India by 7 wickets. It has also been a home ground for Punjab Kings in the IPL.
+V: 2003; 1,457; Dhauladhar; 27 January 2013; 7 wickets; Punjab Kings
+
+k2-1954 | Other | 3 | 50 | K2 | Pakistan | K2, Karakoram | 1954 | K2
+C: The world's second-highest mountain, also called Mount Godwin-Austen, was first climbed by Italians in 1954.
+T: The Abruzzi Spur
+S: At 8,611 metres this peak in the Karakoram is second only to Everest. An Italian expedition led by Ardito Desio climbed it via the Abruzzi Spur, and Lino Lacedelli and Achille Compagnoni reached the summit on 31 July 1954. Most ascents are still made in July and August.
+V: 8,611; Ardito Desio; Abruzzi Spur; 31 July 1954; July and August
+
+chail-1893 | Cricket | 5 | 15 | Chail | Himachal Pradesh, India | Chail Cricket Ground | 1893 | Chail Cricket Ground | Chail, Himachal Pradesh
+C: This hill station's ground, built in 1893 at 2,444 metres, is called the highest cricket ground in the world.
+T: Cricket near the clouds
+S: The Maharaja of Patiala, Rajinder Singh, had a summer retreat here and established the ground in 1893. It sits 2,444 metres above sea level, which is why it is called the highest cricket ground in the world. It is surrounded by tall trees and is now part of a military school.
+V: 1893; 2444; Rajinder Singh; military school
+
+daegu-2011 | Athletics | 4 | 10 | Daegu | South Korea | Daegu Stadium | 2011 | 2011 World Championships in Athletics | Daegu
+C: Usain Bolt was disqualified for a false start in the 100 metres final at the 2011 world championships here.
+T: One twitch too early
+S: The 2011 World Championships in Athletics ran from 27 August to 4 September. In the 100 metres final the overwhelming favourite Usain Bolt was disqualified for a false start, and his Jamaican teammate Yohan Blake won in 9.92 seconds. Bolt came back to win the 200 metres, and both men left with two gold medals.
+V: 27 August; false start; 9.92; two gold medals
+
+singapore-yog-2010 | Olympics | 2 | 10 | Singapore | Singapore | The Float at Marina Bay, Singapore | 2010 | 2010 Summer Youth Olympics | The Float@Marina Bay
+C: The first ever Youth Olympic Games were held in this island city-state in August 2010.
+T: A stage on the water
+S: The first Youth Olympic Games were held from 14 to 26 August 2010, the first event approved by the International Olympic Committee in Southeast Asia. The opening and closing ceremonies took place on The Float, a floating stage at Marina Bay. New ideas included mixed teams of young athletes from different countries.
+V: 14 to 26 August 2010; Southeast Asia; Float; mixed-NOCs
+
+delhi-1951 | Other | 3 | 10 | New Delhi | India | National Stadium, New Delhi | 1951 | 1951 Asian Games | Major Dhyan Chand National Stadium
+C: The very first Asian Games were held in this capital city in March 1951, with athletes from 11 nations.
+T: The first Asiad
+S: The first Asian Games, nicknamed the First Asiad, ran from 4 to 11 March 1951. A total of 489 athletes from 11 Asian countries competed in 57 events in eight sports. Every event was held at the National Stadium, and the Games' logo showed a bright sun.
+V: 4 to 11 March 1951; 489; 57 events; National Stadium; sun
+
+beijing-bolt-2008 | Athletics | 2 | 10 | Beijing | China | Beijing National Stadium | 2008 | Athletics at the 2008 Summer Olympics – Men's 100 metres | Beijing National Stadium
+C: Usain Bolt won the 2008 Olympic 100 metres in 9.69 seconds in this city's 'Bird's Nest' stadium.
+T: Arms out before the line
+S: In the final on 16 August 2008 Usain Bolt had such a big lead 70 metres into the race that he opened his arms in celebration and slapped his chest. He still crossed the line in a world record of 9.69 seconds. Some critics, including the British broadcaster Kriss Akabusi, said the celebration was disrespectful.
+V: 16 August; 70 metres; 9.69; Akabusi
+
+shivaji-park | Cricket | 3 | 10 | Mumbai | India | Shivaji Park, Mumbai | 1925 | Shivaji Park
+C: Sachin Tendulkar learned his cricket on this public park in a megacity on the Arabian Sea.
+T: Mahim Park
+S: The park was created in 1925 by the city's municipal corporation and was called Mahim Park until 1927, when it was renamed after the 17th-century king Shivaji. Its many cricket pitches have produced a long list of international players, including Sachin Tendulkar, Ajit Wadekar and Sandeep Patil.
+V: 1925; Mahim Park; 1927; Wadekar; Sandeep Patil

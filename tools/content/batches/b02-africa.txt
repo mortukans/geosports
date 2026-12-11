@@ -1,0 +1,337 @@
+# Batch 2: Africa
+comrades-1921 | Athletics | 4 | 15 | Pietermaritzburg | South Africa | Pietermaritzburg City Hall | 1921 | Comrades Marathon | Pietermaritzburg
+C: The Comrades ultramarathon, run since 1921, links the port of Durban with this inland provincial capital.
+T: Up one year, down the next
+S: The Comrades Marathon was founded by Vic Clapham, a First World War veteran, to remember fallen comrades, and was first run in 1921. Its direction switches between an up run and a down run, about 89 kilometres either way. Bruce Fordyce won it nine times, and runners who miss the 12-hour cut-off do not get a medal.
+V: Vic Clapham; 1921; Fordyce; 12 hours
+
+timeless-test-1939 | Cricket | 2 | 10 | Durban | South Africa | Kingsmead, Durban | 1939 | Timeless Test | Kingsmead Cricket Ground
+C: The 'Timeless Test' of 1939 was finally abandoned after ten days at this port city's Kingsmead ground.
+T: Stopped to catch a boat
+S: Test matches in the 1938–39 series had no time limit, so the final Test against England went on and on. After ten days, England needed just 42 more runs to reach their target of 696, but their ship home was about to leave. The match was abandoned as a draw, and no Test has been played without a time limit since.
+V: 696; 654; ship; ten days
+
+gqeberha-1889 | Cricket | 4 | 10 | Gqeberha | South Africa | St George's Park, Gqeberha | 1889 | St George's Park Cricket Ground
+C: The country's first ever Test match was played in 1889 at St George's Park in this Eastern Cape port city.
+T: A brass band at the cricket
+S: St George's Park is one of the oldest cricket grounds in the world, and in March 1889 it hosted the first Test match ever played in South Africa, against England. The ground is famous for the brass band that plays in the stands during matches. The city it stands in was known as Port Elizabeth until 2021.
+V: 1889; band; Port Elizabeth
+
+sun-city-1981 | Golf | 3 | 15 | Sun City | South Africa | Gary Player Country Club, Sun City | 1981 | Nedbank Golf Challenge | Sun City, North West
+C: The first golf tournament to offer a million-dollar first prize was played in 1981 at this casino resort.
+T: The million dollar challenge
+S: The Million Dollar Challenge began in 1981 at the Gary Player Country Club, with a field of only a handful of invited stars. Its first prize of one million US dollars was the richest in golf at the time. The tournament, later renamed the Nedbank Golf Challenge, became known as Africa's major.
+V: 1981; Gary Player Country Club; Africa's major
+
+cape-town-cycle-tour | Cycling | 2 | 15 | Cape Town | South Africa | Cape Peninsula, Cape Town | 1978 | Cape Town Cycle Tour | Cape Town
+C: The world's largest timed cycle race loops around the peninsula south of this city every March.
+T: A protest that became a race
+S: The race began in 1978 as a ride called the Big Ride-In, organised to campaign for cycle paths in the city. It now takes up to around 35,000 riders about 109 kilometres around the Cape Peninsula, past Chapman's Peak, making it the largest individually timed cycle race in the world.
+V: 1978; Big Ride-In; 109; Chapman's Peak
+
+bloemfontein-2010 | Football | 3 | 10 | Bloemfontein | South Africa | Free State Stadium, Bloemfontein | 2010 | Free State Stadium
+C: Frank Lampard's 'ghost goal' against Germany at the 2010 World Cup was disallowed in this judicial capital city.
+T: Over the line, not given
+S: In the 2010 round of 16, England trailed Germany 2–1 when Frank Lampard's shot bounced off the crossbar and clearly over the line, but the goal was not given. Germany won 4–1. The incident helped convince FIFA to bring in goal-line technology, which was first used at the 2014 World Cup.
+V: Lampard; 4–1; goal-line technology
+
+loftus-versfeld | Rugby | 3 | 10 | Pretoria | South Africa | Loftus Versfeld Stadium, Pretoria | 1923 | Loftus Versfeld Stadium
+C: The Blue Bulls play rugby at Loftus Versfeld, a stadium in this administrative capital city.
+T: Named after a sports founder
+S: The stadium is named after Robert Owen Loftus Versfeld, who founded organised sport in the city. Rugby has been played on the site since 1908, and the first concrete stand was built in 1923. It hosted matches at the 1995 Rugby World Cup and the 2010 FIFA World Cup.
+V: Robert Owen Loftus Versfeld; 1908; 1923; 1995
+
+wanderers-438 | Cricket | 2 | 10 | Johannesburg | South Africa | Wanderers Stadium, Johannesburg | 2006 | Wanderers Stadium
+C: The hosts chased a then-record 435 to beat Australia in 2006's famous '438 game' at the Bullring in this city.
+T: The 438 game
+S: On 12 March 2006 Australia made 434 for 4, the first one-day international total over 400, and most people thought the match was over. South Africa replied with 438 for 9, winning with one ball to spare as Herschelle Gibbs hit 175. The Wanderers ground is nicknamed the Bullring because of its steep, enclosed stands.
+V: 434; 438; Gibbs; 175; Bullring
+
+midmar-mile | Swimming | 4 | 15 | Howick | South Africa | Midmar Dam, Howick | 1974 | Midmar Mile | Midmar Dam
+C: The world's largest open-water swimming race, the Midmar Mile, is held on a dam beside this town in KwaZulu-Natal.
+T: A mile across the dam
+S: The Midmar Mile was first swum in 1974 with just 13 entrants. It grew into the largest open-water swimming event in the world, recognised by Guinness World Records, with thousands of swimmers crossing the Midmar Dam each February. Olympic champions such as Chad le Clos have raced it alongside schoolchildren.
+V: 1974; 13; Guinness
+
+safari-rally-1953 | Motorsport | 4 | 20 | Naivasha | Kenya | Lake Naivasha | 1953 | Safari Rally | Naivasha
+C: The Safari Rally, first run in 1953 to mark a coronation, now races around the lake near this Rift Valley town.
+T: A rally for a coronation
+S: The rally began in 1953 as the East African Coronation Safari, held to celebrate the coronation of Queen Elizabeth II. Its rough roads, dust and sudden rain made it one of the toughest events in rallying. It returned to the World Rally Championship in 2021 after an absence of 19 years, based around Naivasha.
+V: 1953; Coronation Safari; 2021
+
+great-ethiopian-run | Athletics | 2 | 10 | Addis Ababa | Ethiopia | Meskel Square, Addis Ababa | 2001 | Great Ethiopian Run | Addis Ababa
+C: Haile Gebrselassie helped start Africa's biggest road race, a 10 km run, in this high capital in 2001.
+T: Forty thousand runners in green
+S: The Great Ethiopian Run was founded in 2001 by Haile Gebrselassie and others, and about 10,000 people ran the first edition. It has grown to tens of thousands of runners each November, most of them wearing the same race T-shirt. The city sits about 2,355 metres above sea level, which makes the 10 kilometres feel even longer.
+V: 2001; Gebrselassie; 10,000; 10 km
+
+kigali-2025 | Cycling | 3 | 15 | Kigali | Rwanda | Kigali | 2025 | 2025 UCI Road World Championships | Kigali
+C: Cycling's road world championships came to Africa for the first time in 2025, in this hilly capital city.
+T: The world championships in Africa
+S: The 2025 UCI Road World Championships were held in September, the first time in their history that they took place in Africa. The steep, hilly courses suited climbers, and some included cobbled climbs through the city. Tadej Pogačar won the men's road race after attacking with more than 100 kilometres to go.
+V: 2025; Africa; Pogačar
+
+bal-kigali-2021 | Basketball | 3 | 10 | Kigali | Rwanda | BK Arena, Kigali | 2021 | Basketball Africa League
+C: The first season of the Basketball Africa League, run with the NBA, was played in a bubble in this capital in 2021.
+T: The NBA's first league abroad
+S: The Basketball Africa League is run by the NBA and FIBA, the first league the NBA has helped to run outside North America. Its first season was delayed by the COVID-19 pandemic and was finally played in May 2021, all in one arena, with 12 teams. Zamalek of Egypt won the first title.
+V: 2021; 12 teams; Zamalek
+
+asmara-girmay | Cycling | 3 | 15 | Asmara | Eritrea | Asmara | 2024 | Biniam Girmay | Asmara
+C: Biniam Girmay, the first Black African to win a Tour de France stage, grew up in this cycling-mad capital.
+T: A capital that loves bikes
+S: Cycling has been hugely popular in the city since the Italian era, and Biniam Girmay grew up there watching races. In 2022 he became the first Black African rider to win a classic, Gent–Wevelgem. In 2024 he won three stages of the Tour de France and the green points jersey.
+V: Gent–Wevelgem; 2022; 2024; green jersey
+
+al-ahly-1907 | Football | 2 | 10 | Cairo | Egypt | Al Ahly Stadium, Cairo | 1907 | Al Ahly SC | Cairo
+C: Al Ahly, the most successful club in African football, was founded in this city in 1907.
+T: The club of the century
+S: Al Ahly was founded in 1907 as a club for Egyptian students, at a time when many sports clubs were open only to foreigners. It has won the CAF Champions League more times than any other club. In 2000 the Confederation of African Football named it the African club of the 20th century.
+V: 1907; Club of the Century; Champions League
+
+nagrig-salah | Football | 5 | 15 | Nagrig | Egypt | Nagrig, Gharbia | 1992 | Mohamed Salah | Nagrig
+C: As a teenager Mohamed Salah rode buses for hours each way to training from this Nile Delta village.
+T: Five buses to training
+S: Mohamed Salah was born in 1992 in the village of Nagrig, in the Nile Delta. As a teenager at Al Mokawloon he travelled several hours each way to train in Cairo, changing buses several times. He later won the Premier League Golden Boot several times with Liverpool, and his village has a school named after him.
+V: 1992; Nagrig; Mokawloon; Golden Boot
+
+moutawakel-1984 | Athletics | 3 | 15 | Casablanca | Morocco | Casablanca | 1984 | Nawal El Moutawakel | Casablanca
+C: Nawal El Moutawakel, the 1984 Olympic 400 metres hurdles champion, was born in this Atlantic port city.
+T: A king's phone call
+S: At the 1984 Los Angeles Olympics Nawal El Moutawakel won the first ever women's 400 metres hurdles, becoming the first woman from an African and Muslim-majority country to win Olympic gold. King Hassan II phoned to congratulate her and declared that girls born that day should be named after her.
+V: 1984; Hassan II; 400 metres hurdles
+
+ain-diab-1958 | Formula 1 | 5 | 15 | Casablanca | Morocco | Ain-Diab Circuit, Casablanca | 1958 | Ain-Diab Circuit
+C: The only Formula 1 world championship race held in north Africa, the 1958 Grand Prix, ran by this city's beach.
+T: The title decided by a point
+S: The 1958 Moroccan Grand Prix was raced on the Ain-Diab circuit, a loop of public roads by the Atlantic coast. Stirling Moss won the race, but Mike Hawthorn finished second and took the world championship by a single point. It was the only time the Moroccan Grand Prix counted towards the championship.
+V: 1958; Moss; Hawthorn; one point
+
+jabeur-ksar-hellal | Tennis | 5 | 15 | Ksar Hellal | Tunisia | Ksar Hellal | 1994 | Ons Jabeur | Ksar Hellal
+C: Ons Jabeur, the first Arab player to reach a Grand Slam singles final, was born in this Tunisian coastal town.
+T: The minister of happiness
+S: Ons Jabeur was born in 1994 and began playing tennis at the age of three. In 2022 she became the first Arab and the first African woman in the Open Era to reach a Grand Slam singles final, at Wimbledon. Fans at home nicknamed her the Minister of Happiness.
+V: 1994; Minister of Happiness; 2022; Wimbledon
+
+boulmerka-1992 | Athletics | 4 | 15 | Constantine | Algeria | Constantine | 1992 | Hassiba Boulmerka | Constantine
+C: Hassiba Boulmerka, her country's first Olympic champion, was born in this city of bridges in 1968.
+T: The first gold
+S: Hassiba Boulmerka won the 1,500 metres at the 1991 World Championships in Tokyo, the first world title for an African woman. A year later, at the Barcelona Olympics, she won the 1,500 metres again to give her country its first ever Olympic gold medal. She trained hard despite criticism at home for running in shorts.
+V: 1991; 1992; Barcelona; first
+
+azumah-nelson-accra | Boxing | 3 | 15 | Accra | Ghana | Accra | 1984 | Azumah Nelson | Accra
+C: Azumah Nelson, the boxer nicknamed 'The Professor', was born in this West African capital in 1958.
+T: The Professor
+S: Azumah Nelson won the WBC featherweight title in 1984 and later took world titles at super featherweight too. Before that he won gold at the 1978 Commonwealth Games. He is widely regarded as the greatest African boxer of all time and fought on until he was in his late 30s.
+V: 1958; 1984; Professor; 1978
+
+olajuwon-lagos | Basketball | 2 | 15 | Lagos | Nigeria | Lagos | 1984 | Hakeem Olajuwon | Lagos
+C: Hakeem Olajuwon, the first player picked in the 1984 NBA draft, grew up playing football in this city.
+T: A goalkeeper turned centre
+S: Hakeem Olajuwon played football and handball as a boy and did not start basketball until he was 15. In 1984 the Houston Rockets made him the first pick in the draft, ahead of Michael Jordan. His footwork from his years as a goalkeeper helped create his famous move, the Dream Shake.
+V: handball; 15; 1984; Dream Shake
+
+race-of-hope | Athletics | 4 | 20 | Buea | Cameroon | Mount Cameroon, Buea | 1973 | Mount Cameroon Race of Hope | Buea
+C: Runners race up and down a 4,040-metre volcano from this town in the annual Race of Hope.
+T: Up a volcano and back
+S: The Mount Cameroon Race of Hope has been held since 1973. Runners climb from the town to the summit of Mount Cameroon, an active volcano about 4,040 metres high, and then run back down. The course is about 38 kilometres long, and the best runners finish it in well under five hours.
+V: 1973; 4,040; 38
+
+roger-milla | Football | 3 | 15 | Yaoundé | Cameroon | Yaoundé | 1990 | Roger Milla | Yaoundé
+C: Roger Milla, who danced at the corner flag at the 1990 World Cup, was born in this central African capital.
+T: The dance at the corner flag
+S: Roger Milla came out of retirement for the 1990 World Cup at the age of 38 and scored four goals, each time celebrating with a dance at the corner flag. His team reached the quarter-finals, the first African side to do so. In 1994, aged 42, he became the oldest player ever to score at a World Cup.
+V: 1990; 38; corner flag; 42
+
+eusebio-maputo | Football | 3 | 15 | Maputo | Mozambique | Mafalala, Maputo | 1966 | Eusébio | Maputo
+C: Eusébio, the 'Black Panther' who starred for Benfica and Portugal, was born in this Indian Ocean capital in 1942.
+T: The Black Panther
+S: Eusébio was born in 1942 in a poor district of the city, then called Lourenço Marques, and played barefoot football as a boy. He joined Benfica in 1961, won the Ballon d'Or in 1965 and was top scorer at the 1966 World Cup with nine goals. He scored 473 goals in 440 matches for Benfica.
+V: Lourenço Marques; 1965; 1966; nine goals; Ballon d'Or
+
+victoria-falls-bungee | Other | 2 | 15 | Victoria Falls | Zimbabwe | Victoria Falls Bridge | 1905 | Victoria Falls Bridge
+C: Bungee jumpers leap 111 metres towards the Zambezi from a 1905 bridge beside this mighty waterfall.
+T: A bridge in the spray
+S: The Victoria Falls Bridge was designed in England and opened in 1905, built so close to the falls that its steelwork is often wet with spray. It crosses the Zambezi gorge between Zambia and Zimbabwe. Bungee jumpers drop about 111 metres from the middle of the bridge towards the river below.
+V: 1905; 111; Zambezi
+
+harare-1992 | Cricket | 3 | 10 | Harare | Zimbabwe | Harare Sports Club | 1992 | Harare Sports Club
+C: Zimbabwe played its first ever Test match, against India, at this capital's leafy Sports Club in 1992.
+T: A draw in the first Test
+S: Zimbabwe became the ninth Test-playing nation, and its first Test was played at Harare Sports Club in October 1992 against India. The new team did well enough to draw the match. The ground, ringed by trees and jacaranda, sits next to the official residence of the country's president.
+V: 1992; India; ninth
+
+tebogo-2024 | Athletics | 4 | 15 | Kanye | Botswana | Kanye | 2024 | Letsile Tebogo | Kanye
+C: Letsile Tebogo, who won his country's first Olympic gold in the 200 metres in 2024, grew up in this village.
+T: Football first, then sprinting
+S: Letsile Tebogo played football as a boy before switching to athletics. At the Paris Olympics in 2024 he won the 200 metres in 19.46 seconds, an African record and Botswana's first ever Olympic gold medal. He became the first African man to win an Olympic sprint title at 200 metres.
+V: 19.46; 2024; first; football
+
+lugazi-2012 | Baseball | 5 | 15 | Lugazi | Uganda | Lugazi | 2012 | Lugazi
+C: In 2012 a Little League team from this sugar-growing town made it all the way to the World Series in Williamsport.
+T: The first to make the trip
+S: In 2012 a team from Lugazi Little League qualified for the Little League World Series in Williamsport, Pennsylvania, representing the Middle East and Africa region. It was the second team from the country to qualify, but the first to actually make the trip to the United States. The town sits beside a large sugar plantation on the road to Jinja.
+V: 2012; Williamsport; second ever team from Uganda; first to make the trip; sugar plantation; Jinja
+
+afriski | Winter sports | 5 | 20 | Afriski | Lesotho | Afriski Mountain Resort, Maluti Mountains | 2002 | Afriski
+C: Skiers can carve real snow in southern Africa at this resort 3,050 metres up in the Maluti Mountains.
+T: A ski slope in Africa
+S: Afriski is the only ski resort in its mountain kingdom, set 3,050 metres above sea level just below the Mahlasela Pass, at 3,222 metres. It has a ski slope about 1 kilometre long and a beginners' slope, and opens in the winter months of June to August. It sits beside the A1 highway near the northern border.
+V: 3050; 3222; 1 km; June–August; Highway A1
+
+dakar-2026-yog | Olympics | 2 | 15 | Dakar | Senegal | Dakar | 2026 | 2026 Summer Youth Olympics | Dakar
+C: The first Olympic event ever held in Africa, the Youth Olympic Games, came to this capital in 2026.
+T: Four years later than planned
+S: The fourth Summer Youth Olympic Games were first meant to be held from 22 October to 9 November 2022, but were moved back four years. They finally took place from 31 October to 13 November 2026. They were the first IOC event ever held in Africa, and the first Youth Olympics under IOC president Kirsty Coventry.
+V: 22 October to 9 November 2022; 31 October to 13 November 2026; first IOC event; Kirsty Coventry
+
+abidjan-2024 | Football | 3 | 15 | Abidjan | Ivory Coast | Alassane Ouattara Stadium, Abidjan | 2024 | 2023 Africa Cup of Nations | Alassane Ouattara Stadium
+C: The hosts won the 2023 Africa Cup of Nations, played in early 2024, in a new stadium near this lagoon city.
+T: Nearly out, then champions
+S: The tournament was moved from the summer to 13 January to 11 February 2024 because of the weather. The hosts barely made it out of their group and replaced their head coach mid-tournament, then knocked out holders Senegal on penalties. They beat Nigeria 2–1 in the final to win their third title.
+V: 11 February 2024; head coach mid-tournament; Senegal; 2–1; third title
+
+# ---- corrections after first verification
+comrades-1921 | Athletics | 4 | 15 | Pietermaritzburg | South Africa | Pietermaritzburg City Hall | 1921 | Comrades Marathon | Pietermaritzburg
+C: The Comrades ultramarathon, run since 1921, links the port of Durban with this inland provincial capital.
+T: Up one year, down the next
+S: The Comrades Marathon was founded by Vic Clapham, a First World War veteran, and first run in 1921. It is the world's largest and oldest ultramarathon. Its direction switches every year: the up run from Durban is 87.6 kilometres, and the down run from this city is 89.98 kilometres. Bruce Fordyce won it nine times.
+V: Vic Clapham; 1921; largest and oldest ultramarathon; 87.6 km; 89.98 km; Fordyce; nine
+
+timeless-test-1939 | Cricket | 2 | 10 | Durban | South Africa | Kingsmead, Durban | 1939 | Kingsmead Cricket Ground
+C: A 1939 Test with no time limit was finally abandoned at this port city's Kingsmead ground.
+T: Stopped to catch a ship
+S: Test matches in that era sometimes had no time limit, and the 1939 Test against England at Kingsmead seemed as if it would never end. It lasted from 3 March to 13 March before it was called off as a draw, over fears that the English team would miss their ship home. No Test since has been played without a time limit.
+V: 1939; third to the thirteenth of March; miss their ship home
+
+sun-city-1981 | Golf | 3 | 15 | Sun City | South Africa | Gary Player Country Club, Sun City | 1981 | Nedbank Golf Challenge
+C: Golf's 'Million Dollar Challenge' was first played in 1981 at this casino resort's Gary Player course.
+T: The Million Dollar Challenge
+S: x
+V: Million Dollar Challenge
+
+cape-town-cycle-tour | Cycling | 2 | 15 | Cape Town | South Africa | Cape Peninsula, Cape Town | 1978 | Cape Town Cycle Tour | Cape Town
+C: The world's largest timed cycle race loops 109 km around the peninsula of this city every March.
+T: A protest that became a race
+S: The race began in 1978 as a ride called the Big Ride-In, organised to campaign for cycle paths in the city. It now takes up to around 35,000 riders about 109 kilometres around the Cape Peninsula, past Chapman's Peak, making it the largest individually timed cycle race in the world.
+V: 1978; Big Ride-In; 109; Chapman's Peak; 35,000
+
+bloemfontein-2010 | Football | 3 | 10 | Bloemfontein | South Africa | Free State Stadium, Bloemfontein | 2010 | Goal-line technology | Free State Stadium
+C: Frank Lampard's 'ghost goal' against Germany at the 2010 World Cup was disallowed in this judicial capital.
+T: Over the line, not given
+S: In Germany's 4–1 win over England at the 2010 World Cup, Frank Lampard hit a shot from outside the box that bounced off the crossbar and over the line, but the goal was not given. Mistakes like this helped persuade FIFA to bring in goal-line technology, used at every World Cup since 2014.
+V: Lampard; 4–1; crossbar; since 2014
+
+loftus-versfeld | Rugby | 3 | 10 | Pretoria | South Africa | Loftus Versfeld Stadium, Pretoria | 1923 | Loftus Versfeld Stadium
+C: The Blue Bulls play rugby at Loftus Versfeld, a stadium in this administrative capital city.
+T: The Eastern Sports Ground
+S: The stadium is named after Robert Loftus Owen Versfeld, the founder of organised sport in the city. The site was first used for sport in 1906, when it was simply called the Eastern Sports Ground, and the first concrete stand, built in 1923, held only 2,000 people. It stands about 1,350 metres above sea level.
+V: Robert Loftus Owen Versfeld; 1906; Eastern Sports Ground; 1923; 2000 spectators; 1,350m
+
+wanderers-438 | Cricket | 2 | 10 | Johannesburg | South Africa | Wanderers Stadium, Johannesburg | 2006 | Wanderers Stadium
+C: In 2006 the hosts chased down Australia's world-record 434 in a one-day match at the Bullring in this city.
+T: Chasing 434
+S: In a one-day international in 2006, Australia made a world record 434, and the home side chased it down, a match often called the greatest one-day game ever played. The stadium, nicknamed the Bullring, was built in 1956 to replace the Old Wanderers ground and holds 34,000 people.
+V: 434; Bullring; 1956; Old Wanderers; 34,000
+
+midmar-mile | Swimming | 4 | 15 | Howick | South Africa | Midmar Dam, Howick | 1974 | Midmar Mile | Midmar Dam
+C: The world's largest open-water swim, the Midmar Mile, is held on a dam near this town in KwaZulu-Natal.
+T: Thirteen thousand swimmers
+S: The first Midmar Mile was swum in 1974. In 2009, when 13,755 swimmers finished the race, Guinness World Records recognised it as the largest open-water swimming event in the world. The field ranges from Olympic medallists to people swimming just for fun.
+V: 1974; 13 755; 2009; Guinness; Olympic medallists
+
+safari-rally-1953 | Motorsport | 4 | 20 | Naivasha | Kenya | Lake Naivasha | 1953 | Safari Rally | Naivasha
+C: The Safari Rally, first run in 1953 to mark a coronation, now races around this Rift Valley lake town.
+T: A rally for a coronation
+S: The rally began in 1953 as the East African Coronation Safari, held to celebrate the coronation of Queen Elizabeth II. It was part of the World Rally Championship from 1973 until 2002 and returned in 2021. Its rough roads, dust and sudden rain made it one of the toughest events in rallying.
+V: 1953; Coronation Safari; 1973 until 2002; 2021; toughest
+
+bal-kigali-2021 | Basketball | 3 | 10 | Kigali | Rwanda | BK Arena, Kigali | 2021 | Basketball Africa League | BK Arena
+C: The first season of the Basketball Africa League, run with the NBA, was played in this capital in 2021.
+T: A league in a bubble
+S: The Basketball Africa League is run by the NBA and FIBA. Its first season, in 2021, was held entirely in a bio-secure bubble in the city's arena, with only limited crowds allowed. On 30 May 2021 Zamalek of Egypt beat US Monastir of Tunisia in the first final. The league now has twelve teams.
+V: 2021; bio-secure bubble; 30 May; Zamalek; US Monastir; twelve teams
+
+ain-diab-1958 | Formula 1 | 5 | 15 | Casablanca | Morocco | Ain-Diab Circuit, Casablanca | 1958 | Ain-Diab Circuit
+C: The 1958 Formula 1 title was decided on a road circuit beside the Atlantic beaches of this north African city.
+T: Second place, first champion
+S: The 1958 Moroccan Grand Prix was the last race of the season. Stirling Moss won it in a Vanwall, completing the 53 laps in just over two hours. But Mike Hawthorn finished second in his Ferrari, and that was enough to make him the first British Formula 1 world champion.
+V: 1958; Vanwall; 53 laps; Hawthorn; first British
+
+jabeur-ksar-hellal | Tennis | 5 | 15 | Ksar Hellal | Tunisia | Ksar Hellal | 1994 | Ons Jabeur | Ksar Hellal
+C: Ons Jabeur, the first Arab player to reach a Grand Slam singles final, was born in this coastal town.
+T: The minister of happiness
+S: Ons Jabeur was born in 1994 and began playing tennis at the age of three. In 2022 she became the first Arab and the first African woman in the Open Era to reach a Grand Slam singles final, at Wimbledon. Fans at home nicknamed her the Minister of Happiness.
+V: 1994; Minister of Happiness; 2022; Wimbledon; three
+
+boulmerka-1992 | Athletics | 4 | 15 | Constantine | Algeria | Constantine | 1992 | Hassiba Boulmerka | Constantine, Algeria
+C: Hassiba Boulmerka, her country's first Olympic champion, was born in this city of bridges in 1968.
+T: The first gold
+S: Hassiba Boulmerka won the 1,500 metres at the 1991 World Championships in Tokyo, the first world title for an African woman. A year later, at the Barcelona Olympics, she won the 1,500 metres again to give her country its first ever Olympic gold medal. She trained hard despite criticism at home for running in shorts.
+V: 1991; 1992; Barcelona; first; 1968; shorts
+
+olajuwon-lagos | Basketball | 2 | 15 | Lagos | Nigeria | Lagos | 1984 | Hakeem Olajuwon | Lagos
+C: Hakeem Olajuwon, the first player picked in the 1984 NBA draft, grew up as a football goalkeeper in this city.
+T: A goalkeeper turned centre
+S: As a boy Hakeem Olajuwon was a soccer goalkeeper, which gave him the footwork and agility to go with his size. He did not play basketball until he was 15, when he entered a local tournament while at school in the city. His footwork later produced his famous signature move, the Dream Shake.
+V: goalkeeper; age of 15; Dream Shake; 1984
+
+race-of-hope | Athletics | 4 | 20 | Buea | Cameroon | Molyko Sports Complex, Buea | 1973 | Mount Cameroon Race of Hope | Buea
+C: Runners race from this town up an active volcano and back down again in the annual Race of Hope.
+T: Up a volcano and back
+S: The Mount Cameroon Race of Hope starts at the Molyko Sports Complex and follows a path up the mountain and back down, a course of 38 kilometres. The field has grown steadily, from 214 runners in 2005 to 643 from nine countries in 2007. As of 2010, every winner since the race began had been from Cameroon.
+V: Molyko; 38 kilometers; 214; 643 from nine countries; 2010
+
+eusebio-maputo | Football | 3 | 15 | Maputo | Mozambique | Mafalala, Maputo | 1966 | Eusébio | Maputo
+C: Eusébio, the 'Black Panther' of Benfica and Portugal, was born in this Indian Ocean capital in 1942.
+T: The Black Panther
+S: Eusébio was born in 1942 in the city, then called Lourenço Marques. He joined Benfica in 1961, won the Ballon d'Or in 1965 and was top scorer at the 1966 World Cup with nine goals. He scored 473 goals in 440 matches for Benfica.
+V: Lourenço Marques; 1942; 1961; 1965; 1966; nine goals; 473; 440
+
+harare-1992 | Cricket | 3 | 10 | Harare | Zimbabwe | Harare Sports Club | 1992 | Harare Sports Club
+C: The country's first ever Test match was played at this capital's Sports Club in 1992.
+T: Jacarandas and a palace
+S: The country became a full member of the International Cricket Council in July 1992, gaining Test status, and Harare Sports Club hosted its first Test that year. The ground is ringed by jacaranda trees and has a gabled pavilion. It is bordered by the presidential palace on one side and the Royal Harare Golf Club on another.
+V: July 1992; jacaranda; gabled pavilion; presidential palace; Royal Harare Golf Club
+
+tebogo-2024 | Athletics | 4 | 15 | Kanye | Botswana | Kanye | 2024 | Letsile Tebogo | Kanye, Botswana
+C: Letsile Tebogo, who won his country's first Olympic gold in the 200 metres in 2024, grew up in this village.
+T: Football first, then sprinting
+S: Letsile Tebogo played football as a boy before switching to athletics. At the Paris Olympics in 2024 he won the 200 metres in 19.46 seconds, an African record and Botswana's first ever Olympic gold medal. He became the first African man to win an Olympic sprint title at 200 metres.
+V: 19.46; 2024; first; football
+
+lugazi-2012 | Baseball | 5 | 15 | Lugazi | Uganda | Lugazi | 2012 | Lugazi
+C: In 2012 a Little League team from this town made it to the World Series in Williamsport.
+T: The first to make the trip
+S: In 2012 a team from Lugazi Little League qualified for the Little League World Series in Williamsport, Pennsylvania, representing the Middle East and Africa region. It was the second team from the country to qualify, but the first to actually make the trip to the United States. The town sits beside a large sugar plantation on the road to Jinja.
+V: 2012; Williamsport; second ever team from Uganda; first to make the trip; sugar plantation; Jinja
+
+sun-city-1981 | Golf | 3 | 15 | Sun City | South Africa | Gary Player Country Club, Sun City | 1981 | Nedbank Golf Challenge
+C: Golf's first million-dollar winner's cheque was handed out in 1987 at this casino resort's Gary Player course.
+T: Winner takes all
+S: The tournament once known as the Million Dollar Challenge was first played in 1981. In 1987 the field was cut to just 8 players, all chasing a winner-take-all first prize of 1,000,000 dollars. Ian Woosnam won by 4 strokes and collected the first million-dollar prize in golf.
+V: 1981; 1987; 8 players; $1,000,000; Woosnam; 4 strokes
+
+jabeur-ksar-hellal | Tennis | 5 | 15 | Ksar Hellal | Tunisia | Ksar Hellal | 2022 | Ons Jabeur | Ksar Hellal
+C: Ons Jabeur, the first Arab woman to reach a Grand Slam singles final, grew up in this coastal town.
+T: The Minister of Happiness
+S: Ons Jabeur became the first Arab woman to reach a major quarter-final at the 2020 Australian Open, and later the first African and Arab woman to play in a major singles final. She won the Madrid Open in 2022 and has been runner-up at three majors. Her friendly manner earned her the nickname Minister of Happiness.
+V: 2020 Australian Open; first African and Arab woman; 2022 Madrid Open; three majors; Minister of Happiness
+
+boulmerka-1992 | Athletics | 4 | 15 | Constantine | Algeria | Constantine | 1992 | Hassiba Boulmerka | Constantine, Algeria
+C: Hassiba Boulmerka, her country's first Olympic champion, was born in this city of bridges in 1968.
+T: Running since the age of ten
+S: Hassiba Boulmerka started running seriously at the age of ten, specialising in the 800 and 1,500 metres. Her big breakthrough came in 1991, and at the 1992 Barcelona Olympics she won the 1500 metres final ahead of Lyudmila Rogachova and Qu Yunxia. It was the first Olympic gold medal her country had ever won.
+V: 1968; age of ten; 1991; 1992 Barcelona; Rogachova; Qu Yunxia; first Olympic gold
+
+tebogo-2024 | Athletics | 4 | 15 | Kanye | Botswana | Kanye | 2024 | Letsile Tebogo | Kanye, Botswana
+C: Letsile Tebogo, who won his country's first Olympic gold in the 200 metres in 2024, comes from this village.
+T: A holiday for a gold medal
+S: At the 2024 Paris Olympics Letsile Tebogo won the 200 metres final in 19.46 seconds. It was the first ever Olympic gold medal for his country, and a public holiday was declared to celebrate on the afternoon of 9 August. A year earlier he had won a silver medal at the 2023 World Championships.
+V: 19.46; first-ever Olympic gold; holiday; 9 Au; 2023 World Championships
+
+bloemfontein-2010 | Football | 3 | 10 | Bloemfontein | South Africa | Free State Stadium, Bloemfontein | 2010 | 2010 FIFA World Cup knockout stage | Free State Stadium
+C: Frank Lampard's 'ghost goal' against Germany at the 2010 World Cup was disallowed in this judicial capital.
+T: Over the line, not given
+S: Germany and England met in the round of 16 on 27 June 2010. In the 39th minute, with England 2–1 down, Frank Lampard's shot bounced off the crossbar and clearly crossed the line, but no goal was given. Germany went on to win 4–1, and the incident fuelled calls for goal-line technology.
+V: 27 June 2010; 39th minute; crossbar; Lampard; Free State Stadium; 2–2; 4–1; goal-line

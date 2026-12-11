@@ -1,0 +1,42 @@
+# Special: Formula 1 title deciders (Formula 1)
+f1d-fuji-1976 | Formula 1 | 3 | 15 | Oyama | Japan | Fuji Speedway, Oyama | 1976 | 1976 Japanese Grand Prix | Fuji Speedway
+C: James Hunt snatched the 1976 title from Niki Lauda at a circuit below Mount Fuji in this town.
+T: Three points to make up
+S: The 1976 championship went to the last race with Niki Lauda just three points ahead of James Hunt, after a season that included Lauda's terrible crash at the Nürburgring and the races he missed. Lauda retired early in the race, and Hunt's third place gave him enough points to take the title.
+V: Mount Fuji; three points; Nürburgring; Lauda's early retirement; third-place
+
+f1d-adelaide-1986 | Formula 1 | 3 | 10 | Adelaide | Australia | Adelaide Street Circuit | 1986 | 1986 Australian Grand Prix | Adelaide Street Circuit
+C: Nigel Mansell's tyre exploded on the straight and Alain Prost took the 1986 title on this city's streets.
+T: A tyre on the straight
+S: The 1986 finale was a three-way fight between Nigel Mansell and Nelson Piquet of Williams and Alain Prost of McLaren. With 19 laps left, Mansell's left-rear tyre exploded on the main straight, ending his race. Prost then held off Piquet to win the race and his second of four titles.
+V: three-way battle; Williams; McLaren; left-rear tyre exploded; 19 laps; second of four titles
+
+f1d-jerez-1997 | Formula 1 | 3 | 10 | Jerez de la Frontera | Spain | Circuito de Jerez | 1997 | 1997 European Grand Prix | Circuito de Jerez
+C: Michael Schumacher was thrown out of the 1997 championship after a title-deciding crash at this circuit.
+T: Disqualified from second
+S: Michael Schumacher led Jacques Villeneuve by one point going into the final race on 26 October 1997, which had been moved from Estoril. The two collided while fighting for the lead and Schumacher retired, while Villeneuve's third place won him the title. The FIA later disqualified Schumacher from the whole championship.
+V: 26 October 1997; single point; Estoril; collided; third; disqualified from the 1997 World Championship
+
+f1d-interlagos-2008 | Formula 1 | 3 | 15 | São Paulo | Brazil | Interlagos circuit, São Paulo | 2008 | 2008 Brazilian Grand Prix
+C: Lewis Hamilton passed Timo Glock in the final corners to win his first title in 2008 in this megacity.
+T: Fifth was enough
+S: At the 2008 finale, home driver Felipe Massa could still win the title if Lewis Hamilton finished sixth or lower. Massa won the 71-lap race from pole position, but in the final corners Hamilton passed Timo Glock's Toyota to finish fifth and take the championship. It was the last of Massa's 11 Grand Prix wins.
+V: sixth place or lower; 71-lap; pole position; Timo Glock; final corners; fifth; 11 Grand Prix wins
+
+f1d-abu-dhabi-2010 | Formula 1 | 2 | 15 | Abu Dhabi | United Arab Emirates | Yas Marina Circuit, Abu Dhabi | 2010 | 2010 Abu Dhabi Grand Prix | Yas Marina Circuit
+C: Sebastian Vettel became the youngest world champion by winning the 2010 finale on Yas Island in this city.
+T: Champion at 23
+S: Sebastian Vettel won the 55-lap 2010 finale from pole position, with Lewis Hamilton second and Jenson Button third. Because his rivals Fernando Alonso and Mark Webber could only finish seventh and eighth, Vettel became the youngest world champion at 23 years and 134 days.
+V: 55-lap; pole position; Lewis Hamilton finished second; Button; seventh and eighth; youngest; 23 years, 134 days
+
+f1d-sebring-1959 | Formula 1 | 4 | 15 | Sebring | Florida, USA | Sebring International Raceway | 1959 | 1959 United States Grand Prix | Sebring International Raceway
+C: Jack Brabham ran out of fuel and pushed his car over the line to clinch the 1959 title in this town.
+T: Pushing for the title
+S: The 1959 United States Grand Prix, held on 12 December, was the last of nine races that season. Championship leader Jack Brabham ran out of fuel on the last lap and pushed his Cooper across the finish line to come fourth. It was still enough to make him world champion.
+V: December 12, 1959; last of 9 races; Brabham; ran out of fuel; pushed his Cooper; fourth
+
+f1d-estoril-1984 | Formula 1 | 3 | 15 | Estoril | Portugal | Circuito do Estoril | 1984 | 1984 Portuguese Grand Prix | Circuito do Estoril
+C: Niki Lauda won the 1984 title by half a point, the closest margin ever, at this circuit near Lisbon.
+T: Half a point
+S: The 1984 Portuguese Grand Prix was the first in the country since 1960. Niki Lauda needed second place to win the title, and got it when Nigel Mansell spun out with 18 laps to go. Lauda beat his teammate Alain Prost by half a point, still the closest title-winning margin in Formula 1.
+V: since 1960; second place; Mansell spun out with 18 laps to go; half a point; Prost; closest title-winning margin

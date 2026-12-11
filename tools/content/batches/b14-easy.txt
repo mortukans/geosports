@@ -1,0 +1,84 @@
+# Batch 14: well-known places (mostly difficulty 2)
+suzuka-8-hours | Motorsport | 2 | 15 | Suzuka | Japan | Suzuka Circuit | 1978 | Suzuka 8 Hours | Suzuka Circuit
+C: Motorbike teams of two or more riders race through the summer heat for eight hours at this city's circuit.
+T: Racing for the big four
+S: The 8 Hours began in 1978 as a race for prototype TT Formula One motorcycles. That meant Japan's big four makers, Honda, Kawasaki, Suzuki and Yamaha, could bring machines built with unlimited engineering resources. Teams are made up of two or more riders who swap over during pit stops.
+V: 1978; TT-F1; Honda, Kawasaki, Suzuki and Yamaha; two or more riders; pitstops
+
+milan-2026 | Winter sports | 2 | 15 | Milan | Italy | San Siro, Milan | 2026 | 2026 Winter Olympics | San Siro
+C: The 2026 Winter Olympics opened at a famous football stadium in this fashion city, co-host with Cortina.
+T: An opening in a football stadium
+S: The 2026 Winter Olympics, known as Milano Cortina 2026, were held from 6 to 22 February across Lombardy, Veneto and Trentino-Alto Adige. The opening ceremony took place at the San Siro football stadium and ice hockey was played in the new Santa Giulia arena. Ski mountaineering made its Olympic debut.
+V: Milano Cortina 2026; 6 to 22 February 2026; San Siro; opening ceremony; Santa Giulia; ice hockey; ski mountaineering
+
+metropolitano-madrid | Football | 2 | 10 | Madrid | Spain | Metropolitano Stadium, Madrid | 2017 | Metropolitano Stadium
+C: Atlético's Metropolitano stadium hosted the 2019 Champions League final in this capital city.
+T: From athletics bid to football
+S: The original stadium was built for the city's unsuccessful bid to host the 1997 World Athletics Championships. Rebuilt, it has been Atlético's home since 2017 and in 2026 its capacity rose to 70,813. It staged the 2019 Champions League final on 1 June 2019 and is due to host the 2027 final too.
+V: 1997 World Athletics; 2017; 2026; 70,813; 1 June 2019; 2027
+
+de-kuip-rotterdam | Football | 2 | 10 | Rotterdam | Netherlands | De Kuip, Rotterdam | 1937 | De Kuip
+C: Feyenoord play at De Kuip, 'the Tub', a stadium finished in 1937 in this big port city.
+T: The Tub
+S: The stadium was completed in 1937 and is known as De Kuip, the Tub, because of its shape. Its official name comes from the Feijenoord district and the club of the same name, which international fans know as Feyenoord, the spelling the club adopted in 1973. The national team has also played many games there.
+V: 1937; the Tub; Feijenoord district; 1973; Dutch national football team
+
+mestalla-valencia | Football | 2 | 10 | Valencia | Spain | Mestalla Stadium, Valencia | 1923 | Mestalla Stadium
+C: Mestalla, the oldest stadium in the top Spanish league, opened in 1923 in this Mediterranean city.
+T: Named after a canal
+S: Mestalla opened on 20 May 1923 and since January 2020 it has been the oldest stadium in La Liga. Its name comes from the historic Mestalla irrigation canal that runs nearby. It is also the largest stadium in its region, home of Valencia CF.
+V: 20 May 1923; January 2020; oldest stadium in La Liga; irrigation canal; largest in the Valencian Community; Valencia CF
+
+commonwealth-pool | Swimming | 2 | 10 | Edinburgh | Scotland, UK | Royal Commonwealth Pool, Edinburgh | 1970 | Royal Commonwealth Pool
+C: The Royal Commonwealth Pool was built for the 1970 Commonwealth Games in this Scottish capital.
+T: Built for 1970
+S: The Royal Commonwealth Pool was designed with structural help from Ove Arup and Partners and hosted the aquatic events of the 1970 British Commonwealth Games. It has also been used for elite diving, including at the 1986 Commonwealth Games, which the city hosted again.
+V: Ove Arup; 1970 British Commonwealth Games; diving; 1986
+
+coors-field-mile | Baseball | 2 | 10 | Denver | Colorado, USA | Coors Field, Denver | 1995 | Coors Field
+C: One row of purple seats at Coors Field marks exactly one mile above sea level in this 'Mile High City'.
+T: A purple row and a humidor
+S: Coors Field opened in 1995 in the Lower Downtown neighbourhood, two blocks from Union Station. Most of its seats are dark green, but the 20th row of the upper deck is purple, marking 1,609 metres above sea level. Because balls fly further in the thin air, the fences were moved back and the baseballs are kept in a humidor.
+V: 1995; Lower Downtown; Union Station; 20th row of the upper deck are purple; 1,609 m; humidor
+
+miami-gp-2022 | Formula 1 | 2 | 10 | Miami Gardens | Florida, USA | Miami International Autodrome | 2022 | Miami International Autodrome | Hard Rock Stadium
+C: The Miami Grand Prix circuit, raced since 2022, loops around an NFL stadium in this suburban city.
+T: A track around a stadium
+S: The Miami International Autodrome is a purpose-built temporary circuit around Hard Rock Stadium and its private grounds. It was designed for the Miami Grand Prix, which joined the Formula 1 calendar in 2022. The track is 5.41 kilometres long, and Formula E also races there.
+V: purpose-built temporary circuit; Hard Rock Stadium; 2022; 3.363 mi; Formula E
+
+red-stockings-1869 | Baseball | 2 | 10 | Cincinnati | Ohio, USA | Cincinnati | 1869 | Cincinnati Red Stockings | Cincinnati
+C: Baseball's first all-professional team, the 1869 Red Stockings, came from this Midwest river city.
+T: Ten salaried players
+S: The Cincinnati Red Stockings of 1869 were baseball's first all-professional team, with ten salaried players. The club had been formed in 1866 and played competitive teams before deciding to pay its players. Today's Cincinnati Reds trace their name back to the famous Red Stockings.
+V: 1869; first all-professional team; ten salaried players; 1866; Reds
+
+shanghai-masters | Tennis | 2 | 10 | Shanghai | China | Qizhong Forest Sports City Arena, Shanghai | 2009 | Shanghai Masters (tennis)
+C: A men's Masters tennis tournament is played each October at Qizhong Forest Sports City in this huge city.
+T: A Masters in October
+S: The Shanghai Masters is played each October on outdoor hard courts at the Qizhong Forest Sports City Arena in the Minhang District. It is one of the nine Masters events on the men's tour. For the tournament's upgrade to Masters level in 2009, new stadiums and courts were built, including one with 5,000 seats.
+V: October; outdoor hard courts; Qizhong; Minhang; nine Masters; 2009; 5,000
+
+val-disere | Winter sports | 2 | 15 | Val-d'Isère | France | Face de Bellevarde, Val-d'Isère | 1992 | Val-d'Isère
+C: Jean-Claude Killy grew up in this Alpine resort, which hosted the 1992 Olympic men's downhill.
+T: Espace Killy
+S: During the 1992 Albertville Winter Olympics, the Face de Bellevarde was the site of the men's downhill race. The resort hosted the World Championships in 2009 and regularly holds World Cup races in early December. Its ski area, shared with Tignes, is called Espace Killy after triple Olympic champion Jean-Claude Killy.
+V: 1992; Face de Bellevarde; men's downhill; 2009; early December; Espace Killy; Tignes
+
+dubai-tennis-1993 | Tennis | 2 | 10 | Dubai | United Arab Emirates | Aviation Club Tennis Centre, Dubai | 1993 | Dubai Tennis Championships
+C: Roger Federer dominated a Gulf tennis tournament held at the Aviation Club in this city since 1993.
+T: No stadium at first
+S: The Dubai Tennis Championships began at the Aviation Club in 1993 as a small men's tournament, with no proper stadium at first. A women's event was added in 2001, won by Martina Hingis. For five years Roger Federer dominated the men's event and Justine Henin the women's.
+V: Aviation Club; 1993; no formal stadium; 2001; Martina Hingis; Federer; Justine Henin
+
+naismith-hof | Basketball | 2 | 10 | Springfield | Massachusetts, USA | Naismith Memorial Basketball Hall of Fame | 1959 | Naismith Basketball Hall of Fame
+C: The Basketball Hall of Fame, in a building with a giant silver ball, is in the city where the game began.
+T: A silver ball
+S: The Hall of Fame is named after James Naismith, who invented basketball in the city. It inducted its first class in 1959 and opened its first building on 17 February 1968. Its current home has a metallic silver sphere shaped like a basketball, and by 2024 it had inducted 436 players.
+V: James Naismith; 1959; February 17, 1968; basketball-shaped sphere; 436
+
+maple-leaf-gardens | Ice hockey | 2 | 10 | Toronto | Ontario, Canada | Maple Leaf Gardens, Toronto | 1931 | Maple Leaf Gardens
+C: Maple Leaf Gardens, one of hockey's 'cathedrals' built in 1931, now houses a supermarket in this city.
+T: A cathedral with a supermarket
+S: Maple Leaf Gardens was built in 1931 as an indoor arena for ice hockey and was considered one of the cathedrals of the sport. After the Maple Leafs moved out, it was rebuilt inside: a Loblaws supermarket now fills the lower floors, with a university arena above it.
+V: 1931; cathedrals; Loblaws; supermarket; Maple Leafs; Toronto Metr

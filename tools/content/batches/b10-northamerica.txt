@@ -1,0 +1,66 @@
+# Batch 10: North America (round 2) and a few more
+td-garden-boston | Ice hockey | 2 | 10 | Boston | Massachusetts, USA | TD Garden, Boston | 1995 | TD Garden
+C: The Bruins and Celtics share an arena built above North Station in this New England city.
+T: An arena above the trains
+S: TD Garden opened in 1995, replacing the original Boston Garden, and sits directly above the North Station railway terminal. It is home to the Bruins of the NHL and the Celtics of the NBA, and nearly 3.5 million people visit it a year. After winning the 2011 Stanley Cup, the Bruins redesigned their championship banners.
+V: 1995; Boston Garden; North Station; Bruins; Celtics; 3.5 million; 2011 Stanley Cup
+
+united-center-jordan | Basketball | 2 | 10 | Chicago | Illinois, USA | United Center, Chicago | 1994 | United Center
+C: A statue of Michael Jordan in mid-flight stands inside the Bulls' arena in this Midwest city.
+T: The flying statue
+S: The United Center opened in 1994, replacing Chicago Stadium, known as the madhouse on Madison, which had opened in 1929 across the street. A statue of Michael Jordan, posed mid-air in his famous flying jump, was put up in 1994. It once stood outside but is now inside an atrium.
+V: 1994; madhouse on Madison; 1929; statue; flying; atrium
+
+el-capitan-honnold | Other | 2 | 15 | Yosemite National Park | California, USA | El Capitan, Yosemite Valley | 2017 | El Capitan
+C: In 2017 Alex Honnold climbed El Capitan's 880 m granite face without any ropes, in this national park.
+T: Forty-seven days, then four hours
+S: The first climb of El Capitan's famous prow, The Nose, took Warren Harding, Wayne Merry and George Whitmore 47 days in 1958, using fixed ropes. On 3 June 2017 Alex Honnold became the first person to free solo the whole wall, with no ropes at all, climbing 880 metres by the Freerider route in 3 hours and 56 minutes.
+V: The Nose; 1958; Warren Harding; 47 days; June 3, 2017; 3 hours and 56 mins; 880 m; Freerider
+
+cota-austin | Formula 1 | 2 | 15 | Austin | Texas, USA | Circuit of the Americas, Austin | 2012 | Circuit of the Americas
+C: Since 2012 the United States Grand Prix has been raced at the Circuit of the Americas, near this city.
+T: Built on a slope
+S: The Circuit of the Americas is 5.514 kilometres long with twenty turns and 41 metres of elevation change, a design inspired by the European tradition of using natural slopes. Construction began on 31 December 2010. It hosts the Formula 1 United States Grand Prix, MotoGP and NASCAR.
+V: 5.514; twenty turns; 41 m; December 31, 2010; United States Grand Prix; MotoGP; NASCAR
+
+mexico-city-f1 | Formula 1 | 2 | 10 | Mexico City | Mexico | Autódromo Hermanos Rodríguez | 1962 | Autódromo Hermanos Rodríguez
+C: At 2,238 m, this capital's circuit named after two racing brothers has the thinnest air in Formula 1.
+T: Thin air, less drag
+S: The circuit was designed in 1953 as a thesis by student Óscar Fernández and is named after the racing brothers Ricardo and Pedro Rodríguez. At 2,238 metres above sea level, the thin air makes life hard for drivers and engines, but it also reduces drag. A baseball stadium was later built inside one of its curves.
+V: 1953; Óscar Fernández; Ricardo; Pedro; 2,238 m; thin air; aerodynamic drag; baseball stadium
+
+alcatraz-triathlon | Swimming | 2 | 10 | San Francisco | California, USA | Alcatraz Island, San Francisco Bay | 1981 | Escape from Alcatraz (triathlon) | Alcatraz Island
+C: Triathletes jump off a boat by a famous former prison island and swim to the shore of this city.
+T: Escape from Alcatraz
+S: The Escape from Alcatraz race began in 1981 as a private club event in the San Francisco Bay Area. In 1983 the race split into two, including a separate commercial event. Competitors start with a cold swim from beside Alcatraz Island to the shore of the city before cycling and running.
+V: 1981; private club event; 1983; split
+
+nascar-hof-charlotte | Motorsport | 3 | 10 | Charlotte | North Carolina, USA | NASCAR Hall of Fame, Charlotte | 2010 | NASCAR Hall of Fame
+C: The NASCAR Hall of Fame, honouring stock car racing's greats, opened in 2010 in this southern city.
+T: Drivers, crew chiefs and owners
+S: The NASCAR Hall of Fame opened on 11 May 2010. It honours the all-time greats of the sport, including drivers, crew chiefs, owners, broadcasters and front-office staff. The city is home to many NASCAR teams and lies close to Charlotte Motor Speedway.
+V: May 11, 2010; drivers, crew-chiefs, owners, broadcasters; Charlotte Motor Speedway; teams
+
+talladega | Motorsport | 3 | 15 | Talladega | Alabama, USA | Talladega Superspeedway, Lincoln | 1969 | Talladega Superspeedway
+C: NASCAR's longest oval, a 4.281 km tri-oval built in 1969, is named after this southern town.
+T: The biggest oval
+S: Talladega Superspeedway was built in 1969 and was called the Alabama International Motor Speedway until 1989. The tri-oval is 4.281 kilometres long, the longest on the NASCAR calendar, and its steep banking produces huge packs of cars racing side by side at very high speed.
+V: 1969; Alabama International Motor Speedway; 1989; 4.281 km; longest; banking
+
+sun-valley-1936 | Winter sports | 4 | 15 | Sun Valley | Idaho, USA | Sun Valley Resort | 1936 | Sun Valley, Idaho
+C: The world's first chairlifts were installed in 1936 at this ski resort built by a railroad boss.
+T: Chairlifts for a railroad
+S: The first destination winter resort in the United States was developed by W. Averell Harriman, chairman of the Union Pacific Railroad, to bring passengers to his trains. The world's first chairlifts were installed on its Proctor and Dollar mountains in the autumn of 1936. The lodge sits 1,805 metres above sea level.
+V: W. Averell Harriman; Union Pacific Railroad; first chairlifts; Proctor and Dollar; 1936; 1,805 m
+
+stevenson-puerto-padre | Boxing | 4 | 15 | Puerto Padre | Cuba | Puerto Padre | 1972 | Teófilo Stevenson | Puerto Padre
+C: Teófilo Stevenson, one of only three boxers with three Olympic golds, was born in this Caribbean port.
+T: Three golds, never pro
+S: Teófilo Stevenson boxed as an amateur from 1966 to 1986 and never turned professional. He is one of only three boxers to win three Olympic gold medals, alongside László Papp and his fellow Cuban Félix Savón. His father was an immigrant from Saint Vincent, and he won the Val Barker Trophy in 1972.
+V: 1966 to 1986; three Olympic gold; László Papp; Félix Savón; Saint Vincent; Val Barker Trophy (1972)
+
+kilimanjaro-1889 | Other | 1 | 50 | Mount Kilimanjaro | Tanzania | Mount Kilimanjaro | 1889 | Mount Kilimanjaro
+C: Hans Meyer reached the top of Africa's highest mountain, a dormant volcano, in 1889.
+T: The highest free-standing mountain
+S: The dormant volcano rises 5,895 metres above sea level, the highest mountain in Africa and the highest free-standing mountain in the world. After several European attempts, Hans Meyer reached its highest summit in 1889. It became part of a national park in 1973 and is one of the Seven Summits.
+V: 5,895; highest mountain in Africa; free-standing; Hans Meyer; 1889; 1973; Seven Summits

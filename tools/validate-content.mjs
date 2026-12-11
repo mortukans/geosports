@@ -12,8 +12,16 @@ const file = process.argv[2] || path.join(here, '..', 'app', 'GeoSports', 'Resou
 const SPORTS = ['Football', 'Tennis', 'Athletics', 'Olympics', 'Boxing', 'Formula 1', 'Cycling', 'Cricket', 'Rugby',
   'Basketball', 'Golf', 'Winter sports', 'Ice hockey', 'Swimming', 'Baseball', 'Motorsport', 'Other'];
 const STYLES = ['ink', 'gold', 'paper', 'turf'];
-const DAY_COUNT = 16;
+const DAY_COUNT = 90;
 const DAY_SIZE = 5;
+// Days 1-16 were the launch schedule and are frozen (players have already played them).
+const LEGACY_DAYS = 16;
+// Location reuse across the daily schedule: two daily answers closer than REUSE_KM count as the same location.
+// A location may be the answer of at most MAX_REUSE clues, at least MIN_REUSE_GAP days apart.
+// Pairs where both clues are in the frozen launch days are grandfathered.
+const REUSE_KM = 25;
+const MAX_REUSE = 3;
+const MIN_REUSE_GAP = 21;
 const DAY1 = ['montevideo-1930', 'marathon-490bc', 'kinshasa-1974', 'mexico-city-1968', 'wimbledon-1877'];
 // allowed difficulty per slot: easy, medium, medium, hard, crowd-pleaser
 const DAY_DIFFICULTY = [[1, 2], [3], [3], [4, 5], [2]];
@@ -36,6 +44,21 @@ const CONTINENT = {
   'Japan': 'Asia', 'South Korea': 'Asia', 'China': 'Asia', 'India': 'Asia', 'Sri Lanka': 'Asia', 'Singapore': 'Asia',
   'Philippines': 'Asia', 'Qatar': 'Asia',
   'Australia': 'Oceania', 'New Zealand': 'Oceania', 'Fiji': 'Oceania', 'French Polynesia': 'Oceania',
+  // added with the 90-day schedule
+  'Ecuador': 'South America', 'Venezuela': 'South America', 'Guyana': 'South America', 'Paraguay': 'South America',
+  'Trinidad and Tobago': 'North America', 'Puerto Rico': 'North America', 'Panama': 'North America', 'Barbados': 'North America',
+  'Bahamas': 'North America', 'Costa Rica': 'North America',
+  'Netherlands': 'Europe', 'Denmark': 'Europe', 'Iceland': 'Europe', 'Poland': 'Europe', 'Czech Republic': 'Europe',
+  'Hungary': 'Europe', 'Croatia': 'Europe', 'Bosnia and Herzegovina': 'Europe', 'Romania': 'Europe', 'Serbia': 'Europe',
+  'Estonia': 'Europe', 'Latvia': 'Europe', 'Slovakia': 'Europe', 'Andorra': 'Europe', 'San Marino': 'Europe', 'Luxembourg': 'Europe',
+  'Ethiopia': 'Africa', 'Eritrea': 'Africa', 'Tunisia': 'Africa', 'Algeria': 'Africa', 'Ghana': 'Africa', 'Nigeria': 'Africa',
+  'Cameroon': 'Africa', 'Mozambique': 'Africa', 'Zimbabwe': 'Africa', 'Zambia': 'Africa', 'Botswana': 'Africa', 'Uganda': 'Africa',
+  'Lesotho': 'Africa', 'Ivory Coast': 'Africa', 'Namibia': 'Africa', 'Tanzania': 'Africa', 'Madagascar': 'Africa', 'Mauritius': 'Africa',
+  'Hong Kong': 'Asia', 'Macau': 'Asia', 'Nepal': 'Asia', 'Pakistan': 'Asia', 'Bangladesh': 'Asia', 'Thailand': 'Asia',
+  'Malaysia': 'Asia', 'Indonesia': 'Asia', 'Vietnam': 'Asia', 'United Arab Emirates': 'Asia', 'Bahrain': 'Asia',
+  'Saudi Arabia': 'Asia', 'Kazakhstan': 'Asia', 'Mongolia': 'Asia', 'Bhutan': 'Asia', 'Taiwan': 'Asia', 'Oman': 'Asia',
+  'Tonga': 'Oceania', 'Samoa': 'Oceania', 'Papua New Guinea': 'Oceania', 'Nauru': 'Oceania', 'Vanuatu': 'Oceania',
+  'Cook Islands': 'Oceania', 'New Caledonia': 'Oceania',
 };
 
 const errors = [];
@@ -155,14 +178,30 @@ for (const [d, day] of days.entries()) {
 if (days[0] && JSON.stringify(days[0]) !== JSON.stringify(DAY1)) err('days[0]', `day 1 must be exactly ${DAY1.join(', ')}`);
 if (dailyIds.length !== DAY_COUNT * DAY_SIZE) err('days', `expected ${DAY_COUNT * DAY_SIZE} daily places, found ${dailyIds.length}`);
 
-// no venue twice among the daily places (same venue string, or two points closer than 250 m)
-const daily = dailyIds.map(id => byId.get(id)).filter(Boolean);
-for (let i = 0; i < daily.length; i++) {
-  for (let j = i + 1; j < daily.length; j++) {
-    const a = daily[i], b = daily[j];
-    if (a.venue.toLowerCase() === b.venue.toLowerCase()) err('days', `same venue used twice: ${a.id} and ${b.id}`);
-    else if (km(a, b) < 0.25) err('days', `daily places ${a.id} and ${b.id} are less than 250 m apart (same venue?)`);
+// location reuse: the same location (answers within REUSE_KM) may be used at most MAX_REUSE times in the daily
+// schedule, never within MIN_REUSE_GAP days of each other. Launch-day pairs are grandfathered.
+const dayOf = new Map();
+days.forEach((day, d) => Array.isArray(day) && day.forEach(id => dayOf.set(id, d + 1)));
+const daily = dailyIds.map(id => byId.get(id)).filter(p => p && typeof p.lat === 'number' && typeof p.lon === 'number');
+const legacy = p => dayOf.get(p.id) <= LEGACY_DAYS;
+for (const a of daily) {
+  const near = daily.filter(b => b !== a && km(a, b) < REUSE_KM);
+  if (near.length + 1 > MAX_REUSE && !(legacy(a) && near.every(legacy))) {
+    err('days', `${a.id} (day ${dayOf.get(a.id)}) shares its location with ${near.length} other daily clues (max ${MAX_REUSE} uses per location): ${near.map(b => `${b.id} (day ${dayOf.get(b.id)})`).join(', ')}`);
   }
+  for (const b of near) {
+    if (a.id >= b.id || (legacy(a) && legacy(b))) continue;
+    const gap = Math.abs(dayOf.get(a.id) - dayOf.get(b.id));
+    if (gap < MIN_REUSE_GAP) err('days', `${a.id} (day ${dayOf.get(a.id)}) and ${b.id} (day ${dayOf.get(b.id)}) are ${km(a, b).toFixed(1)} km apart but only ${gap} days apart (min ${MIN_REUSE_GAP})`);
+  }
+}
+
+// the same clue never repeats anywhere (days, specials, packs)
+const clueSeen = new Map();
+for (const p of places) {
+  if (!isStr(p.clue)) continue;
+  const k = p.clue.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (clueSeen.has(k)) err(`place ${p.id}`, `repeats the clue of ${clueSeen.get(k)}`); else clueSeen.set(k, p.id);
 }
 
 // ---- specials
@@ -177,6 +216,7 @@ for (const [i, s] of specials.entries()) {
   if (!STYLES.includes(s.style)) err(w, `style must be one of ${STYLES.join(', ')}`);
   if (isStr(s.poster) && s.poster.length > 5) err(w, 'poster must be at most 5 characters');
   if (typeof s.isNew !== 'boolean') err(w, 'isNew must be a boolean');
+  if (s.isNew === true && i !== specials.length - 1) err(w, 'only the newest special (the last one in the list) may be marked isNew');
   if (!Array.isArray(s.placeIds) || s.placeIds.length < 5 || s.placeIds.length > 10) { err(w, 'placeIds must list 5-10 ids'); continue; }
   if (new Set(s.placeIds).size !== s.placeIds.length) err(w, 'placeIds contains a duplicate');
   s.placeIds.forEach(id => use(id, w));

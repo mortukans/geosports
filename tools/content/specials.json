@@ -1,0 +1,54 @@
+[
+  {
+    "id": "cricket-great-grounds",
+    "title": "Cricket's great grounds",
+    "sport": "Cricket",
+    "dateLine": "1854–2011",
+    "blurb": "Seven grounds where cricket history was made, from a soldiers' parade ground to a World Cup won at home. Find the ovals, the stands and one football ground that once hosted a Test.",
+    "meta": "7 grounds · 7 clues · 1 stamp",
+    "style": "turf",
+    "poster": "22yd",
+    "isNew": false,
+    "teasers": ["The Garrison Ground", "A mocking obituary", "Nineteen wickets", "A six off the last ball"],
+    "placeIds": ["cgg-sydney", "cgg-london-oval", "cgg-manchester", "cgg-bridgetown", "cgg-sharjah", "cgg-mumbai", "cgg-sheffield"]
+  },
+  {
+    "id": "marathon-majors",
+    "title": "The Marathon Majors",
+    "sport": "Athletics",
+    "dateLine": "1897–2025",
+    "blurb": "Seven city marathons make up running's grand slam, from the oldest annual race to the newest Major. Find the start lines, the bridges and the record-breaking streets.",
+    "meta": "7 cities · 7 clues · 1 stamp",
+    "style": "gold",
+    "poster": "42.2",
+    "isNew": false,
+    "teasers": ["Heartbreak Hill", "Loops of a park", "The record factory", "Over the bridge"],
+    "placeIds": ["mm-boston", "mm-new-york", "mm-chicago", "mm-berlin", "mm-london", "mm-tokyo", "mm-sydney"]
+  },
+  {
+    "id": "f1-title-deciders",
+    "title": "Formula 1 title deciders",
+    "sport": "Formula 1",
+    "dateLine": "1959–2010",
+    "blurb": "Seven final races where the world championship was won and lost on the last day. Find the circuits of exploding tyres, empty fuel tanks and a title settled by half a point.",
+    "meta": "7 finales · 7 clues · 1 stamp",
+    "style": "ink",
+    "poster": "1976",
+    "isNew": false,
+    "teasers": ["Pushing to the line", "Three points behind", "Half a point", "The final corners"],
+    "placeIds": ["f1d-sebring-1959", "f1d-fuji-1976", "f1d-estoril-1984", "f1d-adelaide-1986", "f1d-jerez-1997", "f1d-interlagos-2008", "f1d-abu-dhabi-2010"]
+  },
+  {
+    "id": "olympic-winter-games",
+    "title": "Olympic Winter Games",
+    "sport": "Winter sports",
+    "dateLine": "1956–2018",
+    "blurb": "Eight Winter Olympics on three continents, from the first Games on television to the first in Korea. Find the ski jumps, ice rinks and mountain towns that lit the flame.",
+    "meta": "8 Games · 8 clues · 1 stamp",
+    "style": "paper",
+    "poster": "1924",
+    "isNew": true,
+    "teasers": ["Disney runs the show", "Cool Runnings", "Perfect scores for Boléro", "The first NHL Olympics"],
+    "placeIds": ["owg-cortina", "owg-squaw-valley", "owg-innsbruck", "owg-sarajevo", "owg-calgary", "owg-lillehammer", "owg-nagano", "owg-pyeongchang"]
+  }
+]
