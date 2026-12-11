@@ -90,7 +90,7 @@ struct MeView: View {
                 }
             }
             .frame(height: 170)
-            .background(AtlasStyle.sea)
+            .background(AtlasStyle.current.sea)
             .accessibilityHidden(true)
             if let closest, let closestName {
                 Text(verbatim: L("me.closest", closest.km.grouped, closestName)).font(.system(size: 13)).foregroundStyle(GS.Palette.mute)

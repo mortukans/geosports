@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @AppStorage("haptics") private var haptics = true
     @AppStorage("shakeToReport") private var shakeToReport = true
+    @AppStorage("mapStyle") private var mapStyle = MapStyle.atlas.rawValue
     @State private var editName = false
     @State private var name = ""
     @State private var confirmDelete = false
@@ -42,6 +43,17 @@ struct SettingsView: View {
                     }
                     Divider().padding(.leading, 16)
                     row { Toggle("settings.haptics", isOn: $haptics).tint(GS.Palette.turf) }
+                    Divider().padding(.leading, 16)
+                    NavigationLink { MapStylePicker() } label: {
+                        HStack(spacing: 12) {
+                            Text("settings.mapStyle"); Spacer()
+                            Text(verbatim: L(MapStyle(rawValue: mapStyle)?.titleKey ?? "mapStyle.atlas")).foregroundStyle(GS.Palette.mute)
+                            chevron
+                        }
+                        .padding(.horizontal, 16).frame(minHeight: 52).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("settings.mapStyle")
                 }
                 group("settings.account") {
                     button { name = app.store.db.profile.username; editName = true } label: {

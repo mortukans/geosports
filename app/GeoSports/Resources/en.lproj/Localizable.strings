@@ -71,7 +71,16 @@
 
 /* Today */
 "today.run" = "%lld-day run";
-"today.matchday" = "Matchday";
+"today.matchday" = "Matchday %lld";
+"today.best.kicker" = "Yesterday’s best flag";
+"today.best.today" = "Today’s best flag";
+"today.best.km" = "%@ km off. Can you beat it today?";
+"today.best.spotOn" = "Spot on. Can you do it again today?";
+"today.best.matchday" = "Matchday %lld";
+"today.best.none.kicker" = "No flag yesterday";
+"today.best.none.title" = "Your first flag goes here";
+"today.best.none.body" = "Today’s five are waiting.";
+"today.best.a11y.hint" = "Opens that Matchday’s full time";
 "today.five" = "Today's five";
 "today.five.sub" = "About a minute · no timer";
 "today.cta" = "Kick off";
@@ -236,6 +245,20 @@
 "settings.game" = "Game";
 "settings.reminder" = "Daily reminder";
 "settings.haptics" = "Haptics";
+"settings.mapStyle" = "Map style";
+
+/* Map style (14f) */
+"mapStyle.title" = "Map style";
+"mapStyle.intro" = "How the map looks in every round. Change it any time.";
+"mapStyle.default" = "Default";
+"mapStyle.atlas" = "Atlas";
+"mapStyle.atlas.sub" = "Every country its own soft tint. The easiest to read.";
+"mapStyle.paper" = "Paper";
+"mapStyle.paper.sub" = "White land on a soft green sea. Calm and minimal.";
+"mapStyle.pitch" = "Pitch";
+"mapStyle.pitch.sub" = "Mowed-grass land with chalk borders. The most sport.";
+"mapStyle.footnote" = "Place names, flags and scores work the same in every style.";
+"mapStyle.preview.a11y" = "Preview of the %@ map style";
 "settings.account" = "Account";
 "settings.username" = "Username";
 "settings.username.none" = "Pick one";

@@ -62,6 +62,9 @@ final class AppState {
             }
             if LaunchConfig.value("-pro") == "YES" { seed?.isProOverride = true }
             if let o = LaunchConfig.value("-gsOnboarded") { UserDefaults.standard.set(o == "YES", forKey: "onboarded") }
+            // a style chosen in one screenshot test must not leak into the next launch (-mapStyle in the
+            // arguments still wins, from the argument domain)
+            UserDefaults.standard.removeObject(forKey: "mapStyle")
         }
         let app = AppState(content: content, store: LocalStore(persistent: !testing, seed: seed), shop: Shop())
         if let t = LaunchConfig.value("-tab"), let tab = Tab(rawValue: t) { app.tab = tab }
