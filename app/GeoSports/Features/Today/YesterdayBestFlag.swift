@@ -46,7 +46,6 @@ struct YesterdayBestFlag: View {
         Button(action: open) {
             HStack(spacing: 8) {
                 FloatingGlobe(focus: best?.coordinate ?? Self.homeRegion, flag: best != nil, shown: shown)
-                    .frame(width: 176, height: 200)
                 VStack(alignment: .leading, spacing: 0) {
                     GSLabel(L(best == nil ? "today.best.none.kicker" : isToday ? "today.best.today" : "today.best.kicker"))
                     Text(verbatim: (best?.place ?? L(isNew ? "today.best.none.title" : "today.best.none.kicker")).uppercased())
@@ -92,6 +91,7 @@ struct YesterdayBestFlag: View {
 }
 
 /// A small orthographic globe from globe-110m.json (lon/lat), in the chosen map style, turned to `focus`.
+/// Laid out on a fixed 176 × 200 stage with explicit offsets (no GeometryReader), so every piece lands exactly.
 struct FloatingGlobe: View {
     let focus: CLLocationCoordinate2D
     var flag = true
@@ -101,46 +101,50 @@ struct FloatingGlobe: View {
     @AppStorage("mapStyle") private var styleRaw = MapStyle.atlas.rawValue
     @Environment(\.accessibilityReduceMotion) private var reduce
 
+    static let size = CGSize(width: 176, height: 200)
+    private let r: CGFloat = 78
+    private var c: CGPoint { CGPoint(x: Self.size.width / 2, y: r + 12) }
+    /// The flag sits a little up-left of centre so it reads as planted "on" the globe.
+    private var proj: Ortho { Ortho(lon0: focus.longitude + 4, lat0: focus.latitude - 6, r: r, c: c) }
+
     var body: some View {
         let loops = MotionEnv.loops(reduce)
         TimelineView(.animation(minimumInterval: 1 / 30, paused: !loops)) { t in
             let e = t.date.timeIntervalSince(start)
             let lift = loops ? sin(e * 2 * .pi / 5) : 0             // −1…1
-            GeometryReader { geo in
-                let r = min(geo.size.width, geo.size.height - 24) / 2 - 10
-                let c = CGPoint(x: geo.size.width / 2, y: r + 12)
-                // the flag sits a little up-left of centre so it reads as planted "on" the globe
-                let proj = Ortho(lon0: focus.longitude + 4, lat0: focus.latitude - 6, r: r, c: c)
-                ZStack {
-                    // breathing shadow under the floating globe
-                    Ellipse().fill(RadialGradient(colors: [GS.Palette.ink.opacity(0.18), .clear], center: .center, startRadius: 0, endRadius: r * 0.75))
-                        .frame(width: r * 1.45, height: 12)
-                        .scaleEffect(1 - 0.07 * (lift + 1))
-                        .position(x: c.x, y: c.y + r + 12)
-                    ZStack {
-                        // dashed orbit ring (one turn per 40 s) with a lime dot riding it
-                        ZStack(alignment: .top) {
-                            Circle().strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [4, 4])).foregroundStyle(GS.Palette.turf.opacity(0.28))
-                            Circle().fill(GS.Palette.floodlight).overlay(Circle().stroke(GS.Palette.ink, lineWidth: 1.5)).frame(width: 9, height: 9).offset(y: -4)
-                        }
-                        .frame(width: r * 2 + 18, height: r * 2 + 18)
-                        .rotationEffect(.degrees(loops ? (e / 40).truncatingRemainder(dividingBy: 1) * 360 : 20))
-                        .position(c)
-                        GlobeBall(proj: proj, styleRaw: styleRaw).equatable()
-                            .scaleEffect(shown || reduce ? 1 : 0.6).rotationEffect(.degrees(shown || reduce ? 0 : -25)).opacity(shown || reduce ? 1 : 0)
-                            .animation(.spring(response: 0.8, dampingFraction: 0.7).delay(0.1), value: shown)
-                        if flag, let pt = proj.point(focus.longitude, focus.latitude) {
-                            if loops { RippleRings(color: GS.Palette.floodlight, size: 24).position(pt) }
-                            FlagPin(plantID: planted ? 1 : 0, flutter: loops)
-                                .scaleEffect(0.78, anchor: .bottomLeading)
-                                .opacity(planted || reduce ? 1 : 0)
-                                .position(x: pt.x + 16, y: pt.y - 16)
-                        }
+            ZStack(alignment: .topLeading) {
+                // breathing shadow under the floating globe
+                Ellipse().fill(RadialGradient(colors: [GS.Palette.ink.opacity(0.18), .clear], center: .center, startRadius: 0, endRadius: r * 0.75))
+                    .frame(width: r * 1.45, height: 12)
+                    .scaleEffect(1 - 0.07 * (lift + 1))
+                    .offset(x: c.x - r * 0.725, y: c.y + r + 6)
+                ZStack(alignment: .topLeading) {
+                    // dashed orbit ring (one turn per 40 s) with a lime dot riding it
+                    ZStack(alignment: .top) {
+                        Circle().strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [4, 4])).foregroundStyle(GS.Palette.turf.opacity(0.28))
+                        Circle().fill(GS.Palette.floodlight).overlay(Circle().stroke(GS.Palette.ink, lineWidth: 1.5)).frame(width: 9, height: 9).offset(y: -4)
                     }
-                    .offset(y: -6 * lift)
+                    .frame(width: r * 2 + 18, height: r * 2 + 18)
+                    .rotationEffect(.degrees(loops ? (e / 40).truncatingRemainder(dividingBy: 1) * 360 : 20))
+                    .offset(x: c.x - r - 9, y: c.y - r - 9)
+                    GlobeBall(proj: proj, styleRaw: styleRaw).equatable()
+                        .frame(width: Self.size.width, height: Self.size.height)
+                        .scaleEffect(shown || reduce ? 1 : 0.6).rotationEffect(.degrees(shown || reduce ? 0 : -25)).opacity(shown || reduce ? 1 : 0)
+                        .animation(.spring(response: 0.8, dampingFraction: 0.7).delay(0.1), value: shown)
+                    if flag, let pt = proj.point(focus.longitude, focus.latitude) {
+                        if loops { RippleRings(color: GS.Palette.floodlight, size: 24).frame(width: 24, height: 24).offset(x: pt.x - 12, y: pt.y - 12) }
+                        // FlagPin's foot is at (2, 46) in its 44 × 52 frame; scaled 0.78 from the bottom-left that is (1.6, 47.3)
+                        FlagPin(plantID: planted ? 1 : 0, flutter: loops)
+                            .scaleEffect(0.78, anchor: .bottomLeading)
+                            .opacity(planted || reduce ? 1 : 0)
+                            .offset(x: pt.x - 1.6, y: pt.y - 47.3)
+                    }
                 }
+                .offset(y: -6 * lift)
             }
+            .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
         }
+        .frame(width: Self.size.width, height: Self.size.height)
         .task {
             try? await Task.sleep(for: .milliseconds(reduce ? 0 : 800))
             planted = true
