@@ -42,7 +42,7 @@ final class LocalGameAPI: GameAPI {
 
     /// The answer's longitude moved by a fixed −30°…30° that depends only on the place, so the map opens on the
     /// right part of the world but the answer is not in the middle (and is the same every time for that clue).
-    static func hintLongitude(for p: Place) -> Double {
+    nonisolated static func hintLongitude(for p: Place) -> Double {
         var h: UInt64 = 1469598103934665603                       // FNV-1a over the id: stable across launches
         for b in p.id.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
         let offset = Double(h % 6001) / 100 - 30                   // −30.00…30.00
