@@ -14,7 +14,7 @@ enum AppleSignIn {
     @MainActor
     static func handle(_ result: Result<ASAuthorization, Error>, app: AppState) -> Bool {
         guard case .success(let auth) = result, let credential = auth.credential as? ASAuthorizationAppleIDCredential else { return false }
-        app.signedInWithApple(userID: credential.user, email: credential.email)
+        app.signedInWithApple(userID: credential.user, email: credential.email, givenName: credential.fullName?.givenName)
         return true
     }
 }
@@ -61,7 +61,7 @@ struct LoginView: View {
             Text("login.body").font(.system(size: 15.5)).foregroundStyle(GS.Palette.mute)
                 .riseIn(0.95, duration: 0.45)
             VStack(spacing: 10) {
-                SignInWithAppleButton(.signIn) { $0.requestedScopes = [.email] } onCompletion: { result in
+                SignInWithAppleButton(.signIn) { $0.requestedScopes = [.fullName, .email] } onCompletion: { result in
                     if AppleSignIn.handle(result, app: app) { done() } else { failed = true }
                 }
                 .signInWithAppleButtonStyle(.black).frame(height: 56).clipShape(Capsule())

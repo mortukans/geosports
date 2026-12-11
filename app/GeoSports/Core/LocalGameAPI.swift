@@ -40,6 +40,18 @@ final class LocalGameAPI: GameAPI {
         return places(for: context).map { p in saved[p.id].map { Self.result(place: p, record: $0) } }
     }
 
+    /// The answer's longitude moved by a fixed −30°…30° that depends only on the place, so the map opens on the
+    /// right part of the world but the answer is not in the middle (and is the same every time for that clue).
+    static func hintLongitude(for p: Place) -> Double {
+        var h: UInt64 = 1469598103934665603                       // FNV-1a over the id: stable across launches
+        for b in p.id.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+        let offset = Double(h % 6001) / 100 - 30                   // −30.00…30.00
+        var lon = p.lon + offset
+        if lon > 180 { lon -= 360 }
+        if lon < -180 { lon += 360 }
+        return lon
+    }
+
     static func result(place p: Place, record g: GuessRecord) -> GuessResult {
         GuessResult(placeID: p.id, sport: p.sport, guess: Coordinate(lat: g.lat, lon: g.lon), shownKm: g.km, score: g.score,
                     answer: Coordinate(lat: p.lat, lon: p.lon), answerName: p.answer, place: p.place, venue: p.venue, year: p.year,
@@ -62,7 +74,7 @@ final class LocalGameAPI: GameAPI {
     func getRound(_ context: RoundContext) async throws -> RoundData {
         let list = places(for: context)
         guard !list.isEmpty else { throw GameError.notFound }
-        let clues = list.enumerated().map { Clue(id: $1.id, index: $0, sport: $1.sport, text: $1.clue) }
+        let clues = list.enumerated().map { Clue(id: $1.id, index: $0, sport: $1.sport, text: $1.clue, hintLon: Self.hintLongitude(for: $1)) }
         return RoundData(title: title(for: context), clues: clues, results: results(for: context))
     }
 

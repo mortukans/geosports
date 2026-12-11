@@ -200,6 +200,7 @@
 
 /* Me */
 "me.guest" = "Guest";
+"me.player" = "Player";
 "me.since" = "Playing since %@ · %lld Matchdays";
 "me.stat.run" = "Day run";
 "me.stat.best" = "Best run";

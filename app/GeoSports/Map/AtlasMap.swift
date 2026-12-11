@@ -45,6 +45,17 @@ struct MapCamera: Equatable {
         // the world's vertical middle (y ≈ 0.05, between the Arctic and Antarctic coasts) drawn at midY
         return MapCamera(center: CGPoint(x: 0.17, y: 0.05 - (size.height / 2 - midY) / s), scale: s, wraps: true)
     }
+    /// The opening view of a clue: the inhabited latitudes (58°S…80°N) fill the height between the clue card (`top`)
+    /// and the hint (`bottom`), centred on the hint longitude. About a third of the world shows, so the player sees
+    /// where to look and still has to find the place.
+    static func clueRegion(lon: Double, size: CGSize, top: CGFloat, bottom: CGFloat) -> MapCamera {
+        let north = EqualEarth.project(CLLocationCoordinate2D(latitude: 80, longitude: 0)).y
+        let south = EqualEarth.project(CLLocationCoordinate2D(latitude: -58, longitude: 0)).y
+        let s = max(size.width / worldWidth, (bottom - top) / (north - south))
+        let x = EqualEarth.project(CLLocationCoordinate2D(latitude: 20, longitude: lon)).x
+        let midY = (top + bottom) / 2
+        return MapCamera(center: CGPoint(x: x, y: (north + south) / 2 - (size.height / 2 - midY) / s), scale: s, wraps: true)
+    }
     /// The whole world in one view (Me, small previews).
     static func wholeWorld(width: CGFloat) -> MapCamera { MapCamera(center: CGPoint(x: 0.1, y: 0.12), scale: max(20, width / 5.5)) }
 

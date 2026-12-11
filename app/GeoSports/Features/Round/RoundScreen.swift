@@ -11,6 +11,10 @@ struct RoundScreen: View {
     @State private var confirmLeave = false
     /// Markers of the reveal appear once the camera has landed.
     @State private var revealShown = false
+    @State private var revealShownOnce = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Bottom edge of the clue card on screen (measured), so the map can start right under it.
+    @State private var cardBottom: CGFloat = 0
     /// Bumped when a lock-in fails: the button shakes.
     @State private var failTick = 0
 
@@ -98,9 +102,23 @@ struct RoundScreen: View {
         switch model.camera {
         case .world:
             revealShown = false
-            let home = MapCamera.wholeWorld(size: size, top: 54 + 200, bottom: size.height - 110)
-            model.map.minScale = home.scale
-            model.map.fly(to: home, duration: model.current == 0 && model.finished.isEmpty ? 0 : 1.1)
+            // the map's top edge just under the clue card, its bottom just above the hint
+            let top = (cardBottom > 0 ? cardBottom : 54 + 200) + 8, bottom = size.height - 104
+            let world = MapCamera.wholeWorld(size: size, top: top, bottom: bottom)
+            model.map.minScale = world.scale
+            guard let lon = model.clue?.hintLon else { model.map.fly(to: world, duration: 0); break }
+            let region = MapCamera.clueRegion(lon: lon, size: size, top: top, bottom: bottom)
+            if !revealShownOnce {
+                // the first clue on this screen: show the whole world, then glide into the region (the hint, as a motion)
+                model.map.fly(to: world, duration: 0)
+                let tick = model.cameraTick
+                DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 0 : 0.45)) {
+                    guard model.cameraTick == tick, model.phase == .aiming else { return }
+                    model.map.fly(to: region, duration: reduceMotion ? 0 : 1.25)
+                }
+            } else {
+                model.map.fly(to: region, duration: reduceMotion ? 0 : 1.1)    // reveal → next clue's region
+            }
         case .fit(let a, let b):
             revealShown = false
             // between the clue card (with room for the flag's pole above) and the result sheet
@@ -109,6 +127,7 @@ struct RoundScreen: View {
             var target = MapCamera.fit(a.coordinate, b.coordinate, in: rect, viewSize: size, wraps: true)
             target.scale = max(target.scale, model.map.minScale)
             model.map.fly(to: target)
+            revealShownOnce = true
             Task {
                 try? await Task.sleep(for: .milliseconds(1150))
                 revealShown = true
@@ -218,6 +237,7 @@ struct RoundScreen: View {
         .accessibilityElement(children: .combine)
         .accessibilitySortPriority(10)
         .accessibilityIdentifier("round.clue")
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { cardBottom = $0 }
         .id(clue.id)
     }
 
