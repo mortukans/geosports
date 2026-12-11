@@ -1,0 +1,617 @@
+# Batch 5: North America
+lambeau-field | Other | 3 | 10 | Green Bay | Wisconsin, USA | Lambeau Field, Green Bay | 1957 | Lambeau Field
+C: The Packers, an NFL team owned by its fans, play at Lambeau Field in this small Midwest city.
+T: The Lambeau Leap
+S: Lambeau Field opened in 1957 and is the oldest continuously operating stadium in the NFL. The Green Bay Packers are the only community-owned team in the league. Players celebrate touchdowns by jumping into the crowd, a move known as the Lambeau Leap.
+V: 1957; oldest; Lambeau Leap
+
+daytona-1959 | Motorsport | 2 | 15 | Daytona Beach | Florida, USA | Daytona International Speedway | 1959 | Daytona International Speedway
+C: Stock cars raced on the hard sand of this beach before its 'Great American Race' moved to a superspeedway in 1959.
+T: From the beach to the banking
+S: Before the speedway opened, cars raced on a course that used the hard-packed sand of the beach and a stretch of road. Bill France Sr. built Daytona International Speedway, which opened in 1959 with high-banked turns. Its biggest race, the Daytona 500, opens the NASCAR season every February.
+V: 1959; Bill France; Daytona 500; beach
+
+churchill-downs-1875 | Other | 2 | 10 | Louisville | Kentucky, USA | Churchill Downs, Louisville | 1875 | Kentucky Derby | Churchill Downs
+C: 'The most exciting two minutes in sports' have been run at Churchill Downs in this river city since 1875.
+T: Roses for the winner
+S: The Kentucky Derby was first run on 17 May 1875 and is held on the first Saturday in May. It is the first leg of horse racing's Triple Crown, and the winner is draped in a blanket of roses, which is why it is called the Run for the Roses. Mint juleps are the traditional drink.
+V: 1875; first Saturday in May; Triple Crown; Run for the Roses; mint julep
+
+pebble-beach | Golf | 2 | 10 | Pebble Beach | California, USA | Pebble Beach Golf Links | 1919 | Pebble Beach Golf Links
+C: Clifftop holes above the Pacific make this links, opened in 1919 on the Monterey Peninsula, world famous.
+T: Clifftop golf
+S: Pebble Beach Golf Links opened in 1919 along the rocky coastline of Carmel Bay. It has hosted the U.S. Open six times, more than once with famous winners such as Jack Nicklaus in 1972 and Tiger Woods, who won by 15 strokes in 2000. It is one of the best-known public golf courses in the world.
+V: 1919; Carmel Bay; Nicklaus; 15 strokes; 2000
+
+pinehurst-no2 | Golf | 4 | 15 | Pinehurst | North Carolina, USA | Pinehurst Resort, Course No. 2 | 1907 | Pinehurst Resort
+C: Donald Ross's famous No. 2 course, with its domed greens, is the heart of this golf resort village.
+T: Upturned saucers
+S: Course No. 2 was designed by Scottish architect Donald Ross and opened in 1907. Its raised, domed greens, often compared to upturned saucers, make it one of the hardest courses in the world on which to chip. It has hosted the U.S. Open several times, including 1999, when Payne Stewart won.
+V: Donald Ross; 1907; Payne Stewart; 1999
+
+wrigley-1914 | Baseball | 2 | 10 | Chicago | Illinois, USA | Wrigley Field, Chicago | 1914 | Wrigley Field
+C: Ivy covers the outfield walls of this city's Wrigley Field, home of the Cubs since 1916.
+T: Ivy on the walls
+S: Wrigley Field opened in 1914 and is the second-oldest ballpark in the major leagues, after Fenway Park. Ivy was planted on its brick outfield walls in 1937. It was the last major league park to install lights, in 1988, and in 2016 the Cubs won their first World Series since 1908.
+V: 1914; second-oldest; 1937; 1988; 2016; 1908
+
+kobe-81 | Basketball | 2 | 10 | Los Angeles | California, USA | Crypto.com Arena, Los Angeles | 2006 | Kobe Bryant's 81-point game | Crypto.com Arena
+C: Kobe Bryant scored 81 points against the Toronto Raptors in 2006 at this city's downtown arena.
+T: Eighty-one
+S: On 22 January 2006 Kobe Bryant scored 81 points for the Lakers against the Toronto Raptors, the second-highest total in an NBA game after Wilt Chamberlain's 100. The Lakers had been trailing by 18 points before Bryant took over. He made 28 of 46 field goals.
+V: 22 January 2006; 81; Raptors; 100; 18 points; 28
+
+las-vegas-2023 | Formula 1 | 2 | 10 | Las Vegas | Nevada, USA | Las Vegas Strip Circuit | 2023 | Las Vegas Strip Circuit
+C: Formula 1 cars race at night past casinos on the famous Strip in this desert city, since 2023.
+T: Racing down the Strip
+S: The Las Vegas Strip Circuit uses public roads, including a long stretch of the famous Strip, and is about 6.2 kilometres long. The first race was held on a Saturday night in November 2023 and won by Max Verstappen. Formula 1 itself bought land near the track to build the pit building.
+V: 2023; Verstappen; 6.2
+
+hagler-hearns-1985 | Boxing | 2 | 10 | Las Vegas | Nevada, USA | Caesars Palace, Las Vegas | 1985 | Marvin Hagler vs. Thomas Hearns | Caesars Palace
+C: Marvin Hagler and Thomas Hearns fought three wild rounds, 'The War', in a casino car park here in 1985.
+T: Eight minutes of war
+S: Marvin Hagler and Thomas Hearns met on 15 April 1985 in an outdoor arena built at Caesars Palace. The fight lasted just over eight minutes, but both men threw punches non-stop from the first bell. Hagler, bleeding from a cut, knocked Hearns out in the third round to keep his middleweight titles.
+V: 15 April 1985; Caesars Palace; third round; middleweight
+
+-kronk-detroit | Boxing | 4 | 15 | Detroit | Michigan, USA | Kronk Gym, Detroit | 1985 | Kronk Gym | Detroit
+C: Coach Emanuel Steward turned the basement Kronk Gym in this Motor City into a champion factory.
+T: Red and gold trunks
+S: x
+V: Emanuel Steward
+
+wilt-100-hershey | Basketball | 4 | 10 | Hershey | Pennsylvania, USA | Hersheypark Arena, Hershey | 1962 | Wilt Chamberlain's 100-point game | Hersheypark Arena
+C: Wilt Chamberlain scored 100 points in an NBA game in 1962 in this small chocolate-making town.
+T: One hundred points, no video
+S: On 2 March 1962 Wilt Chamberlain scored 100 points for the Philadelphia Warriors against the New York Knicks, an NBA record that still stands. Only 4,124 fans were in the arena, the game was not televised and no film of it exists. A famous photo shows him holding a sheet of paper with 100 written on it.
+V: 2 March 1962; 100 points; Knicks; 4,124; televised
+
+williamsport-llws | Baseball | 3 | 15 | Williamsport | Pennsylvania, USA | Howard J. Lamade Stadium, South Williamsport | 1947 | Little League World Series
+C: The Little League World Series for 12-year-olds has been played every August in this town since 1947.
+T: Twelve-year-olds on television
+S: The Little League World Series was first held in 1947, and the games are now shown on national television in the United States. Teams from around the world compete each August at Howard J. Lamade Stadium, where fans watch for free and slide down the hill on cardboard boxes.
+V: 1947; Howard J. Lamade Stadium; free; cardboard
+
+atlanta-1996 | Olympics | 2 | 10 | Atlanta | Georgia, USA | Centennial Olympic Stadium, Atlanta | 1996 | 1996 Summer Olympics | Centennial Olympic Stadium
+C: Muhammad Ali, his hands trembling, lit the cauldron for the 1996 Centennial Olympics in this city.
+T: The Centennial Games
+S: The 1996 Olympics marked 100 years of the modern Games, and Muhammad Ali lit the cauldron at the opening ceremony. Michael Johnson won the 200 and 400 metres, setting a world record of 19.32 seconds in the 200. After the Games the Olympic stadium was turned into a baseball park for the Atlanta Braves.
+V: 1996; Muhammad Ali; 19.32; Braves
+
+salt-lake-2002 | Winter sports | 2 | 10 | Salt Lake City | Utah, USA | Salt Lake City, Utah | 2002 | 2002 Winter Olympics | Salt Lake City
+C: Australian Steven Bradbury won speed skating gold when everyone ahead of him crashed at the 2002 Games here.
+T: Last man standing
+S: x
+V: Bradbury
+
+bonneville-salt-flats | Motorsport | 3 | 30 | Bonneville Salt Flats | Utah, USA | Bonneville Speedway | 1914 | Bonneville Salt Flats
+C: Land speed records have been set on the dead-flat, white crust of these Utah salt flats since 1914.
+T: Speed on salt
+S: x
+V: 1914
+
+banzai-pipeline | Other | 2 | 15 | Banzai Pipeline | Hawaii, USA | Ehukai Beach Park, North Shore, Oahu | 1961 | Banzai Pipeline
+C: Surfing's most famous reef break, 'Pipeline', curls over a shallow reef on this island's North Shore.
+T: Named after a pipeline
+S: x
+V: North Shore
+
+kona-ironman | Other | 3 | 20 | Kailua-Kona | Hawaii, USA | Kailua-Kona, Big Island | 1978 | Ironman World Championship | Kailua-Kona, Hawaii
+C: The Ironman World Championship, born from a 1978 bet, is held in this town on the Big Island.
+T: Settling a bar argument
+S: x
+V: 1978
+
+iditarod-nome | Other | 3 | 20 | Nome | Alaska, USA | Front Street, Nome | 1973 | Iditarod Trail Sled Dog Race | Nome, Alaska
+C: Mushers and their dog teams race about 1,600 km from Anchorage to finish in this old gold-rush town.
+T: x
+S: x
+V: 1973
+
+sawgrass-17 | Golf | 3 | 15 | Ponte Vedra Beach | Florida, USA | TPC Sawgrass, Ponte Vedra Beach | 1980 | TPC Sawgrass
+C: The island-green 17th hole at the Players Championship course swallows golf balls in this Florida town.
+T: x
+S: x
+V: 17th
+
+indian-wells | Tennis | 3 | 15 | Indian Wells | California, USA | Indian Wells Tennis Garden | 2000 | Indian Wells Tennis Garden
+C: Often called tennis's 'fifth Grand Slam', a giant spring tournament is played in this desert city.
+T: x
+S: x
+V: Indian Wells
+
+newport-casino-1881 | Tennis | 3 | 10 | Newport | Rhode Island, USA | Newport Casino | 1881 | Newport Casino
+C: The first US national tennis championships were played in 1881 at the Casino in this seaside resort.
+T: x
+S: x
+V: 1881
+
+phelps-baltimore | Swimming | 3 | 15 | Baltimore | Maryland, USA | Meadowbrook Aquatic Center, Baltimore | 2008 | Michael Phelps | Baltimore
+C: Michael Phelps, winner of 23 Olympic golds, grew up swimming at a club in this port city on Chesapeake Bay.
+T: x
+S: x
+V: 23
+
+swimming-hall-of-fame | Swimming | 4 | 10 | Fort Lauderdale | Florida, USA | International Swimming Hall of Fame | 1965 | International Swimming Hall of Fame | Fort Lauderdale
+C: The International Swimming Hall of Fame stands beside the beach in this Florida city.
+T: x
+S: x
+V: 1965
+
+-field-of-dreams | Baseball | 3 | 15 | Dyersville | Iowa, USA | Field of Dreams movie site | 1989 | Field of Dreams (movie site)
+C: The baseball diamond built in a cornfield for the 1989 film 'Field of Dreams' is in this small town.
+T: x
+S: x
+V: 1989
+
+-louisville-slugger | Baseball | 3 | 10 | Louisville | Kentucky, USA | Louisville Slugger Museum & Factory | 1884 | Louisville Slugger
+C: Baseball's most famous wooden bat, the Slugger, has been made in this river city since 1884.
+T: x
+S: x
+V: 1884
+
+penn-relays | Athletics | 3 | 10 | Philadelphia | Pennsylvania, USA | Franklin Field, Philadelphia | 1895 | Penn Relays | Franklin Field
+C: The oldest and largest track meet in the US, the Penn Relays, has been run here since 1895.
+T: x
+S: x
+V: 1895
+
+calgary-stampede | Other | 2 | 10 | Calgary | Alberta, Canada | Stampede Park, Calgary | 1912 | Calgary Stampede | Stampede Park
+C: Cowboys ride bucking broncos at 'The Greatest Outdoor Show on Earth' every July in this city.
+T: x
+S: x
+V: 1912
+
+gretzky-edmonton | Ice hockey | 3 | 10 | Edmonton | Alberta, Canada | Rogers Place, Edmonton | 1988 | Wayne Gretzky | Edmonton
+C: Wayne Gretzky won four Stanley Cups with the Oilers in this city before 'The Trade' of 1988.
+T: x
+S: x
+V: 1988
+
+hockey-hall-of-fame | Ice hockey | 2 | 10 | Toronto | Ontario, Canada | Hockey Hall of Fame, Toronto | 1943 | Hockey Hall of Fame | Hockey Hall of Fame
+C: The Stanley Cup lives at the Hockey Hall of Fame, in an old bank building in this city.
+T: x
+S: x
+V: bank
+
+nadia-montreal-1976 | Olympics | 2 | 10 | Montreal | Quebec, Canada | Montreal Forum | 1976 | Nadia Comăneci | Montreal Forum
+C: Nadia Comăneci scored gymnastics' first perfect 10 at the 1976 Olympics in this city.
+T: x
+S: x
+V: 1976; 1.00
+
+villeneuve-circuit | Formula 1 | 2 | 10 | Montreal | Quebec, Canada | Circuit Gilles Villeneuve | 1978 | Circuit Gilles Villeneuve
+C: The final chicane's 'Wall of Champions' sits on an island circuit in this city's St. Lawrence River.
+T: x
+S: x
+V: Wall of Champions
+
+golden-goal-2010 | Ice hockey | 2 | 10 | Vancouver | British Columbia, Canada | Rogers Arena, Vancouver | 2010 | Ice hockey at the 2010 Winter Olympics – Men's tournament | Rogers Arena
+C: Sidney Crosby's 'Golden Goal' in overtime won the 2010 Olympic hockey final in this city.
+T: x
+S: x
+V: Crosby
+
+whistler-2010 | Winter sports | 3 | 15 | Whistler | British Columbia, Canada | Whistler Blackcomb | 2010 | Whistler Blackcomb
+C: The alpine skiing races of the 2010 Winter Olympics were held at this mountain resort north of Vancouver.
+T: x
+S: x
+V: 2010
+
+-crosby-cole-harbour | Ice hockey | 4 | 15 | Cole Harbour | Nova Scotia, Canada | Cole Harbour | 1987 | Sidney Crosby | Cole Harbour, Nova Scotia
+C: Sidney Crosby learned to play hockey by shooting pucks into the family dryer in this town near Halifax.
+T: x
+S: x
+V: dryer
+
+-naismith-almonte | Basketball | 4 | 15 | Almonte | Ontario, Canada | Almonte | 1861 | James Naismith | Almonte, Ontario
+C: James Naismith, who invented basketball, was born in 1861 near this small town in Ontario.
+T: x
+S: x
+V: 1861
+
+blue-jays-1992 | Baseball | 2 | 10 | Toronto | Ontario, Canada | Rogers Centre, Toronto | 1992 | Toronto Blue Jays | Rogers Centre
+C: The first World Series won by a team from outside the US came here in 1992.
+T: x
+S: x
+V: 1992
+
+azteca-1986 | Football | 2 | 10 | Mexico City | Mexico | Estadio Azteca, Mexico City | 1986 | Argentina v England (1986 FIFA World Cup) | Estadio Azteca
+C: Diego Maradona scored the 'Hand of God' and the 'Goal of the Century' within four minutes here in 1986.
+T: x
+S: x
+V: 1986
+
+la-quebrada | Other | 2 | 10 | Acapulco | Mexico | La Quebrada, Acapulco | 1934 | La Quebrada Cliff Divers | Acapulco
+C: Divers have leapt from the cliffs of La Quebrada into a narrow ocean inlet in this resort since 1934.
+T: x
+S: x
+V: 1934
+
+chavez-culiacan | Boxing | 4 | 15 | Culiacán | Mexico | Culiacán, Sinaloa | 1993 | Julio César Chávez | Culiacán
+C: Julio César Chávez, unbeaten in his first 89 pro fights, grew up in this city in Sinaloa.
+T: x
+S: x
+V: 89
+
+baja-1000 | Motorsport | 3 | 20 | Ensenada | Mexico | Ensenada, Baja California | 1967 | Baja 1000 | Ensenada, Baja California
+C: The Baja 1000 off-road race across the desert peninsula often starts in this Pacific port.
+T: x
+S: x
+V: 1967
+
+bolt-trelawny | Athletics | 4 | 25 | Sherwood Content | Jamaica | Sherwood Content, Trelawny | 1986 | Usain Bolt | Trelawny Parish
+C: Usain Bolt grew up playing cricket and football in this village in the parish of Trelawny.
+T: x
+S: x
+V: Sherwood Content
+
+sabina-park | Cricket | 3 | 10 | Kingston | Jamaica | Sabina Park, Kingston | 1930 | Sabina Park
+C: The Blue Mountains rise behind Sabina Park, the Test ground in this Caribbean capital.
+T: x
+S: x
+V: 1930
+
+queens-park-oval | Cricket | 3 | 10 | Port of Spain | Trinidad and Tobago | Queen's Park Oval, Port of Spain | 1930 | Queen's Park Oval
+C: Queen's Park Oval, one of the biggest cricket grounds in the Caribbean, is in this capital city.
+T: x
+S: x
+V: 1930
+
+havana-latinoamericano | Baseball | 2 | 10 | Havana | Cuba | Estadio Latinoamericano, Havana | 1946 | Estadio Latinoamericano
+C: Baseball fans fill the Estadio Latinoamericano, home of the Industriales, in this capital city.
+T: x
+S: x
+V: 1946
+
+-san-pedro-shortstops | Baseball | 4 | 15 | San Pedro de Macorís | Dominican Republic | San Pedro de Macorís | 1980 | San Pedro de Macorís
+C: This sugar-cane town has produced so many major league players it is called the 'cradle of shortstops'.
+T: x
+S: x
+V: shortstop
+
+clemente-carolina | Baseball | 4 | 15 | Carolina | Puerto Rico | Carolina, Puerto Rico | 1972 | Roberto Clemente | Carolina, Puerto Rico
+C: Roberto Clemente, who reached 3,000 hits in 1972, was born in this town next to San Juan.
+T: x
+S: x
+V: 3,000
+
+duran-panama | Boxing | 3 | 10 | Panama City | Panama | El Chorrillo, Panama City | 1980 | Roberto Durán | Panama City
+C: Roberto Durán, 'Hands of Stone', grew up in the El Chorrillo district of this capital city.
+T: x
+S: x
+V: Hands of Stone
+
+rivera-puerto-caimito | Baseball | 5 | 15 | Puerto Caimito | Panama | Puerto Caimito, La Chorrera | 2019 | Mariano Rivera | Puerto Caimito
+C: Mariano Rivera, the only player voted unanimously into baseball's Hall of Fame, grew up in this fishing village.
+T: x
+S: x
+V: unanimous
+
+# ---- filled after reading the articles
+daytona-1959 | Motorsport | 2 | 15 | Daytona Beach | Florida, USA | Daytona International Speedway | 1959 | Daytona International Speedway
+C: Stock cars once raced on this town's hard sand, before its 'Great American Race' moved to a speedway in 1959.
+T: From the beach to the banking
+S: Before the speedway opened, cars raced on a course that used the hard-packed sand of the beach and a stretch of road. Bill France Sr. built Daytona International Speedway, which opened in 1959 with high-banked turns. Its biggest race, the Daytona 500, opens the NASCAR season every February.
+V: 1959; Bill France; Daytona 500; beach
+
+kobe-81 | Basketball | 2 | 10 | Los Angeles | California, USA | Crypto.com Arena, Los Angeles | 2006 | Kobe Bryant's 81-point game | Crypto.com Arena
+C: Kobe Bryant scored 81 points against the Toronto Raptors in 2006 at this city's downtown arena.
+T: Fifty-five in the second half
+S: On 22 January 2006 Kobe Bryant scored 81 points as the Lakers beat the Toronto Raptors 122–104. The Lakers trailed 63–49 at half-time, but Bryant scored 55 points after the break. In 42 minutes he made 28 of his 46 shots from the field, including 7 of 13 three-pointers.
+V: January 22, 2006; 122–104; 63–49; 55 points in the second half; 42 minutes; 28-of-46; 7-of-13
+
+hagler-hearns-1985 | Boxing | 2 | 10 | Las Vegas | Nevada, USA | Caesars Palace, Las Vegas | 1985 | Marvin Hagler vs. Thomas Hearns | Caesars Palace
+C: Marvin Hagler and Thomas Hearns fought 'The War', three wild rounds at Caesars Palace in this city, in 1985.
+T: Three rounds of war
+S: Marvin Hagler and Thomas Hearns met on 15 April 1985 for the undisputed middleweight championship. The fight lasted less than three rounds, but it is often called the three greatest rounds in boxing history. Hagler had held the undisputed middleweight title since 1980 and kept it.
+V: April 15, 1985; undisputed middleweight; three greatest rounds; 1980
+
+kronk-detroit | Boxing | 3 | 15 | Detroit | Michigan, USA | Kronk Gym, Detroit | 1921 | Kronk Gym | Detroit
+C: Trainer Emanuel Steward made champions in the basement Kronk Gym in this Motor City.
+T: A basement full of champions
+S: The Kronk Gym opened in 1921 in the basement of the city's oldest recreation centre and was named after city councilman John Kronk. Under trainer Emanuel Steward it produced champions such as Thomas Hearns in the late 1970s and 1980s. The original site closed in 2006 and the gym reopened in 2015.
+V: 1921; basement; John Kronk; Emanuel Steward; Thomas Hearns; 2006; 2015
+
+wilt-100-hershey | Basketball | 4 | 10 | Hershey | Pennsylvania, USA | Hersheypark Arena, Hershey | 1962 | Wilt Chamberlain's 100-point game | Hersheypark Arena
+C: Wilt Chamberlain scored 100 points in an NBA game in 1962 in this small chocolate-making town.
+T: A hundred on a rainy Friday
+S: On 2 March 1962 Wilt Chamberlain scored 100 points for the Philadelphia Warriors in a 169–147 win over the New York Knicks. It was a cold, rainy Friday night, and only 4,124 spectators paid to watch, many of them there to see an exhibition game between players of the Philadelphia Eagles before the main event.
+V: March 2, 1962; 169–147; Knicks; 4,124; Friday; Eagles
+
+williamsport-llws | Baseball | 3 | 15 | Williamsport | Pennsylvania, USA | Howard J. Lamade Stadium, South Williamsport | 1947 | Little League World Series
+C: The Little League World Series for 12-year-olds has been played every August in this town since 1947.
+T: Free for everyone
+S: The Little League World Series was first held in 1947, and the games are now broadcast on national television in the United States. Teams from around the world compete each August at Howard J. Lamade Stadium and Volunteer Stadium, and admission to every game is free.
+V: 1947; Howard J. Lamade Stadium; Volunteer Stadium; free
+
+salt-lake-2002 | Winter sports | 2 | 10 | Salt Lake City | Utah, USA | Salt Lake City | 2002 | 2002 Winter Olympics | Salt Lake City
+C: An Australian won speed skating gold when every rival ahead of him crashed at the 2002 Winter Games here.
+T: Last man standing
+S: The 2002 Winter Olympics were held from 8 to 24 February in and around the city, chosen as host in June 1995. In the short-track 1000 metres, Steven Bradbury of Australia, who had been trailing the field, glided past as the leaders crashed on the final bend. He became the first winter gold medallist from the Southern Hemisphere.
+V: February 8 to 24, 2002; June 1995; Bradbury; Southern
+
+bonneville-salt-flats | Motorsport | 3 | 30 | Bonneville Salt Flats | Utah, USA | Bonneville Speedway | 1914 | Bonneville Salt Flats
+C: Drivers chase land speed records on the dead-flat white crust of these salt flats in the American West.
+T: Left by an ancient lake
+S: x
+V: Pleistocene
+
+banzai-pipeline | Other | 2 | 15 | Banzai Pipeline | Hawaii, USA | Ehukai Beach Park, North Shore, Oahu | 1961 | Banzai Pipeline
+C: Surfing's most famous reef break curls over a shallow, sharp reef off Ehukai Beach on Oahu's North Shore.
+T: x
+S: x
+V: Ehukai
+
+kona-ironman | Other | 3 | 20 | Kailua-Kona | Hawaii, USA | Kailua-Kona, Big Island | 1978 | Ironman World Championship | Kailua-Kona, Hawaii
+C: The Ironman World Championship triathlon, first held in 1978, made its name in this town on the Big Island.
+T: x
+S: x
+V: 1978
+
+iditarod-nome | Other | 3 | 20 | Nome | Alaska, USA | Front Street, Nome | 1973 | Iditarod Trail Sled Dog Race | Nome, Alaska
+C: Mushers and their dog teams race from Anchorage every March to finish in this old gold-rush town.
+T: Twelve to sixteen dogs
+S: The Iditarod began in 1973 as a test of the best sled dog mushers and teams. Each musher starts with a team of between 12 and 16 dogs, and at least 5 must still be pulling at the finish line. The race from Anchorage is held in early March and takes between 8 and 15 days or more.
+V: 1973; 12 and 16 dogs; at least 5; early March; 8–15 days
+
+sawgrass-17 | Golf | 3 | 15 | Ponte Vedra Beach | Florida, USA | TPC Sawgrass, Ponte Vedra Beach | 1980 | TPC at Sawgrass
+C: The Players Championship, with its famous island-green 17th hole, is played in this resort near Jacksonville.
+T: x
+S: x
+V: 1980
+
+indian-wells | Tennis | 3 | 15 | Indian Wells | California, USA | Indian Wells Tennis Garden | 2000 | Indian Wells Tennis Garden
+C: A huge spring tournament, sometimes called tennis's 'fifth Grand Slam', is played in this desert city.
+T: x
+S: x
+V: 16,100
+
+newport-casino-1881 | Tennis | 3 | 10 | Newport | Rhode Island, USA | Newport Casino | 1881 | Newport Casino
+C: The International Tennis Hall of Fame is in the 1881 Casino of this seaside resort of mansions.
+T: x
+S: x
+V: 1881
+
+phelps-baltimore | Swimming | 3 | 15 | Baltimore | Maryland, USA | Meadowbrook Aquatic Center, Baltimore | 2008 | Michael Phelps | Baltimore
+C: Michael Phelps, winner of 23 Olympic golds, grew up swimming in this port city on Chesapeake Bay.
+T: x
+S: x
+V: 23
+
+swimming-hall-of-fame | Swimming | 4 | 10 | Fort Lauderdale | Florida, USA | International Swimming Hall of Fame | 1965 | International Swimming Hall of Fame | Fort Lauderdale, Florida
+C: The International Swimming Hall of Fame and Museum stands by the beach in this city of canals.
+T: x
+S: x
+V: Hall of Fame Drive
+
+-field-of-dreams | Baseball | 3 | 15 | Dyersville | Iowa, USA | x | 1989 | x
+
+-louisville-slugger | Baseball | 3 | 10 | Louisville | Kentucky, USA | x | 1884 | x
+
+penn-relays | Athletics | 3 | 10 | Philadelphia | Pennsylvania, USA | Franklin Field, Philadelphia | 1895 | Penn Relays | Franklin Field
+C: The oldest and largest track meet in the US, the Penn Relays, has been run at Franklin Field here since 1895.
+T: More runners than anywhere
+S: The Penn Relay Carnival has been hosted every year since 21 April 1895 by the University of Pennsylvania. More athletes run at the Penn Relays than at any other track and field meet in the world, with more than 15,000 taking part. In 2012 there were 116 events.
+V: April 21, 1895; University of Pennsylvania; more athletes run; 15,000; 116 events
+
+calgary-stampede | Other | 2 | 10 | Calgary | Alberta, Canada | Stampede Park, Calgary | 1912 | Calgary Stampede | Stampede Park
+C: 'The Greatest Outdoor Show on Earth', a ten-day rodeo and chuckwagon festival, is held here every July.
+T: One million visitors
+S: The Calgary Stampede is held over ten days every July and bills itself as the Greatest Outdoor Show on Earth. It attracts more than one million visitors a year and features one of the world's largest rodeos, a parade, chuckwagon racing and agricultural competitions. It grew from an exhibition first held in 1886.
+V: ten-day; July; one million; chuckwagon; 1886
+
+gretzky-edmonton | Ice hockey | 3 | 10 | Edmonton | Alberta, Canada | Rogers Place, Edmonton | 1988 | Wayne Gretzky | Edmonton
+C: Wayne Gretzky won four Stanley Cups with the Oilers in this city before he was traded in 1988.
+T: The Great One leaves town
+S: Wayne Gretzky, nicknamed the Great One, played for the Oilers from 1979 to 1988, set many scoring records and led them to four Stanley Cup championships. He was then traded to the Los Angeles Kings, where he played eight seasons and helped popularise hockey in the United States. He played 20 NHL seasons in all.
+V: the Great One; 1979–1988; four Stanley Cup; Los Angeles Kings; eight seasons; 20 seasons
+
+hockey-hall-of-fame | Ice hockey | 2 | 10 | Toronto | Ontario, Canada | Hockey Hall of Fame, Toronto | 1943 | Hockey Hall of Fame
+C: The original Stanley Cup bowl and NHL trophies are on show at the Hockey Hall of Fame in this city.
+T: Founded in Kingston
+S: The Hockey Hall of Fame was established in 1943 in Kingston, Ontario, under the leadership of James T. Sutherland, before it moved here. It holds exhibits about players, teams and records, as well as NHL trophies including the Stanley Cup. Since 1993 it has been housed partly in an old Bank of Montreal building.
+V: 1943; Kingston; James T. Sutherland; Stanley Cup; Bank of Montreal; 1993
+
+nadia-montreal-1976 | Olympics | 2 | 10 | Montreal | Quebec, Canada | Montreal Forum | 1976 | Nadia Comăneci | Montreal Forum
+C: A 14-year-old gymnast scored the first perfect 10 in Olympic history at the 1976 Games in this city.
+T: Seven perfect tens
+S: At the 1976 Olympics Nadia Comăneci, aged 14, became the first gymnast awarded a perfect score of 10.0 at the Olympic Games. At the same Games she earned six more perfect tens and won three gold medals. The scoreboards had not been built to show a 10, so her first perfect score appeared as 1.00.
+V: 1976; age 14; first gymnast; 10.0; six more perfect 10s; three gold; 1.00
+
+villeneuve-circuit | Formula 1 | 2 | 10 | Montreal | Quebec, Canada | Circuit Gilles Villeneuve | 1978 | Circuit Gilles Villeneuve
+C: The Canadian Grand Prix circuit, with its 'Wall of Champions', is on an island in this city's river.
+T: The Wall of Champions
+S: The 4.361-kilometre circuit is on Notre Dame Island in the St. Lawrence River and hosts the Formula 1 Canadian Grand Prix. It is named after local hero Gilles Villeneuve, who won the first Grand Prix held there in 1978. The wall at the last chicane earned its nickname in 1999, when three world champions crashed into it.
+V: 4.361; Notre Dame Island; Gilles Villeneuve; 1978; Wall of Champions; 1999
+
+golden-goal-2010 | Ice hockey | 2 | 10 | Vancouver | British Columbia, Canada | Canada Hockey Place, Vancouver | 2010 | Ice hockey at the 2010 Winter Olympics – Men's tournament | Rogers Arena
+C: Sidney Crosby's overtime goal beat the United States in the 2010 Olympic hockey final in this city.
+T: Twenty-five seconds to go
+S: The 2010 Olympic men's hockey tournament ran from 16 to 28 February. In the gold medal game, the United States tied the score through Zach Parise with 25 seconds left, but Sidney Crosby scored the winning goal in overtime. The arena was renamed Canada Hockey Place for the Games because of IOC sponsor rules.
+V: February 16 to February 28, 2010; Zach Parise; 25 seconds; overtime; Canada Hockey Place
+
+whistler-2010 | Winter sports | 3 | 15 | Whistler | British Columbia, Canada | Whistler Blackcomb | 2010 | Whistler Blackcomb
+C: The alpine skiing races of the 2010 Winter Olympics were held at this mountain resort north of Vancouver.
+T: Peak to peak
+S: The resort was the centrepiece of the bid that won the 2010 Winter Olympics in July 2003, and it hosted the Olympic alpine skiing events. By many measures it is the largest ski resort in North America. The Peak 2 Peak Gondola links the tops of its two mountains, and it often has more than two million visitors a year.
+V: July 2003; alpine skiing; largest ski resort in North America; Peak 2 Peak Gondola; two million
+
+crosby-halifax | Ice hockey | 3 | 15 | Halifax | Nova Scotia, Canada | Halifax | 1987 | Sidney Crosby | Halifax, Nova Scotia
+C: Sidney Crosby, the first pick of the 2005 NHL draft nicknamed 'Sid the Kid', was born and raised in this port city.
+T: Sid the Kid
+S: x
+V: 2005
+
+-crosby-cole-harbour | Ice hockey | 4 | 15 | x | x | x | 1987 | x
+
+-naismith-almonte | Basketball | 4 | 15 | x | x | x | 1861 | x
+
+blue-jays-1992 | Baseball | 2 | 10 | Toronto | Ontario, Canada | Rogers Centre, Toronto | 1992 | Toronto Blue Jays | Rogers Centre
+C: This city's baseball team became back-to-back World Series champions in 1992 and 1993.
+T: x
+S: x
+V: 1992 and 1993
+
+azteca-1986 | Football | 2 | 10 | Mexico City | Mexico | Estadio Azteca, Mexico City | 1986 | Argentina v England (1986 FIFA World Cup) | Estadio Azteca
+C: Diego Maradona scored the 'Hand of God' and the 'Goal of the Century' in one 1986 match at this city's Azteca.
+T: x
+S: x
+V: 22 June 1986
+
+la-quebrada | Other | 2 | 10 | Acapulco | Mexico | La Quebrada, Acapulco | 1934 | La Quebrada Cliff Divers | Acapulco
+C: Cliff divers leap up to 41 metres into a narrow ocean gulch at La Quebrada in this Pacific resort.
+T: Timing the waves
+S: The La Quebrada cliff divers perform daily shows, diving from 30 or 41 metres into the sea below. The water in the narrow channel, called the Gulch, is only 4.8 to 5.8 metres deep depending on the waves, and the channel is just 12.8 to 14.6 metres wide, so the divers must time each jump to an incoming wave.
+V: 30 or 41 meters; 4.8 to 5.8; 12.8 to 14.6; Gulch
+
+chavez-culiacan | Boxing | 4 | 15 | Culiacán | Mexico | Culiacán, Sinaloa | 1980 | Julio César Chávez | Culiacán
+C: Julio César Chávez, The Ring's pound-for-pound best boxer from 1990 to 1993, began his career in this city.
+T: x
+S: x
+V: 1990 to 1993
+
+baja-1000 | Motorsport | 3 | 20 | Ensenada | Mexico | Ensenada, Baja California | 1967 | Baja 1000 | Ensenada, Baja California
+C: The Baja 1000 off-road race, founded in 1967, crosses the desert peninsula and often starts in this port.
+T: x
+S: x
+V: 1967
+
+bolt-trelawny | Athletics | 4 | 25 | Sherwood Content | Jamaica | Sherwood Content, Trelawny | 1986 | Usain Bolt | Trelawny Parish
+C: Usain Bolt was born in 1986 in this small country town, where he played cricket and football in the street.
+T: Cricket and football first
+S: Usain Bolt was born on 21 August 1986, and his parents ran the local grocery store. He spent his childhood playing cricket and football in the street with his brother. His mother chose the name Usain on the advice of a relative who had a classmate called that, and his middle name, St. Leo, came from an aunt.
+V: 21 August 1986; grocery store; cricket and football; nephew-in-law; St. Leo
+
+sabina-park | Cricket | 3 | 10 | Kingston | Jamaica | Sabina Park, Kingston | 1930 | Sabina Park
+C: The Blue Mountains form the backdrop of Sabina Park, the only Test ground on its island, in this capital.
+T: Bought for 750 pounds
+S: x
+V: 1930; £750
+
+queens-park-oval | Cricket | 3 | 10 | Port of Spain | Trinidad and Tobago | Queen's Park Oval, Port of Spain | 1896 | Queen's Park Oval
+C: Queen's Park Oval, opened in 1896, has hosted more Test matches than any other Caribbean ground.
+T: The most Tests in the Caribbean
+S: The Queen's Park Oval opened in 1896 and is privately owned by the Queen's Park Cricket Club. With seats for about 20,000 people, it is the second-largest cricket ground in the West Indies, and it has hosted more Test matches than any other ground in the Caribbean.
+V: 1896; Queen's Park Cricket Club; 20,000; second largest; more Test matches than any other ground in the Caribbean
+
+havana-latinoamericano | Baseball | 2 | 10 | Havana | Cuba | Estadio Latinoamericano, Havana | 1946 | Estadio Latinoamericano
+C: The world's second-largest baseball stadium, the Estadio Latinoamericano, is in this capital city.
+T: A pitchers' park
+S: The Estadio Latinoamericano was built in 1946 as the island's top baseball park and is the second-largest baseball stadium in the world by capacity. It is a spacious pitchers' park, where the prevailing winds blow in towards home plate, and its pitch and lights are of major-league quality.
+V: 1946; second largest baseball stadium in the world; pitchers' park; prevailing winds
+
+san-pedro-macoris | Baseball | 4 | 15 | San Pedro de Macorís | Dominican Republic | San Pedro de Macorís | 1980 | San Pedro de Macorís
+C: This sugar city in the east of its island nation produces pro baseball players at an amazing rate.
+T: x
+S: x
+V: baseball players
+
+-san-pedro-shortstops | Baseball | 4 | 15 | x | x | x | 1980 | x
+
+clemente-carolina | Baseball | 4 | 15 | Carolina | Puerto Rico | Carolina, Puerto Rico | 1972 | Roberto Clemente | Carolina, Puerto Rico
+C: Roberto Clemente, the first Latin American player in baseball's Hall of Fame, was born in this town.
+T: From track star to the Great One
+S: Roberto Clemente was born in 1934 and was a track and field star and an Olympic hopeful before he chose baseball. He played 18 seasons for the Pittsburgh Pirates, batted over .300 in 13 seasons and reached 3,000 hits. He won two World Series and became the first Latin American and Caribbean player in the Hall of Fame.
+V: 1934; track and field; 18 seasons; Pittsburgh Pirates; .300 for 13 seasons; 3,000 hits; two-time World Series
+
+duran-panama | Boxing | 3 | 10 | Panama City | Panama | El Chorrillo, Panama City | 1972 | Roberto Durán | Panama City
+C: Roberto Durán, 'Hands of Stone', grew up in the El Chorrillo district of this capital city.
+T: Five decades in the ring
+S: Roberto Durán was raised in the El Chorrillo neighbourhood, in a district called La Casa de Piedra, the House of Stone. His punching power earned him the nickname Manos de Piedra, Hands of Stone. He won world titles in four weight classes and boxed from 1968 to 2001, competing across five decades.
+V: El Chorrillo; La Casa de Piedra; Manos de Piedra; four weight classes; 1968 to 2001; five decades
+
+rivera-puerto-caimito | Baseball | 5 | 15 | Puerto Caimito | Panama | Puerto Caimito, La Chorrera | 2019 | Mariano Rivera | Puerto Caimito
+C: Mariano Rivera, the only player voted unanimously into baseball's Hall of Fame, grew up in this village.
+T: The Sandman from the village
+S: Mariano Rivera was raised in the modest fishing village and played as an amateur until the New York Yankees signed him in 1990. He pitched for them from 1995 to 2013, mostly as their closer, earning the nicknames Mo and Sandman. In his first year of eligibility he became the only player ever elected unanimously to the Hall of Fame.
+V: fishing village; 1990; 1995 to 2013; Sandman; elected unanimously
+
+bonneville-salt-flats | Motorsport | 3 | 30 | Bonneville Salt Flats | Utah, USA | Bonneville Speedway | 1914 | Bonneville Salt Flats
+C: Teddy Tetzlaff set the first land speed record on these dead-flat white salt flats in 1914.
+T: Left by an ancient lake
+S: The salt flats are a remnant of the prehistoric Lake Bonneville. They are about 19 kilometres long and 8 kilometres wide, with a salt crust up to 1.5 metres thick in the centre. Teddy Tetzlaff set the first land speed record there in 1914, and the Pontiac Bonneville car and Triumph Bonneville motorcycle are named after them.
+V: Lake Bonneville; 12 miles (19 km); 5 miles (8 km); 1.5m; Teddy Tetzlaff; 1914; Triumph Bonneville
+
+banzai-pipeline | Other | 2 | 15 | Banzai Pipeline | Hawaii, USA | Ehukai Beach Park, North Shore, Oahu | 1961 | Banzai Pipeline
+C: Surfing's most famous reef break curls over a shallow, sharp reef off Ehukai Beach on Oahu's North Shore.
+T: Named by a film crew
+S: The break got its name in December 1961, when surf film maker Bruce Brown was driving up the coast with Californian surfers Phil Edwards and Mike Diffenderfer and stopped to film Edwards there. Its waves break in shallow water just above a sharp, cavernous reef, forming the hollow tubes surfers dream of riding.
+V: December 1961; Bruce Brown; Phil Edwards; Mike Diffenderfer; shallow water
+
+kona-ironman | Other | 3 | 20 | Kailua-Kona | Hawaii, USA | Kailua-Kona, Big Island | 1978 | Ironman World Championship | Kailua-Kona, Hawaii
+C: The Ironman World Championship triathlon, first raced in 1978, returned fully to this town in 2026.
+T: Three races in one
+S: The first Ironman, in 1978, was held on Oahu and combined three existing events: the Waikiki Roughwater Swim of 3.86 kilometres, the Around-Oahu Bike Race and the Honolulu Marathon. The championship later settled at Kona. From 2023 to 2025 the men's and women's races were split, but from 2026 both were held there again.
+V: 1978; Oahu; Waikiki Roughwater Swim; 3.86 km; Around-Oahu Bike Race; Honolulu Marathon; 2023 to 2025; 2026
+
+sawgrass-17 | Golf | 3 | 15 | Ponte Vedra Beach | Florida, USA | TPC Sawgrass, Ponte Vedra Beach | 1980 | TPC at Sawgrass
+C: The Players Championship, with its famous island-green 17th hole, is played in this resort near Jacksonville.
+T: The Island Green
+S: TPC Sawgrass opened in the autumn of 1980, the first of the Tournament Players Clubs, and the PGA Tour has its headquarters there. Its signature hole is the par-3 17th, just 125 metres long, with a green surrounded by water and known as the Island Green, one of the most recognisable holes in golf.
+V: autumn of 1980; first of several Tournament Players Clubs; PGA Tour headquarters; par-3; 125 m; Island Green
+
+indian-wells | Tennis | 3 | 15 | Indian Wells | California, USA | Indian Wells Tennis Garden | 2000 | Indian Wells Tennis Garden
+C: One of tennis's biggest tournaments outside the Grand Slams is played each March in this desert city.
+T: A garden in the desert
+S: The Indian Wells Tennis Garden was built in March 2000 for 77 million dollars, near Palm Springs in the Coachella Valley. Its main court, Stadium 1, holds 16,100 people and is the second-largest outdoor tennis stadium in the world after Arthur Ashe Stadium. The joint men's and women's event held there each March is the fifth-largest tournament in the world.
+V: March 2000; $77 million; Coachella Valley; 16,100; Arthur Ashe Stadium; fifth largest tournament
+
+newport-casino-1881 | Tennis | 3 | 10 | Newport | Rhode Island, USA | Newport Casino | 1881 | Newport Casino
+C: The International Tennis Hall of Fame is in the 1881 Casino of this seaside resort of grand mansions.
+T: A newspaperman's casino
+S: The Newport Casino was built between 1879 and 1881 by New York Herald publisher James Gordon Bennett Jr., designed in the Shingle style by McKim, Mead & White. It hosted some of the earliest American lawn tennis championships, and since 1954 it has been home to the International Tennis Hall of Fame.
+V: 1879–1881; James Gordon Bennett; McKim, Mead & White; Shingle style; 1954
+
+phelps-baltimore | Swimming | 3 | 15 | Baltimore | Maryland, USA | Meadowbrook Aquatic Center, Baltimore | 2008 | Michael Phelps | Baltimore
+C: Michael Phelps, winner of 23 Olympic golds, was born in this port city and trained at its aquatic club.
+T: Twenty-eight medals
+S: Michael Phelps was born in the city and raised in nearby Towson. He trained at the North Baltimore Aquatic Club under coach Bob Bowman. He won 28 Olympic medals across four Games, more than any other athlete, including a record 23 gold medals.
+V: Towson; North Baltimore Aquatic Club; Bob Bowman; 28 medals; four Olympic Games; 23
+
+swimming-hall-of-fame | Swimming | 4 | 10 | Fort Lauderdale | Florida, USA | International Swimming Hall of Fame | 1965 | International Swimming Hall of Fame | Fort Lauderdale, Florida
+C: Tarzan actor and Olympic champion Johnny Weissmuller became president of a swimming hall of fame here in 1965.
+T: Tarzan's hall of fame
+S: The International Swimming Hall of Fame and Museum is at One Hall of Fame Drive and is the official hall for aquatic sports. In 1965 Johnny Weissmuller, the Olympic swimming champion who played Tarzan in films, became its president. Its exhibits include ancient art showing famous moments in swimming.
+V: One Hall of Fame Drive; 1965; Johnny Weissmuller; ancient art
+
+crosby-halifax | Ice hockey | 3 | 15 | Halifax | Nova Scotia, Canada | Halifax | 1987 | Sidney Crosby | Halifax, Nova Scotia
+C: Sidney Crosby, first pick of the 2005 NHL draft, was born and raised in this Atlantic port city.
+T: The dryer that wasn't
+S: Sidney Crosby was born on 7 August 1987, and his contract of 8.7 million dollars a year was set to match his birthday, 8/7/87. Aged two he shot pucks at a net in the family basement with the dryer behind it, which led to the myth that he practised on the dryer. The Pittsburgh Penguins picked him first in 2005.
+V: August 7, 1987; $8.7 million; 8/7/87; dryer; 2005
+
+blue-jays-1992 | Baseball | 2 | 10 | Toronto | Ontario, Canada | Rogers Centre, Toronto | 1992 | Toronto Blue Jays | Rogers Centre
+C: This city's baseball team became back-to-back World Series champions in 1992 and 1993.
+T: Back to back
+S: The Blue Jays have played most of their home games at the Rogers Centre since 1989. They won the World Series in 1992 and again in 1993, led by players such as Hall of Famer Roberto Alomar, Joe Carter, John Olerud and Devon White. The team takes its name from the blue jay bird.
+V: 1989; 1992 and 1993; Roberto Alomar; Joe Carter; Olerud; Devon White; blue jay bird
+
+azteca-1986 | Football | 2 | 10 | Mexico City | Mexico | Estadio Azteca, Mexico City | 1986 | Argentina v England (1986 FIFA World Cup) | Estadio Azteca
+C: Diego Maradona scored the 'Hand of God' and the 'Goal of the Century' in one 1986 match at this city's Azteca.
+T: Two goals in four minutes
+S: Argentina beat England 2–1 in the quarter-final on 22 June 1986. Diego Maradona's first goal was punched in with his hand, which he later called the hand of God. Four minutes later he dribbled past half the England team to score what was voted the Goal of the Century.
+V: 2–1; 22 June 1986; Hand of God; Goal of the Century; four minutes
+
+chavez-culiacan | Boxing | 4 | 15 | Culiacán | Mexico | Culiacán, Sinaloa | 1980 | Julio César Chávez | Culiacán
+C: Julio César Chávez, The Ring's pound-for-pound best boxer from 1990 to 1993, fought early bouts in this city.
+T: The pound-for-pound king
+S: Julio César Chávez turned professional at 17 and boxed from 1980 to 2005. In his 12th fight, on 4 March 1980 in Culiacán, his punch landed as the bell rang and was first ruled a disqualification. He won world titles in three weight divisions and was The Ring's best boxer pound for pound from 1990 to 1993.
+V: age 17; 1980 to 2005; 12th fight; March 4, 1980; three weight divisions; 1990 to 1993
+
+baja-1000 | Motorsport | 3 | 20 | Ensenada | Mexico | Ensenada, Baja California | 1967 | Baja 1000 | Ensenada, Baja California
+C: The Baja 1000 off-road race, founded in 1967, crosses the desert peninsula and often starts in this port.
+T: Off road for a thousand miles
+S: The Baja 1000 was founded by Ed Pearlman in 1967 and is sanctioned by SCORE International. Its course runs for up to about 850 miles across the Baja California Peninsula, and it has attracted drivers and riders from six continents. It is the final round of SCORE's desert racing series.
+V: Ed Pearlman; 1967; SCORE International; 850; six continents; final round
+
+sabina-park | Cricket | 3 | 10 | Kingston | Jamaica | Sabina Park, Kingston | 1930 | Sabina Park
+C: The Blue Mountains rise behind Sabina Park, the only Test ground on its island, in this capital city.
+T: Bought for 750 pounds
+S: The land for Sabina Park was bought in 1890 for 750 pounds, and the ground became a Test venue in 1930 when it hosted the final Test of the West Indies' first home series, against the MCC. It is the only Test ground on the island. The Blue Mountains form a backdrop to the north, with Kingston Harbour to the south.
+V: 1890; £750; 1930; MCC; only Test cricket ground in Jamaica; Blue Mountains; Kingston Harbour
+
+san-pedro-macoris | Baseball | 4 | 15 | San Pedro de Macorís | Dominican Republic | San Pedro de Macorís | 1980 | San Pedro de Macorís
+C: This eastern Caribbean port city produces professional baseball players at a famously high rate.
+T: A baseball factory town
+S: The city is the capital of a province in the east of its country and, with about 217,000 people in its municipality, is among the ten largest cities there. It is also noted for producing professional baseball players at a high rate per person, and it is home to the Universidad Central del Este.
+V: 217,000; ten largest; baseball players at a high per capita rate; Universidad Central del Este

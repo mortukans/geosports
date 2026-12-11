@@ -1,0 +1,433 @@
+# Batch 6: Europe (part 1)
+olympia-flame | Olympics | 1 | 15 | Olympia | Greece | Temple of Hera, Olympia | 1936 | Olympic flame | Olympia, Greece
+C: The Olympic flame is lit by the sun's rays, using a curved mirror, at the ancient sanctuary in this place.
+T: Lit by a mirror
+S: x
+V: parabolic mirror
+
+anfield-ynwa | Football | 2 | 10 | Liverpool | England, UK | Anfield, Liverpool | 1884 | Anfield
+C: Fans sing 'You'll Never Walk Alone' before kick-off at Anfield, in this port city on the Mersey.
+T: x
+S: x
+V: You'll Never Walk Alone
+
+aintree-grand-national | Other | 2 | 10 | Aintree | England, UK | Aintree Racecourse | 1839 | Grand National | Aintree Racecourse
+C: The Grand National, a steeplechase over 30 fences including Becher's Brook, is run here each April.
+T: x
+S: x
+V: 1839; Becher's Brook
+
+henley-regatta | Other | 2 | 10 | Henley-on-Thames | England, UK | Henley Royal Regatta | 1839 | Henley Royal Regatta | Henley-on-Thames
+C: Rowers have raced head to head on a straight stretch of the Thames at this town's regatta since 1839.
+T: x
+S: x
+V: 1839
+
+sheffield-fc-1857 | Football | 3 | 10 | Sheffield | England, UK | Sheffield FC | 1857 | Sheffield F.C.
+C: The world's oldest football club still playing, formed in 1857, comes from this steel city.
+T: x
+S: x
+V: 1857
+
+crucible-snooker | Other | 3 | 10 | Sheffield | England, UK | Crucible Theatre, Sheffield | 1977 | Crucible Theatre
+C: Snooker's World Championship has been played since 1977 at a theatre in this Yorkshire city.
+T: x
+S: x
+V: 1977
+
+rugby-school | Rugby | 2 | 10 | Rugby | England, UK | Rugby School | 1823 | William Webb Ellis | Rugby School
+C: A schoolboy supposedly picked up the ball and ran with it in 1823 at the famous school in this town.
+T: x
+S: x
+V: 1823
+
+headingley-1981 | Cricket | 3 | 10 | Leeds | England, UK | Headingley, Leeds | 1981 | Headingley Cricket Ground
+C: Ian Botham inspired a famous 1981 Ashes comeback at Headingley, the Test ground in this city.
+T: x
+S: x
+V: 1981
+
+murrayfield | Rugby | 2 | 10 | Edinburgh | Scotland, UK | Murrayfield Stadium, Edinburgh | 1925 | Murrayfield Stadium
+C: The national rugby team plays at Murrayfield in this capital city, below its famous castle.
+T: x
+S: x
+V: 1925
+
+carnoustie-1999 | Golf | 3 | 10 | Carnoustie | Scotland, UK | Carnoustie Golf Links | 1999 | Carnoustie Golf Links
+C: Jean van de Velde waded into the Barry Burn and lost the 1999 Open on this links in Angus.
+T: x
+S: x
+V: 1999
+
+-portrush-2019 | Golf | 4 | 10 | Portrush | Northern Ireland, UK | Royal Portrush Golf Club | 2019 | Royal Portrush Golf Club
+C: The Open Championship returned in 2019 to this seaside town on the Antrim coast after 68 years.
+T: x
+S: x
+V: 2019
+
+great-north-run | Athletics | 3 | 10 | Newcastle upon Tyne | England, UK | Tyne Bridge, Newcastle | 1981 | Great North Run | Newcastle upon Tyne
+C: The world's biggest half marathon, the Great North Run, starts in this city and crosses the Tyne Bridge.
+T: x
+S: x
+V: 1981
+
+st-leger-doncaster | Other | 3 | 10 | Doncaster | England, UK | Doncaster Racecourse | 1776 | St Leger Stakes | Doncaster Racecourse
+C: The St Leger, the oldest of horse racing's five Classics, has been run in this Yorkshire town since 1776.
+T: x
+S: x
+V: 1776
+
+croke-park | Other | 2 | 10 | Dublin | Ireland | Croke Park, Dublin | 1884 | Croke Park
+C: The national finals in hurling and Gaelic football fill the 82,300-seat Croke Park in this capital.
+T: x
+S: x
+V: 82,
+
+stade-de-france-1998 | Football | 2 | 10 | Saint-Denis | France | Stade de France, Saint-Denis | 1998 | Stade de France
+C: Zinedine Zidane headed twice as the hosts won the 1998 World Cup final in this suburb north of Paris.
+T: x
+S: x
+V: 1998
+
+velodrome-marseille | Football | 2 | 10 | Marseille | France | Stade Vélodrome, Marseille | 1937 | Stade Vélodrome
+C: Olympique de Marseille, the only French winner of the Champions League, play at the Vélodrome in this port.
+T: x
+S: x
+V: 1937
+
+vendee-globe | Other | 3 | 15 | Les Sables-d'Olonne | France | Port Olona, Les Sables-d'Olonne | 1989 | Vendée Globe | Les Sables-d'Olonne
+C: Sailors race alone and non-stop around the world, starting and finishing in this Atlantic port.
+T: x
+S: x
+V: 1989
+
+pau-golf-1856 | Golf | 5 | 10 | Pau | France | Pau Golf Club | 1856 | Pau Golf Club 1856
+C: The oldest golf club in continental Europe was founded in 1856 by Scottish soldiers in this Pyrenean town.
+T: x
+S: x
+V: 1856
+
+toulouse-rugby | Rugby | 2 | 10 | Toulouse | France | Stade Ernest-Wallon, Toulouse | 1907 | Stade Toulousain | Toulouse
+C: Stade Toulousain, Europe's most successful rugby club, play in this pink-brick city in the south-west.
+T: x
+S: x
+V: 1907
+
+bernabeu-madrid | Football | 2 | 10 | Madrid | Spain | Santiago Bernabéu Stadium, Madrid | 1947 | Santiago Bernabéu Stadium
+C: Real Madrid have played at the Santiago Bernabéu in this capital since 1947.
+T: x
+S: x
+V: 1947
+
+nadal-manacor | Tennis | 3 | 15 | Manacor | Spain | Rafa Nadal Academy, Manacor | 2005 | Rafael Nadal | Manacor
+C: Rafael Nadal, 14-time French Open champion, was born and still lives in this town on Mallorca.
+T: x
+S: x
+V: 14
+
+san-mames | Football | 2 | 10 | Bilbao | Spain | San Mamés Stadium, Bilbao | 1913 | Athletic Bilbao | San Mamés Stadium (2013)
+C: Athletic Club, who field only Basque players, play at 'the Cathedral' in this city.
+T: x
+S: x
+V: Basque
+
+clasica-san-sebastian | Cycling | 3 | 10 | San Sebastián | Spain | San Sebastián | 1981 | Clásica de San Sebastián | San Sebastián
+C: A one-day classic bike race starts and finishes in this Basque seaside city every summer since 1981.
+T: x
+S: x
+V: 1981
+
+estoril-1985 | Formula 1 | 3 | 15 | Estoril | Portugal | Circuito do Estoril | 1985 | Circuito do Estoril
+C: Ayrton Senna won his first Formula 1 race in pouring rain in 1985 at this circuit near Lisbon.
+T: x
+S: x
+V: 1985
+
+nazare-waves | Other | 3 | 10 | Nazaré | Portugal | Praia do Norte, Nazaré | 2011 | Nazaré, Portugal
+C: Surfers ride some of the biggest waves ever recorded off Praia do Norte at this fishing town.
+T: x
+S: x
+V: 2011
+
+ronaldo-funchal | Football | 3 | 10 | Funchal | Portugal | Funchal, Madeira | 1985 | Cristiano Ronaldo | Funchal
+C: Cristiano Ronaldo was born in 1985 in this island capital, whose airport is now named after him.
+T: x
+S: x
+V: 1985
+
+dragao-porto | Football | 2 | 10 | Porto | Portugal | Estádio do Dragão, Porto | 2004 | FC Porto | Estádio do Dragão
+C: José Mourinho's FC Porto won the 2004 Champions League, and the club play in this northern city.
+T: x
+S: x
+V: 2004
+
+bikila-rome-1960 | Athletics | 2 | 10 | Rome | Italy | Arch of Constantine, Rome | 1960 | Abebe Bikila | Arch of Constantine
+C: Abebe Bikila won the 1960 Olympic marathon running barefoot, finishing by an ancient arch in this city.
+T: x
+S: x
+V: barefoot; 1960
+
+san-siro | Football | 2 | 10 | Milan | Italy | San Siro, Milan | 1926 | San Siro
+C: Two rival clubs, AC and Inter, share the San Siro stadium in this northern fashion city.
+T: x
+S: x
+V: 1926
+
+maranello-ferrari | Formula 1 | 2 | 10 | Maranello | Italy | Ferrari factory, Maranello | 1943 | Maranello | Maranello
+C: Ferrari's factory and test track have been in this small town near Modena since the 1940s.
+T: x
+S: x
+V: Ferrari
+
+turin-2006 | Winter sports | 2 | 15 | Turin | Italy | Stadio Olimpico Grande Torino, Turin | 2006 | 2006 Winter Olympics | Turin
+C: The 2006 Winter Olympics were based in this industrial city, home of Fiat and Juventus.
+T: x
+S: x
+V: 2006
+
+milan-sanremo | Cycling | 3 | 10 | Sanremo | Italy | Via Roma, Sanremo | 1907 | Milan–San Remo | Sanremo
+C: The longest one-day classic in pro cycling, nearly 300 km long, finishes in this Riviera resort.
+T: x
+S: x
+V: 1907
+
+palio-siena | Other | 2 | 10 | Siena | Italy | Piazza del Campo, Siena | 1633 | Palio di Siena | Piazza del Campo
+C: Bareback riders race three laps around a sloping medieval square twice each summer in this city.
+T: x
+S: x
+V: Piazza del Campo
+
+calcio-storico | Other | 3 | 10 | Florence | Italy | Piazza Santa Croce, Florence | 1530 | Calcio Fiorentino | Piazza Santa Croce
+C: An early, very rough form of football, calcio storico, is still played in a sand-covered square here.
+T: x
+S: x
+V: Santa Croce
+
+maradona-naples | Football | 2 | 10 | Naples | Italy | Stadio Diego Armando Maradona, Naples | 1987 | Stadio Diego Armando Maradona
+C: Diego Maradona led his club to its first league title in 1987, and this city renamed its stadium for him.
+T: x
+S: x
+V: 1987
+
+targa-florio | Motorsport | 5 | 30 | Cerda | Sicily, Italy | Targa Florio circuit, Madonie mountains | 1906 | Targa Florio | Cerda
+C: The Targa Florio, the oldest sports car race, wound through the Sicilian mountains near this town from 1906.
+T: x
+S: x
+V: 1906
+
+# ---- filled after reading the articles
+olympia-flame | Olympics | 1 | 15 | Olympia | Greece | Temple of Hera, Olympia | 1928 | Olympic flame | Olympia, Greece
+C: Before every Olympic Games, the flame for the torch relay is lit at the ancient site in this place.
+T: First seen in Amsterdam
+S: The Olympic flame is lit at this ancient site, which starts the torch relay that ends with the lighting of the cauldron at the opening ceremony. The first symbolic flame appeared at the 1928 Amsterdam Olympics, burning in a bowl on top of the Marathon Tower. Since 2012 the Youth Olympic flame has been lit in Athens instead.
+V: torch relay; cauldron; 1928; Amsterdam; Marathon Tower; 2012
+
+anfield-ynwa | Football | 2 | 10 | Liverpool | England, UK | Anfield, Liverpool | 1884 | Anfield
+C: The Kop stand at Anfield, home of the Reds since 1892, is in this port city on the Mersey.
+T: Everton's first home
+S: Anfield has been the home of Liverpool FC since the club was formed in 1892, but it was first the home of Everton, from 1884 to 1891. After a dispute with the ground's owner, John Houlding, Everton moved to Goodison Park, and Houlding formed a new club to play at Anfield. It now holds 61,276 people.
+V: 1892; 1884 to 1891; Goodison Park; John Houlding; 61,276
+
+aintree-grand-national | Other | 2 | 10 | Aintree | England, UK | Aintree Racecourse | 1839 | Grand National | Aintree Racecourse
+C: The Grand National, a steeplechase over 30 fences on two laps, has been run at this racecourse since 1839.
+T: Four miles and thirty fences
+S: The Grand National was first run in 1839 as the Grand Liverpool Steeplechase. Horses cover about 7 kilometres and jump 30 fences over two laps, making it the most valuable jump race in Europe, with a prize fund of 1 million pounds in 2017. Many people who never bet on horses have a flutter on it.
+V: 1839; Grand Liverpool Steeplechase; 7 kilometres; 30 fences; £1 million in 2017
+
+henley-regatta | Other | 2 | 10 | Henley-on-Thames | England, UK | Henley Royal Regatta | 1839 | Henley Royal Regatta | Henley-on-Thames
+C: Rowers have raced head to head on a straight stretch of the Thames at this town's regatta since 1839.
+T: Six days in July
+S: The regatta was established on 26 March 1839 and later gained royal patronage. It lasts six days, from Tuesday to Sunday, ending on the first weekend in July. Every race is a head-to-head knockout between two crews, rowed upstream on the river.
+V: 26 March 1839; six days; first weekend in July; head-to-head; upstream
+
+sheffield-fc-1857 | Football | 3 | 15 | Sheffield | England, UK | Sheffield FC | 1857 | Sheffield F.C.
+C: The oldest existing football club in the world, founded in October 1857, is named after this steel city.
+T: The oldest club in the world
+S: Sheffield FC was founded in October 1857 and is considered by FIFA to be the oldest club still playing football. At first its members played each other under their own Sheffield Rules, and they only adopted the Football Association's rules in 1878. In 2004 FIFA gave the club its Order of Merit.
+V: October 1857; oldest existing; Sheffield Rules; 1878; 2004; Order of Mer
+
+crucible-snooker | Other | 3 | 10 | Sheffield | England, UK | Crucible Theatre, Sheffield | 1977 | Crucible Theatre
+C: Snooker's World Championship has been played since 1977 at a theatre in this Yorkshire city.
+T: Named after steel
+S: The Crucible Theatre opened in 1971, and its name refers to crucible steel, developed in the city in 1740. Besides plays, it has hosted the World Snooker Championship every year since 1977, and The Guardian has called it the spiritual home of snooker.
+V: 1971; crucible steel; 1740; 1977; spiritual home of snooker
+
+rugby-school | Rugby | 2 | 10 | Rugby | England, UK | Rugby School | 1823 | William Webb Ellis | Rugby School
+C: A pupil is said to have picked up the ball and run with it in 1823 at the famous school in this town.
+T: A story told 53 years later
+S: According to Matthew Bloxam, William Webb Ellis caught the ball and ran with it during a school football match in 1823, creating the style of play named after the school. The first accounts appeared only in 1876, and many historians now doubt the story. The Rugby World Cup trophy is still named after him.
+V: Matthew Bloxam; 1823; 1876; World Cup
+
+headingley-1981 | Cricket | 3 | 10 | Leeds | England, UK | Headingley, Leeds | 1981 | Headingley Cricket Ground
+C: Ian Botham inspired a famous 1981 Ashes comeback at Headingley, the Test ground in this city.
+T: Built by Lord Hawke's friends
+S: A sports ground at Headingley was developed by a group of benefactors led by Lord Hawke, who helped establish Yorkshire County Cricket Club. It has hosted Test cricket since 1899 and holds 18,350 people. It shares its main stand with the rugby stadium next door.
+V: Botham; 1981; Lord Hawke; 1899; 18,350
+
+murrayfield | Rugby | 2 | 10 | Edinburgh | Scotland, UK | Murrayfield Stadium, Edinburgh | 1925 | Murrayfield Stadium | Murrayfield
+C: The national rugby team has played at Murrayfield, the country's largest stadium, in this capital since 1925.
+T: Opened with a Grand Slam
+S: Murrayfield officially opened on 21 March 1925 with a match between Scotland and England, which Scotland won to clinch their first Grand Slam. With 67,144 seats it is the largest stadium in Scotland. It is owned by the Scottish Rugby Union, which has its headquarters there.
+V: 21 March 1925; Grand Slam; 67,144; largest stadium in Scotland
+
+carnoustie-1999 | Golf | 3 | 10 | Carnoustie | Scotland, UK | Carnoustie Golf Links | 1999 | Carnoustie Golf Links
+C: Jean van de Velde famously lost the 1999 Open after wading into the burn at this Angus links.
+T: Eight Opens on the links
+S: Carnoustie has hosted the Open Championship eight times, in 1931, 1937, 1953, 1968, 1975, 1999, 2007 and 2018. It has four courses, including a free-to-play five-hole course called The Nestie. In 1999 Jean van de Velde needed only a double bogey on the last hole to win, but took a triple bogey and lost a play-off.
+V: eight occasions; 1931; 2018; Nestie; Van de Velde; triple
+
+portrush-1951 | Golf | 3 | 10 | Portrush | Northern Ireland, UK | Royal Portrush Golf Club | 1951 | Royal Portrush Golf Club
+C: In 1951 this seaside town's links hosted the first Open Championship played outside Great Britain.
+T: The Open crosses the sea
+S: Royal Portrush first hosted the Open Championship in 1951, the first time the tournament was played away from the island of Great Britain. It took 68 years for the Open to return, in 2019, and it came back again in 2025. The club has two links courses, the Dunluce Links and the Valley Links.
+V: 1951; first Open tournament not held on the island of Great Britain; 2019; 2025; Dunluce; Valley Links
+
+great-north-run | Athletics | 3 | 10 | Newcastle upon Tyne | England, UK | Tyne Bridge, Newcastle | 1981 | Great North Run | Newcastle upon Tyne
+C: The world's largest half marathon starts in this city and runs to South Shields every September.
+T: Twelve thousand to begin with
+S: The Great North Run was devised by Brendan Foster, the Olympic 10,000 metres bronze medallist. The first edition was held on 28 June 1981 with 12,000 runners. It is now the largest half marathon in the world, run every September from this city to the coast at South Shields.
+V: Brendan Foster; 28 June 1981; 12,000; largest half marathon; South Shields
+
+st-leger-doncaster | Other | 3 | 10 | Doncaster | England, UK | Doncaster Racecourse | 1776 | St Leger Stakes | Doncaster Racecourse
+C: The St Leger, the oldest of Britain's five Classic horse races, has been run in this town since 1776.
+T: The last leg of the Triple Crown
+S: The St Leger was established in 1776, making it the oldest of Britain's five Classic races. It is run each September over 2,921 metres, longer than any of the other four, and it is the final leg of the English Triple Crown, which begins with the 2000 Guineas.
+V: 1776; oldest of Britain's five Classic; 2,921; September; Triple Crown; 2000 Guineas
+
+croke-park | Other | 2 | 10 | Dublin | Ireland | Croke Park, Dublin | 1891 | Croke Park
+C: The national finals in hurling and Gaelic football fill the 82,300-seat Croke Park in this capital.
+T: Named after an archbishop
+S: Croke Park is named after Archbishop Thomas Croke and is the headquarters of the Gaelic Athletic Association. The GAA has used the site for Gaelic games since 1891. A redevelopment from 1991 to 2005 raised its capacity to 82,300, and fans call it Croker.
+V: Thomas Croke; 1891; 1991 to 2005; 82,300; Croker
+
+stade-de-france-1998 | Football | 2 | 10 | Saint-Denis | France | Stade de France, Saint-Denis | 1998 | Stade de France
+C: Zinedine Zidane headed twice as the hosts won the 1998 World Cup final in this town just north of Paris.
+T: The track that hides
+S: The Stade de France was built for the 1998 World Cup and is the largest stadium in the country, with 81,338 seats. It also stages athletics, and in that layout it seats 77,083, the most in Europe. For other events the running track is mostly hidden under the retractable lower stands.
+V: 1998; 81,338; 77,083; hidden under the grandstands
+
+velodrome-marseille | Football | 2 | 10 | Marseille | France | Stade Vélodrome, Marseille | 1937 | Stade Vélodrome
+C: The Stade Vélodrome, home of the city's famous football club since 1937, is in this Mediterranean port.
+T: A stadium of tournaments
+S: The Stade Vélodrome opened in 1937 and has been home to Olympique de Marseille ever since. It has staged matches at the 1938 and 1998 World Cups, three European Championships, two Rugby World Cups in 2007 and 2023, and football at the 2024 Olympics. Its name comes from the cycling track it once had.
+V: 1937; 1938 and 1998; 1960, 1984 and 2016; 2007 and 2023; 2024
+
+vendee-globe | Other | 3 | 15 | Les Sables-d'Olonne | France | Port Olona, Les Sables-d'Olonne | 1989 | Vendée Globe | Les Sables-d'Olonne
+C: Sailors race alone and non-stop around the world, every four years, starting and finishing in this port.
+T: Alone around the world
+S: The Vendée Globe is a single-handed, non-stop and unassisted race around the world. It was founded in 1989 by French yachtsman Philippe Jeantot as the Globe Challenge, and since 1992 it has been held every four years. It is regarded as the ultimate test in ocean racing.
+V: single-handed; non-stop; unassisted; 1989; Philippe Jeantot; 1992; every four years
+
+pau-golf-1856 | Golf | 5 | 10 | Pau | France | Pau Golf Club | 1856 | Pau Golf Club
+C: The oldest golf club in continental Europe opened its course in 1856 in this town near the Pyrenees.
+T: Britons abroad
+S: Pau Golf Club was founded by a group of British visitors, including Lord Hamilton and several army officers, and its course, designed by Willie Dunn, opened for play in 1856. It is the oldest golf club in continental Europe and the third built anywhere outside Great Britain.
+V: Lord Hamilton; Willie Dunn; 1856; oldest club in continental Europe; third
+
+toulouse-rugby | Rugby | 2 | 10 | Toulouse | France | Stade Ernest-Wallon, Toulouse | 2024 | Stade Toulousain | Toulouse
+C: Europe's most successful rugby club, with a record six European titles, play in this pink-brick city.
+T: Six European crowns
+S: Stade Toulousain have won the European Rugby Champions Cup, once called the Heineken Cup, a record six times: in 1996, 2003, 2005, 2010, 2021 and 2024. They were also runners-up in 2004 and 2008. The club plays in the Top 14, France's top division.
+V: six times; 1996; 2003; 2005; 2010; 2021; 2024; 2004 and 2008; Top 14
+
+bernabeu-madrid | Football | 2 | 10 | Madrid | Spain | Bernabéu, Madrid | 1947 | Bernabéu (stadium)
+C: The Bernabéu, with its retractable roof, has been home to this capital's biggest club since 1947.
+T: A roof that slides
+S: The stadium has been Real Madrid's home since it was completed in 1947 and is named after former player and club president Santiago Bernabéu. After a renovation finished in late 2024 it has a retractable roof and seats 83,186, second only to the Camp Nou in Spain.
+V: 1947; retractable roof; 83,186; Camp Nou
+
+nadal-manacor | Tennis | 3 | 15 | Manacor | Spain | Rafa Nadal Academy, Manacor | 1986 | Rafael Nadal | Manacor
+C: Rafael Nadal, winner of a record 14 French Open titles, was born in 1986 in this town on Mallorca.
+T: Fourteen times in Paris
+S: Rafael Nadal was born on 3 June 1986. He won 22 major titles, including a record 14 at the French Open, plus two Olympic gold medals and 92 tour titles. He spent 209 weeks as world number one, and was later given the noble title Marquess of Llevant de Mallorca.
+V: 3 June 1986; 22 major; 14 French Open; two Olympic gold; 92; 209 weeks; Llevant de Mallorca
+
+san-mames | Football | 2 | 10 | Bilbao | Spain | San Mamés Stadium, Bilbao | 1898 | Athletic Bilbao | San Mamés Stadium (2013)
+C: Athletic Club, nicknamed the Lions, play at San Mamés in this Basque city.
+T: Thrown to the lions
+S: Athletic Club are nicknamed the Lions because their stadium was built near a church named after Saint Mammes, an early Christian who, according to legend, was thrown to the lions by the Romans. The club plays in red and white. The current San Mamés was opened in 2013 next to the site of the old one.
+V: Lions; Saint Mammes; thrown to the lions; red and white; 2013
+
+clasica-san-sebastian | Cycling | 3 | 10 | San Sebastián | Spain | San Sebastián | 1981 | Clásica de San Sebastián | San Sebastián
+C: The country's most important one-day bike race has started and finished in this Basque city since 1981.
+T: Over the Jaizkibel
+S: The Clásica San Sebastián has been held every summer since 1981 and is the most important one-day race in Spain. Its winding, undulating route favours climbers and aggressive riders, with the tough climbs of Jaizkibel and Erlaitz before the finish by the sea.
+V: since 1981; most important one-day race in Spain; Jaizkibel; Erlaitz
+
+estoril-1985 | Formula 1 | 3 | 15 | Estoril | Portugal | Circuito do Estoril | 1985 | Circuito do Estoril
+C: Ayrton Senna won his first Formula 1 race in 1985 at this circuit on the coast near Lisbon.
+T: Senna's first win
+S: The circuit, 4.182 kilometres long, was the home of the Portuguese Grand Prix from 1984 to 1996. Ayrton Senna won his first Formula 1 race there in 1985, and in 1989 it saw Nigel Mansell's notorious black flag incident. The beach town is 32 kilometres west of the capital.
+V: 4.182; 1984 to 1996; 1985; black flag; 32 km
+
+nazare-waves | Other | 3 | 10 | Nazaré | Portugal | Praia do Norte, Nazaré | 2020 | Nazaré, Portugal
+C: The tallest wave ever surfed, 26.2 metres high, was ridden off Praia do Norte at this fishing town in 2020.
+T: Twenty-six metres of water
+S: The town is famous for its huge waves. In November 2011 Garrett McNamara surfed a then-record wave measuring 23.8 metres from trough to crest at Praia do Norte. In 2020 German surfer Sebastian Steudtner rode a 26.2-metre wave there, the tallest ever surfed.
+V: November 2011; Garrett McNamara; 23.8 m; 26.2 m; 2020; Sebastian Steudtner
+
+ronaldo-funchal | Football | 3 | 10 | Funchal | Portugal | Funchal, Madeira | 1985 | Cristiano Ronaldo | Funchal
+C: Cristiano Ronaldo was born in 1985 in this island capital, which renamed its airport after him.
+T: An airport called CR7
+S: Cristiano Ronaldo was born on 5 February 1985 in the São Pedro parish of the city and grew up nearby in Santo António. On 23 July 2016, after his country won Euro 2016, Madeira Airport was renamed Cristiano Ronaldo International Airport. He has won five Ballons d'Or.
+V: 5 February 1985; São Pedro; Santo António; 23 July 2016; Cristiano Ronaldo International Airport; five Ballons d'Or
+
+dragao-porto | Football | 2 | 10 | Porto | Portugal | Estádio do Dragão, Porto | 1893 | FC Porto | Estádio do Dragão
+C: A club founded in 1893 and never relegated plays at the Estádio do Dragão in this northern city.
+T: Never relegated
+S: FC Porto was founded on 28 September 1893 and is one of the Big Three clubs in Portugal, along with Benfica and Sporting CP. None of the three has ever been relegated from the top division. Under José Mourinho, the club won the Champions League in 2004.
+V: 28 September 1893; Big Three; never been relegated; Mourinho; 2004
+
+bikila-rome-1960 | Athletics | 2 | 10 | Rome | Italy | Arch of Constantine, Rome | 1960 | Abebe Bikila | Arch of Constantine
+C: Abebe Bikila won the 1960 Olympic marathon running barefoot through the streets of this ancient capital.
+T: Barefoot, then in shoes
+S: Abebe Bikila became the first Ethiopian Olympic champion when he won the marathon at the 1960 Games, running barefoot. Four years later in Tokyo he won again, this time wearing shoes, becoming the first athlete to successfully defend an Olympic marathon title. Both of his victories came in world record times.
+V: first Ethiopian Olympic gold; 1960; barefoot; 1964; first athlete to successfully defend; world record
+
+san-siro | Football | 2 | 10 | Milan | Italy | San Siro, Milan | 1926 | San Siro
+C: Two rival clubs share the San Siro, nicknamed 'La Scala of football', in this northern Italian city.
+T: The Scala of football
+S: The stadium, officially named after Giuseppe Meazza, is known as La Scala del calcio after the city's famous opera house. With 75,817 seats it is the largest stadium in Italy. It has been home to both of the city's big clubs, who play the Derby della Madonnina against each other. It was named after Meazza in March 1980.
+V: Giuseppe Meazza; La Scala del calcio; 75,817; largest stadium in Italy; Derby della Madonnina; March 1980
+
+maranello-ferrari | Formula 1 | 2 | 10 | Maranello | Italy | Ferrari factory, Maranello | 1943 | Maranello
+C: Ferrari's factory and its Formula 1 team have been based in this small town near Modena since the 1940s.
+T: The prancing horse's home
+S: The town is 18 kilometres from Modena and has about 17,500 inhabitants, but it is known worldwide as the home of Ferrari and its Formula 1 team, Scuderia Ferrari. The Ferrari factory has been there since the early 1940s, and the coachbuilder Carrozzeria Scaglietti was also based in the town.
+V: 18 km from Modena; 17,504; Scuderia Ferrari; early 1940s; Scaglietti
+
+turin-2006 | Winter sports | 2 | 15 | Turin | Italy | Stadio Olimpico Grande Torino, Turin | 2006 | 2006 Winter Olympics | Turin
+C: The 2006 Winter Olympics were based in this industrial city in Piedmont, home of Fiat and Juventus.
+T: Italy's second Winter Games
+S: The 2006 Winter Olympics were held from 10 to 26 February and were known as Torino 2006. The city had been chosen in June 1999. It was the second time the country hosted the Winter Olympics, after Cortina d'Ampezzo in 1956.
+V: 10 to 26 February; Torino 2006; June 1999; 1956; Cortina d'Ampezzo
+
+milan-sanremo | Cycling | 3 | 10 | Sanremo | Italy | Via Roma, Sanremo | 1907 | Milan–San Remo | Sanremo
+C: Pro cycling's longest one-day race, about 298 km from Milan, finishes in this Riviera resort.
+T: The spring classic
+S: Milan–Sanremo was first held in 1907. At 298 kilometres it is the longest one-day race in modern professional cycling. It is the first major classic of the season, usually on the third Saturday of March, and the first of cycling's five Monuments.
+V: 1907; 298 kilometres; longest professional one-day race; third Saturday of March; five Monuments
+
+palio-siena | Other | 2 | 10 | Siena | Italy | Piazza del Campo, Siena | 1633 | Palio di Siena | Piazza del Campo
+C: Bareback riders race around a sloping medieval square on 2 July and 16 August each year in this city.
+T: Ten horses, seventeen wards
+S: The Palio is held twice each year, on 2 July and 16 August, in the city's central square. Ten horses with bareback riders represent ten of the seventeen contrade, or city wards, in a tradition dating back to the 17th century. The July race is named in honour of the Madonna of Provenzano.
+V: 2 July and 16 August; Ten horses; seventeen contrade; 17th century; Provenzano
+
+calcio-storico | Other | 3 | 10 | Florence | Italy | Piazza Santa Croce, Florence | 1530 | Calcio storico fiorentino | Piazza Santa Croce
+C: Calcio storico, a rough medieval ancestor of football, is still played in a square in this Tuscan city.
+T: Where football got its name
+S: Calcio storico is an early form of football that began in the Middle Ages and is thought to have started in Piazza Santa Croce. The game was known as calcio fiorentino, and the word calcio is now the Italian name for association football. A famous match was played there on 17 February 1530, while the city was under siege, in defiance of the emperor's troops.
+V: Middle Ages; Piazza Santa Croce; calcio fiorentino; Italian language; 17 February 1530; siege
+
+maradona-naples | Football | 2 | 10 | Naples | Italy | Stadio Diego Armando Maradona, Naples | 1959 | Stadio Diego Armando Maradona
+C: The home stadium of SSC Napoli in this southern city was renamed in honour of Diego Maradona.
+T: Formerly San Paolo
+S: The stadium was completed in 1959 and was known as the Stadio San Paolo for decades. It is the fourth-largest football stadium in Italy, with 54,726 seats, and is the home of SSC Napoli. After Diego Maradona died in 2020, it was renamed in honour of the player who had led the club to its first league titles.
+V: 1959; San Paolo; fourth-largest; 54,726; SSC Napoli; 2020
+
+targa-florio | Motorsport | 5 | 30 | Cerda | Sicily, Italy | Targa Florio circuit, Madonie mountains | 1906 | Targa Florio | Cerda
+C: The oldest sports car race, the Targa Florio, wound through the mountains near this small town from 1906.
+T: Seventy-two kilometres a lap
+S: The Targa Florio was founded in 1906 and was the oldest sports car racing event, held on public roads in the mountains near Palermo. The first races went right around the island, but later laps used the 72-kilometre Circuito Piccolo delle Madonie. It counted for the World Sportscar Championship from 1955 to 1973.
+V: 1906; oldest sports car racing event; 72 km; Circuito Piccolo delle Madonie; 1955 and 1973

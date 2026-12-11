@@ -1,0 +1,42 @@
+# Special: The Marathon Majors (Athletics)
+mm-boston | Athletics | 2 | 15 | Boston | Massachusetts, USA | Boylston Street finish, Boston | 1897 | Boston Marathon | Boston
+C: The world's oldest annual marathon, first run in 1897, finishes in this city on Patriots' Day.
+T: Heartbreak Hill
+S: The race was first held in 1897, inspired by the marathon at the first modern Olympics a year earlier. It is traditionally run on Patriots' Day, the third Monday of April. After a series of four hills in Newton, runners face Heartbreak Hill just after mile 20, before the final run into the city.
+V: 1897; oldest annual marathon; 1896 Summer Olymp; Patriots' Day; third Monday of April; four Newton hills; Heartbreak Hill; mile 20
+
+mm-new-york | Athletics | 2 | 10 | New York City | New York, USA | Central Park, New York City | 1970 | New York City Marathon | Central Park
+C: The first marathon in this city, in 1970, was just a few loops of a park, watched by about 100 people.
+T: Fifty-five finishers
+S: The first race, in 1970, had 127 runners doing several loops of the Park Drive in Central Park. Only about 100 spectators watched Gary Muhrcke win in 2:31:38, and only 55 runners finished. Today the course runs through all five boroughs, and it is among the largest marathons in the world.
+V: 127 competitors; Central Park; 100 spectators; Gary Muhrcke; 2:31:38; 55 runners; five boroughs
+
+mm-chicago | Athletics | 2 | 10 | Chicago | Illinois, USA | Grant Park, Chicago | 1977 | Chicago Marathon | Grant Park, Chicago
+C: A fast, flat marathon that starts and finishes in Grant Park began as the Mayor Daley Marathon in 1977 here.
+T: The Mayor Daley Marathon
+S: The present race was first run on 25 September 1977 as the Mayor Daley Marathon, with 4,200 runners. Its fast and flat course has made it one of the best places to chase personal bests and world records. It usually starts and ends in Grant Park and passes through the North, West and South Sides.
+V: September 25, 1977; Mayor Daley Marathon; 4,200; fast and flat; Grant Park
+
+mm-berlin | Athletics | 2 | 10 | Berlin | Germany | Brandenburg Gate, Berlin | 1974 | Berlin Marathon | Berlin
+C: The marathon world record has been broken thirteen times on the flat streets of this capital.
+T: The record factory
+S: The marathon has been held every year since 1974 on the last weekend of September. The men's world record has been broken there thirteen times, most recently when Eliud Kipchoge ran 2:01:09 in 2022. In the 2023 race a record nine men finished under 2:05.
+V: 1974; last weekend of September; thirteen occasions; Eliud Kipchoge; 2:01:09; 2022; nine men were below 2:05
+
+mm-london | Athletics | 2 | 15 | London | England, UK | The Mall, London | 1981 | London Marathon
+C: A marathon founded in 1981 by Chris Brasher and John Disley runs from Blackheath to The Mall in this city.
+T: A father's race, a son's job
+S: The marathon was founded in 1981 by athletes Chris Brasher and John Disley and is usually held in April. Its largely flat course follows the River Thames, starting in Blackheath and finishing on The Mall. Hugh Brasher, Chris's son, later became the race director.
+V: Chris Brasher; John Disley; 1981; April; River Thames; Blackheath; The Mall; Hugh Brasher
+
+mm-tokyo | Athletics | 2 | 10 | Tokyo | Japan | Tokyo Metropolitan Government Building, Shinjuku | 2007 | Tokyo Marathon | Tokyo Metropolitan Government Building
+C: Since 2007 a mass marathon has started outside the Metropolitan Government Building in this capital.
+T: Two races became one
+S: The first Tokyo Marathon was held on 18 February 2007. Before that, the city had two separate elite marathons, the Tokyo International Marathon for men and the Tokyo International Women's Marathon. Its course starts at the Tokyo Metropolitan Government Building in Shinjuku.
+V: 18 February 2007; two marathons; Tokyo International; Tokyo Metropolitan Government Building
+
+mm-sydney | Athletics | 2 | 15 | Sydney | Australia | Sydney Harbour Bridge | 2000 | Sydney Marathon | Sydney
+C: In 2025 this harbour city's marathon, which crosses a famous bridge, became the seventh Major.
+T: Over the bridge
+S: The marathon was first held on 30 April 2000 as a test event for the Sydney Olympics. Its point-to-point course starts in North Sydney, crosses the Harbour Bridge and runs through The Rocks and down Oxford Street. In 2025 it moved to late August as it joined the World Marathon Majors.
+V: 30th of April 2000; seventh; test event; North Sydney; Sydney Harbour Bridge; The Rocks; Oxford Street; 2025; World Marathon Majors

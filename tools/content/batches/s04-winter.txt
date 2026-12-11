@@ -1,0 +1,48 @@
+# Special: Olympic Winter Games (Winter sports)
+owg-lillehammer | Winter sports | 2 | 15 | Lillehammer | Norway | Lysgårdsbakken, Lillehammer | 1994 | 1994 Winter Olympics | Lillehammer
+C: In 1994 this lakeside town hosted the first Winter Olympics held just two years after the previous Games.
+T: Two years after Albertville
+S: The town had lost the race for the 1992 Winter Olympics to Albertville, but was then awarded the 1994 Games, held from 12 to 27 February. They were the first Winter Olympics to take place two years after the previous Winter Games, and the first held in a different year from the Summer Olympics.
+V: 1992; Albertville; 12 to 27 February 1994; two years after; different year from the Summer Olympics
+
+owg-calgary | Winter sports | 2 | 15 | Calgary | Alberta, Canada | Canada Olympic Park, Calgary | 1988 | 1988 Winter Olympics | Calgary
+C: Eddie the Eagle and the first Jamaican bobsleigh team became heroes at the 1988 Winter Games here.
+T: Cool Runnings and the Eagle
+S: The 1988 Winter Olympics were held from 13 to 28 February. They are remembered for the heroic failure of British ski jumper Michael Edwards, known as Eddie the Eagle, and the debut of the Jamaica bobsleigh team. Both became the subjects of feature films: Cool Runnings in 1993 and Eddie the Eagle in 2016.
+V: February 13 to 28, 1988; heroic failure; Michael Edwards; Jamaica national bobsleigh team; Cool Runnings in 1993; Eddie the Eagle in 2016
+
+owg-nagano | Winter sports | 2 | 15 | Nagano | Japan | Nagano Olympic Stadium | 1998 | 1998 Winter Olympics | Nagano, Nagano
+C: Snowboarding, curling and women's ice hockey joined the Olympics at the 1998 Winter Games in this city.
+T: The first NHL Olympics
+S: The 1998 Winter Olympics were held from 7 to 22 February, mainly in Nagano Prefecture. A record 2,176 athletes from 72 nations competed in 68 events. The Games introduced women's ice hockey, curling and snowboarding, and National Hockey League players were allowed to take part for the first time.
+V: 7 to 22 February 1998; 2,176; 72 nations; 68 events; women's ice hockey, curling and snowboarding; National Hockey League players
+
+owg-sarajevo | Winter sports | 3 | 15 | Sarajevo | Bosnia and Herzegovina | Zetra Olympic Hall, Sarajevo | 1984 | 1984 Winter Olympics | Sarajevo
+C: Torvill and Dean's perfect scores for their ice dance to 'Boléro' came at the 1984 Winter Games in this city.
+T: Perfect scores for Boléro
+S: The 1984 Winter Olympics were held between 8 and 19 February. Britain's Jayne Torvill and Christopher Dean earned perfect scores across the board for artistic impression in the free dance. Twin brothers Phil and Steve Mahre took first and second place in the slalom.
+V: 8 and 19 February 1984; Torvill and Dean; perfect scores for artistic impression; Phil and Steve Mahre; slalom
+
+owg-squaw-valley | Winter sports | 3 | 15 | Squaw Valley | California, USA | Squaw Valley Resort | 1960 | 1960 Winter Olympics
+C: Walt Disney staged the opening ceremony of the 1960 Winter Olympics at this Sierra Nevada ski resort.
+T: Disney runs the show
+S: The 1960 Winter Olympics were held from 18 to 28 February at a ski resort near Lake Tahoe. Walt Disney chaired the pageantry committee and produced the opening and closing ceremonies. They were the first Olympics to be televised live, making them available to millions of viewers in real time.
+V: February 18 to 28, 1960; Walt Disney; opening and closing ceremonies; first to be televised live; Lake Tahoe
+
+owg-innsbruck | Winter sports | 2 | 15 | Innsbruck | Austria | Bergisel, Innsbruck | 1976 | 1976 Winter Olympics | Innsbruck
+C: This Tyrolean capital stepped in to host the 1976 Winter Olympics when Denver pulled out.
+T: A second Games for the Tyrol
+S: The 1976 Winter Olympics were held from 4 to 15 February. They were awarded to the city after Denver, the original host, withdrew in 1972. It was the second time the Tyrolean capital had hosted the Winter Games, twelve years after 1964.
+V: February 4 to 15, 1976; Denver; withdrew in 1972; second time; 1964
+
+owg-cortina | Winter sports | 3 | 15 | Cortina d'Ampezzo | Italy | Olympic Ice Stadium, Cortina d'Ampezzo | 1956 | 1956 Winter Olympics | Cortina d'Ampezzo
+C: The first Winter Olympics televised to an international audience were held in this Dolomites resort in 1956.
+T: Toni Sailer sweeps the board
+S: The 1956 Winter Olympics were held from 26 January to 5 February and were the first Winter Games televised to a multinational audience. Austrian Toni Sailer became the first person to win all three alpine skiing events at a single Olympics. Seventy years later the town co-hosted the 2026 Winter Olympics with Milan.
+V: 26 January to 5 February 1956; televised to a multinational audience; Toni Sailer; all three alpine skiing events; 2026 Winter Olympics with Milan
+
+owg-pyeongchang | Winter sports | 2 | 15 | Pyeongchang | South Korea | Alpensia Resort, Pyeongchang | 2018 | 2018 Winter Olympics | Pyeongchang County
+C: The 2018 Winter Olympics, the country's first Winter Games, were held in this mountain county.
+T: Seoul, then the snow
+S: The 2018 Winter Olympics were held between 9 and 25 February in this county in the Taebaek Mountains. The country had hosted the 1988 Summer Olympics in Seoul, but these were its first Winter Games. It was the third time an Asian country had hosted the Winter Olympics, after Japan in 1972 and 1998.
+V: 9 and 25 February 2018; 1988 Summer Olympics in Seoul; first time it hosted the Winter Olympics; third time; Asian; Taebaek; 1972; 1998

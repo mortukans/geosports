@@ -1,0 +1,156 @@
+# Batch 3: Oceania
+melbourne-cup-1861 | Other | 2 | 10 | Melbourne | Australia | Flemington Racecourse, Melbourne | 1861 | Melbourne Cup | Flemington Racecourse
+C: 'The race that stops the nation' starts at 3 p.m. on the first Tuesday of November in this city.
+T: Archer wins the first Cup
+S: The Melbourne Cup has been run every year since 1861, and race day has been a public holiday in much of Victoria since 1876. The first winner was a bay stallion called Archer. The race was once two miles long but was shortened to 3,200 metres in 1972, when the country went metric.
+V: 1861; 1876; Archer; 3,200; 1972
+
+sydney-hobart-1945 | Other | 2 | 15 | Hobart | Tasmania, Australia | Constitution Dock, Hobart | 1945 | Sydney to Hobart Yacht Race | Hobart
+C: Yachts leave Sydney Harbour every Boxing Day and race about 1,170 km south to finish in this island capital.
+T: A cruise that became a race
+S: A group of sailors were planning a cruise south after the Second World War when a visiting Royal Navy officer, Captain John Illingworth, suggested making it a race. The first one was sailed in 1945. The course is about 630 nautical miles long and it is now one of the top three offshore yacht races in the world.
+V: John Illingworth; 1945; 630 nautical miles; top three offshore
+
+bells-beach-1962 | Other | 3 | 15 | Bells Beach | Victoria, Australia | Bells Beach, Torquay | 1962 | Bells Beach, Victoria
+C: The world's longest-running pro surfing contest, first held in 1962, takes place at this beach near Torquay.
+T: Surfing for a bell
+S: The surf contest now known as the Rip Curl Pro was first held at this beach in January 1962 and later moved to Easter, which is why it was long called the Bells Easter Classic. Winners ring a bell as their trophy. The beach is about 100 kilometres south-west of Melbourne.
+V: January 1962; Easter Classic; 100 km
+
+phillip-island-1989 | Motorsport | 3 | 20 | Phillip Island | Victoria, Australia | Phillip Island Grand Prix Circuit | 1989 | Phillip Island Grand Prix Circuit
+C: Since 1989 MotoGP riders have raced on a clifftop circuit on this island south of Melbourne.
+T: Doohan's corner
+S: The Australian Motorcycle Grand Prix first came to the island's circuit in 1989, joining the world championship calendar. After a spell away it returned in 1997 and became a permanent fixture. Local hero Michael Doohan won the race in 1998, and the first corner is now named after him.
+V: 1989; 1997; Doohan; 1998; first corner is named after him
+
+tour-down-under-1999 | Cycling | 2 | 15 | Adelaide | South Australia, Australia | Adelaide | 1999 | Tour Down Under | Adelaide
+C: The cycling season traditionally opens each January with a stage race around this city of churches.
+T: Opening the season in summer
+S: The Tour Down Under was established in 1999 with the support of the state premier John Olsen, as a way to bring visitors to the region. It is traditionally the first race of the UCI World Tour and the Women's WorldTour, held in the southern summer while most European riders are still in winter training.
+V: 1999; John Olsen; World Tour; WorldTour
+
+hopman-cup-perth | Tennis | 3 | 15 | Perth | Western Australia, Australia | Burswood Dome, Perth | 1989 | Hopman Cup | Perth
+C: From 1989 to 2019 this city hosted the Hopman Cup, where nations sent one man and one woman.
+T: Mixed teams by country
+S: The Hopman Cup was created in 1989 and played every year in this city until 2019, on indoor hard courts. Each country sent one male and one female player. It was named after Harry Hopman, who guided the national team to 15 Davis Cup titles, and was replaced on the calendar in 2020 by the ATP Cup.
+V: 1989; 2019; indoor hardcourt; Harry Hopman; 15 Davis Cup; 2020
+
+ais-canberra-1981 | Olympics | 2 | 15 | Canberra | Australia | Australian Institute of Sport, Bruce, Canberra | 1981 | Australian Institute of Sport
+C: After a gold-less 1976 Olympics, the country opened its national sports institute in this capital in 1981.
+T: A zero that changed everything
+S: At the 1976 Montreal Olympics the Australian team failed to win a single gold medal, which was regarded as a national embarrassment. The response was the Australian Institute of Sport, whose 66-hectare headquarters opened in 1981 in the suburb of Bruce. It became a model for elite sports training.
+V: 1976; Montreal; 66-hectare; 1981; Bruce
+
+bradman-bowral | Cricket | 4 | 10 | Bowral | New South Wales, Australia | Bradman Oval, Bowral | 1908 | Bradman Oval
+C: Don Bradman grew up in this Southern Highlands town, whose cricket ground now bears his name.
+T: The boy from Bowral
+S: x
+V: Bradman
+
+henley-on-todd | Other | 3 | 15 | Alice Springs | Northern Territory, Australia | Todd River, Alice Springs | 1962 | Henley-on-Todd Regatta | Alice Springs
+C: Crews run in bottomless boats along a dry riverbed in this outback town's regatta, first held in 1962.
+T: Cancelled because of water
+S: The Henley-on-Todd Regatta was started in 1962, named after the famous Henley Royal Regatta in England, even though the town is about 1,500 kilometres from the sea. It is the only dry river regatta in the world. In 1993 it had to be cancelled because there was water in the river.
+V: 1962; Henley Royal Regatta; 1,500; only dry river regatta; 1993
+
+rottnest-swim-1991 | Swimming | 4 | 15 | Rottnest Island | Western Australia, Australia | Rottnest Island | 1991 | Rottnest Channel Swim | Rottnest Island
+C: Swimmers cross 19.7 km of open sea from Cottesloe Beach to this island off Perth every February.
+T: Sixteen swimmers in 1991
+S: The Rottnest Channel Swim runs from Cottesloe Beach through Gage Roads to the island, a distance of 19.7 kilometres. After a modest first race in 1956, the event restarted on 23 February 1991 with sixteen solo swimmers and seven teams. Today it is one of the largest open-water swims in the world, with 2,400 swimmers.
+V: Gage Roads; 19.7 km; 1956; 23 February 1991; sixteen solo swimmers; 2,400
+
+stawell-gift-1878 | Athletics | 4 | 15 | Stawell | Victoria, Australia | Central Park, Stawell | 1878 | Stawell Gift | Stawell, Victoria
+C: The country's oldest and richest short sprint, run uphill over 120 metres on grass, began here in 1878.
+T: A handicap race on grass
+S: The Stawell Gift began in 1878, at the end of the gold rush, as the Easter Gift, with prize money of 24 pounds. Its main race is run on grass over 120 metres up a slight gradient, and runners start from handicap marks based on their form. It is still held over the Easter long weekend.
+V: 1878; gold rush; Easter Gift; £24; 120 metres; gradient
+
+nullarbor-links | Golf | 4 | 150 | Nullarbor Plain | Australia | Nullarbor Links, Eyre Highway | 2009 | Nullarbor Links | Nullarbor Plain
+C: The world's longest golf course has 18 holes spread across 1,365 km of highway on this treeless plain.
+T: A par 72 across two states
+S: Nullarbor Links is an 18-hole, par 72 golf course said to be the longest in the world. Its holes are spread along 1,365 kilometres of the Eyre Highway, between the goldmining town of Kalgoorlie and the coastal town of Ceduna, so golfers play a hole or two at each roadhouse along the way.
+V: 18-hole; par 72; 1,365; Eyre Highway; Kalgoorlie; Ceduna
+
+thredbo | Winter sports | 4 | 15 | Thredbo | New South Wales, Australia | Thredbo, Kosciuszko National Park | 1957 | Thredbo
+C: This ski village in the Snowy Mountains was modelled on a European alpine town, 500 km from Sydney.
+T: A European village down under
+S: x
+V: Kosciuszko National Park; 500
+
+lang-park-origin | Rugby | 2 | 10 | Brisbane | Queensland, Australia | Lang Park, Brisbane | 1914 | Lang Park
+C: Rugby league's State of Origin team from the Maroons' state plays home games at this city's Lang Park.
+T: Built on a cemetery
+S: Lang Park was established in 1914 on the site of the former North Brisbane Cemetery. It is the home ground of the Queensland rugby league team in the annual State of Origin series. Since 1994 it has also had a sponsor's name, and it hosts football and rugby union internationals as well.
+V: 1914; North Brisbane Cemetery; State of Origin
+
+brisbane-2032 | Olympics | 2 | 15 | Brisbane | Queensland, Australia | Brisbane | 2032 | 2032 Summer Olympics | Brisbane
+C: The 2032 Summer Olympics, the country's third, were awarded to this river city in 2021.
+T: Awarded eleven years early
+S: The bid was approved on 21 July 2021 at an IOC session in Tokyo, the first host chosen under a new process with no rival candidates in a final vote. The Games are scheduled for 23 July to 8 August 2032. They will be the third Olympics held in Australia, after Melbourne in 1956 and Sydney in 2000.
+V: 21 July 2021; Tokyo; 23 July to 8 August 2032; 1956; 2000
+
+kawarau-bungy-1988 | Other | 2 | 15 | Queenstown | New Zealand | Kawarau Gorge Suspension Bridge | 1988 | Kawarau Gorge Suspension Bridge
+C: The world's first commercial bungee jump site is a gold-rush era bridge near this adventure town.
+T: A gold-rush bridge
+S: The Kawarau Gorge Suspension Bridge was completed in late 1880 to give access to the Central Otago goldfields. Traffic later moved to a new bridge, and the old one became the world's first commercial bungy jumping site, run by AJ Hackett. Jumpers drop from 43 metres above the Kawarau River.
+V: 1880; Central Otago goldfields; first commercial bungy; AJ Hackett; 43 metres
+
+basin-reserve | Cricket | 2 | 10 | Wellington | New Zealand | Basin Reserve, Wellington | 1868 | Basin Reserve
+C: The only heritage-listed cricket ground in its country sits on a busy roundabout in this capital.
+T: Cricket on a roundabout
+S: The Basin Reserve sits on a major roundabout two kilometres south of the city centre, at the foot of Mount Victoria. The first game of cricket was played there on 11 January 1868, on a field full of stones and thistles. It is the oldest first-class cricket ground in the country and the only one with heritage status.
+V: roundabout; two kilometres; Mount Victoria; 11 January 1868; thistles; oldest first-class
+
+dunedin-glasshouse | Rugby | 3 | 10 | Dunedin | New Zealand | Forsyth Barr Stadium, Dunedin | 2011 | Forsyth Barr Stadium
+C: Rugby is played on real grass under a clear roof at 'The Glasshouse' in this southern city.
+T: The Glasshouse
+S: The fully covered stadium was opened on 5 August 2011 by Prime Minister John Key, in time for the 2011 Rugby World Cup. Its clear ETFE roof lets in enough light for real grass to grow, strengthened by synthetic fibres. Its look earned it the nickname The Glasshouse, after a gardener's hothouse.
+V: 5 August 2011; John Key; ETFE; synthetic grass fibres; Glasshouse
+
+snell-whanganui-1962 | Athletics | 5 | 15 | Whanganui | New Zealand | Cooks Gardens, Whanganui | 1962 | Peter Snell | Whanganui
+C: Peter Snell broke the world mile record on a grass track at Cooks Gardens in this river city in 1962.
+T: A tenth of a second
+S: On 27 January 1962 Peter Snell lowered the world mile record by a tenth of a second at Cooks Gardens. One week later he set new world records for both 800 metres and 880 yards in a single race. He went on to win three Olympic gold medals.
+V: 27 January; tenth of a second; 800 m; 880 yards; three Olympic gold
+
+karapiro-rowing | Other | 4 | 15 | Lake Karapiro | New Zealand | Lake Karapiro, Waikato | 1978 | Lake Karapiro
+C: The World Rowing Championships were held in 1978 and 2010 on this hydro lake on the Waikato River.
+T: A power station's lake
+S: Lake Karapiro was formed when the Waikato River was dammed to store water for the Karapiro power station. It is one of the country's two premier rowing venues and hosted the World Rowing Championships in 1978 and 2010, as well as the rowing at the 1950 British Empire Games.
+V: Karapiro power station; 1978 and 2010; 1950 British Empire Games
+
+bayi-christchurch-1974 | Athletics | 3 | 10 | Christchurch | New Zealand | Queen Elizabeth II Park, Christchurch | 1974 | Filbert Bayi | Queen Elizabeth II Park
+C: Filbert Bayi set a 1,500 metres world record at the 1974 Commonwealth Games in this city.
+T: Front-running to a record
+S: At the 1974 Commonwealth Games, Filbert Bayi of Tanzania led the 1,500 metres final from the start and won gold ahead of local hero John Walker and Ben Jipcho of Kenya. His time was a world record, and it stood as the Commonwealth Games record until 2022. A year later he set a world record in the mile.
+V: 1974; John Walker; Ben Jipcho; 2022; mile in 1975
+
+taufatofua-tonga | Olympics | 3 | 25 | Tonga | Tonga | Nukuʻalofa, Tongatapu | 2016 | Pita Taufatofua | Nukuʻalofa
+C: A bare-chested, oiled-up flag bearer led this Pacific kingdom's team at the 2016 Olympic opening ceremony.
+T: Taekwondo, then skiing
+S: Pita Taufatofua became famous at the 2016 Rio Olympics when he carried his country's flag wearing a traditional taʻovala, chest bare and oiled. He competed there in taekwondo, then learned cross-country skiing and carried the flag again at the 2018 Winter Olympics, and again at the 2020 Summer Games.
+V: taʻovala; 2016; taekwondo; cross-country skiing; 2018 Winter Olympics; 2020 Summer Olympics
+
+png-rugby-league | Rugby | 4 | 100 | Papua New Guinea | Papua New Guinea | Port Moresby | 2013 | Rugby league in Papua New Guinea | Port Moresby
+C: Rugby league is the national sport of this country, whose PNG Hunters joined a Queensland competition in 2013.
+T: The most passionate fans
+S: Rugby league is the most popular sport in the country and its national sport, and its fans have a reputation as some of the most passionate in the world. The PNG Hunters professional club was formed in 2013 to play in the Queensland Rugby League's Intrust Super Cup. One local final drew a crowd believed to be over 20,000.
+V: national sport; most passionate; 2013; Hunters; 20,000
+
+nauru-weightlifting | Other | 5 | 15 | Nauru | Nauru | Nauru | 2007 | Marcus Stephen | Nauru
+C: A weightlifter with seven Commonwealth Games golds became president of this tiny Pacific island nation.
+T: From the bar to the presidency
+S: Marcus Stephen chose weightlifting over Australian rules football, and between 1990 and 2002 he represented his island at the Olympics and Commonwealth Games, winning seven Commonwealth gold medals. He then went into politics and served as President from December 2007 to November 2011. Weightlifting is considered a national pastime there.
+V: 1990 and 2002; seven Commonwealth gold; December 2007; November 2011
+
+bradman-bowral | Cricket | 4 | 10 | Bowral | New South Wales, Australia | Bradman Oval, Bowral | 1911 | Don Bradman | Bradman Oval
+C: Don Bradman grew up in this highlands town, where he practised with a cricket stump and a golf ball.
+T: A stump and a golf ball
+S: Don Bradman's family moved to the town in 1911, when he was about two and a half. The story that he practised alone with a cricket stump and a golf ball is part of national folklore. He played on the local ground in the 1920s, it is now named after him, and the cricket hall of fame stands next door.
+V: 1911; two-and-a-half; stump and a golf ball; 1920s; Hall of Fame
+
+thredbo | Winter sports | 4 | 15 | Thredbo | New South Wales, Australia | Thredbo, Kosciuszko National Park | 1957 | Thredbo
+C: This ski village in the Snowy Mountains, about 500 km from Sydney, was modelled on a European alpine town.
+T: Built by dam workers
+S: The resort was developed by a syndicate of people working on the Snowy Mountains Scheme, the huge hydro project, and in 1957 they were granted a lease over the valley. The village was modelled on a European skiing town, reflecting the roots of workers such as Tony Sponar, who is credited with establishing the ski field.
+V: Snowy Mountains Scheme; 1957; European skiing town; Tony Sponar; 500 kilometres

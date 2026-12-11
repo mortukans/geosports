@@ -1,0 +1,234 @@
+# Batch 7: Europe (part 2)
+zandvoort-dunes | Formula 1 | 2 | 10 | Zandvoort | Netherlands | Circuit Zandvoort | 2021 | Circuit Zandvoort
+C: The Dutch Grand Prix returned in 2021 to this circuit in the sand dunes by the North Sea, west of Amsterdam.
+T: A racetrack in the dunes
+S: The 4.259-kilometre circuit lies in the dunes north of the seaside town, 35 kilometres west of Amsterdam, close to the North Sea coast. It returned to the Formula 1 calendar in 2021 as the home of the revived Dutch Grand Prix, a partnership that ended in 2026.
+V: 4.259; dunes; 35 km; North Sea; 2021; 2026
+
+elfstedentocht | Winter sports | 4 | 30 | Leeuwarden | Friesland, Netherlands | Elfstedentocht start, Leeuwarden | 1909 | Elfstedentocht | Leeuwarden
+C: The legendary 200 km 'eleven cities tour' on natural ice starts and ends in this Frisian city.
+T: Waiting for the ice
+S: The Elfstedentocht is a tour of almost 200 kilometres on natural ice, past all eleven historic cities of Friesland. It is the biggest ice-skating tour in the world, with 300 racers and 16,000 leisure skaters. It can only be held when the ice is thick enough everywhere along the route, so years can pass between editions.
+V: 200 kilometres; eleven; 300 contestants; 16,000 skaters; Friesland; 1997
+
+assen-cathedral | Motorsport | 3 | 10 | Assen | Netherlands | TT Circuit Assen | 1955 | TT Circuit Assen
+C: 'The Cathedral of Speed' in this town has held a motorcycle Grand Prix almost every year since 1949.
+T: The Cathedral of Speed
+S: The current TT Circuit Assen was built in 1955 to host the Dutch TT. It holds the distinction of staging a motorcycle Grand Prix every year since the world championship began in 1949, except 2020. It can hold 110,000 spectators, and since 1992 it has also been part of the superbike calendar.
+V: 1955; Cathedral of Speed; 1949; 2020; 110,000; 1992
+
+liege-doyenne | Cycling | 3 | 15 | Liège | Belgium | Liège | 1892 | Liège–Bastogne–Liège | Liège
+C: 'La Doyenne', the oldest of cycling's five Monuments, first run in 1892, starts and finishes in this city.
+T: The old lady of cycling
+S: First run in 1892, Liège–Bastogne–Liège is the oldest of the five Monuments of professional road cycling, which is why it is called La Doyenne, the old lady. It is held each year in late April in the Ardennes, out to Bastogne and back, and is considered one of the toughest one-day races in the world.
+V: 1892; La Doyenne; oldest of the five Monuments; late April; Ardennes
+
+wengen-lauberhorn | Winter sports | 3 | 15 | Wengen | Switzerland | Lauberhorn, Wengen | 1930 | Lauberhorn ski races | Wengen
+C: The Lauberhorn, the longest downhill on the World Cup circuit, is raced each January above this village.
+T: Thirty thousand on the slopes
+S: The Lauberhorn races, held in mid-January, are among the best-attended winter sports events in the world, with around 30,000 spectators each year. They take place in the Bernese Oberland, usually the week before the famous Hahnenkamm races in Kitzbühel, and include a downhill, a slalom and a combined.
+V: mid-January; 30,000; Bernese Oberland; Hahnenkamm; downhill; longest
+
+lausanne-olympic-museum | Olympics | 2 | 10 | Lausanne | Switzerland | Olympic Museum, Ouchy, Lausanne | 1993 | Olympic Museum | Olympic Museum
+C: The International Olympic Committee and the Olympic Museum are based in this city on Lake Geneva.
+T: Ten thousand treasures
+S: The Olympic Museum holds more than 10,000 artefacts, the largest archive of Olympic memorabilia in the world, and attracts more than 250,000 visitors a year. It stands at Ouchy on the shore of Lake Léman, with a sculpture garden called the Olympic Park between the museum and the water.
+V: 10,000 artifacts; largest archive; 250,000; Ouchy; Lake Léman; headquarters of the International Olympic Committee
+
+allianz-arena | Football | 2 | 10 | Munich | Germany | Allianz Arena, Munich | 2005 | Allianz Arena
+C: Bayern's stadium in this Bavarian capital was the first in the world whose whole outside can change colour.
+T: A stadium that glows
+S: The Allianz Arena is covered in inflated ETFE plastic panels and was the first stadium in the world with a fully colour-changing exterior. It stands on the Fröttmaning Heath at Franz-Beckenbauer-Platz 5 and seats 75,000 for league games. For UEFA matches it has to be called the Munich Football Arena.
+V: ETFE; first stadium in the world with a full colour changing exterior; Fröttmaning; Franz-Beckenbauer-Platz 5; 75,000
+
+dortmund-yellow-wall | Football | 2 | 10 | Dortmund | Germany | Westfalenstadion, Dortmund | 1974 | Westfalenstadion
+C: Borussia's fans pack the 'Yellow Wall', a huge standing terrace, at the Westfalenstadion in this city.
+T: Eighty-one thousand
+S: The Westfalenstadion, home of Borussia Dortmund, takes its name from the former Prussian province of Westphalia. With standing areas it holds 81,365 people for league games, but only 65,829 for international matches, which must be all-seated. Its south stand, the Yellow Wall, is the largest standing terrace in European football.
+V: Prussian province of Westphalia; 81,365; 65,829; Yellow Wall; largest
+
+nurburgring-green-hell | Motorsport | 2 | 15 | Nürburg | Germany | Nürburgring Nordschleife | 1927 | Nürburgring
+C: Jackie Stewart nicknamed this village's 20.8 km mountain circuit, with its 300 m of climbs, 'The Green Hell'.
+T: Twenty kilometres around a castle
+S: The long Nordschleife was built in the 1920s around the village and medieval castle of Nürburg in the Eifel mountains. The north loop is 20.830 kilometres long and has more than 300 metres of elevation change. Scottish driver Jackie Stewart called it the Green Hell. A modern Grand Prix track was added in 1984.
+V: 1920s; medieval castle; Eifel; 20.830 km; 300 metres; Jackie Stewart; Green Hell; 1984
+
+garmisch-new-year | Winter sports | 2 | 15 | Garmisch-Partenkirchen | Germany | Große Olympiaschanze, Garmisch-Partenkirchen | 1953 | Four Hills Tournament | Garmisch-Partenkirchen
+C: Ski jumpers fly here every New Year's Day, in the second leg of the Four Hills Tournament.
+T: Four hills, two countries
+S: The Four Hills Tournament has been held every year since 1953 across Germany and Austria. Its jumps are usually at Oberstdorf, then this Bavarian resort, then Innsbruck and finally Bischofshofen. The overall winner is the jumper with the most points over all four events, and the Garmisch jump is traditionally held on New Year's Day.
+V: 1953; Oberstdorf, Garmisch-Partenkirchen, Innsbruck and Bischofshofen; most points; New Year's Day
+
+imola-enzo-dino | Formula 1 | 3 | 10 | Imola | Italy | Imola Circuit | 1953 | Imola Circuit
+C: The circuit in this town east of Bologna is named after Enzo Ferrari and his son Dino.
+T: Named for a father and son
+S: The 4.909-kilometre circuit is officially called the Autodromo Internazionale Enzo e Dino Ferrari, after the founder of Ferrari and his son Dino. It lies 40 kilometres east of Bologna. The first race there, in 1953, was for motorcycles, and it later hosted the San Marino and Emilia Romagna Grands Prix.
+V: 4.909; Enzo e Dino Ferrari; 40 km; Bologna; 1953; motorcycle; San Marino Grand Prix; Emilia Romagna Grand Prix
+
+mugello-motogp | Motorsport | 3 | 15 | Scarperia e San Piero | Italy | Mugello Circuit | 1974 | Mugello Circuit
+C: The Italian motorcycle Grand Prix is held at Mugello, a Ferrari-owned circuit in the hills north of Florence.
+T: Ferrari's test track
+S: Mugello is 5.245 kilometres long, with 15 turns and a straight of 1.141 kilometres, and its grandstands hold 50,000 people. The Italian motorcycle Grand Prix is held there every year. Since 1988 the circuit has been owned and used by Scuderia Ferrari for testing its Formula 1 cars.
+V: 5.245; 15 turns; 1.141; 50,000; 1988; Scuderia Ferrari
+
+vasaloppet-mora | Winter sports | 3 | 15 | Mora | Sweden | Vasaloppet finish, Mora | 1922 | Vasaloppet | Mora, Sweden
+C: The world's oldest and biggest cross-country ski race finishes in this town after 90 km from Sälen.
+T: Following a fleeing king
+S: Vasaloppet is held on the first Sunday of March over a 90-kilometre course from Berga, near Sälen, to the town of Mora. It is the oldest cross-country ski race in the world and has the most participants. It was inspired by a journey that King Gustav Vasa made between Mora and Sälen when he was fleeing from Danish soldiers.
+V: first Sunday of March; 90 km; Berga; oldest cross-country ski race; highest number of participants; Gustav Vasa
+
+gothia-cup | Football | 3 | 10 | Gothenburg | Sweden | Gothia Cup, Gothenburg | 1975 | Gothia Cup | Gothenburg
+C: The biggest youth football tournament in the world, the Gothia Cup, has been held in this city since 1975.
+T: The biggest tournament on Earth
+S: The Gothia Cup is an international youth football tournament organised by the club BK Häcken and held every year since 1975. In terms of the number of teams taking part, it is considered the biggest football tournament in the world. It is also the country's largest annual event.
+V: BK Häcken; 1975; biggest tournament in the world; largest annual event
+
+amsterdam-1928 | Olympics | 2 | 10 | Amsterdam | Netherlands | Olympic Stadium, Amsterdam | 1928 | Olympic flame | Olympic Stadium (Amsterdam)
+C: The first symbolic Olympic flame burned on top of a tower beside this city's 1928 Olympic Stadium.
+T: A flame on the Marathon Tower
+S: The Olympic Stadium was the main venue of the 1928 Summer Olympics and originally held 31,600 people. A symbolic flame appeared at the Games for the first time that year, burning in a large bowl on top of a slender tower known as the Marathon Tower. Today the stadium is mostly used for athletics and concerts.
+V: 1928; 31,600; Marathon Tower; first time that a symbolic flame
+
+antwerp-1920 | Olympics | 3 | 10 | Antwerp | Belgium | Olympisch Stadion, Antwerp | 1920 | 1920 Summer Olympics | Olympisch Stadion (Antwerp)
+C: The Olympic flag with its five rings was flown for the first time at the 1920 Games in this port city.
+T: Rings, doves and an oath
+S: The 1920 Summer Olympics were the first in which the Olympic Oath was spoken, the first in which doves were released as a symbol of peace, and the first at which the Olympic flag was flown, its five rings showing the unity of the world's continents. The United States won 41 gold medals.
+V: 1920; Olympic Oath; doves; Olympic flag; 5 rings; 41 gold
+
+helsinki-1952 | Athletics | 2 | 10 | Helsinki | Finland | Helsinki Olympic Stadium | 1952 | 1952 Summer Olympics | Helsinki Olympic Stadium
+C: Emil Zátopek won the 5,000 m, 10,000 m and marathon at the 1952 Olympics in this Nordic capital.
+T: Twelve years late
+S: The city had been due to host the 1940 Olympics after Tokyo withdrew, but the Second World War stopped those Games. The Olympics finally came from 19 July to 3 August 1952. Czechoslovakia's Emil Zátopek won three track golds, and the hosts won 6 gold medals.
+V: 1940; 19 July to 3 August 1952; Zátopek; three track golds; 6 gold
+
+bislett-games | Athletics | 3 | 10 | Oslo | Norway | Bislett Stadium, Oslo | 1924 | Bislett Games | Bislett Stadium
+C: The Bislett Games, a Diamond League athletics meeting first held in 1924, take place in this capital.
+T: The American Meetings
+S: The first international athletics meeting at Bislett Stadium was held in 1924, and until 1937 the competitions were known as the American Meetings. It was once part of the IAAF Golden League and is now a Diamond League event, famous for world records on its compact track.
+V: 1924; 1937; American Meetings; Golden League; Diamond League
+
+golden-spike-ostrava | Athletics | 4 | 10 | Ostrava | Czech Republic | Městský stadion, Ostrava-Vítkovice | 1961 | Golden Spike Ostrava | Ostrava
+C: The Golden Spike athletics meeting, Zlatá tretra, has been held in this industrial city since 1961.
+T: Zlatá tretra
+S: The Golden Spike, Zlatá tretra in Czech, was first organised in 1961 and is held at the city stadium in Vítkovice. It is a Gold-level meeting on the World Athletics Continental Tour, one level below the Diamond League. Its history was interrupted in 1999, when sponsors lost interest and the meeting was not held.
+V: Zlatá tretra; 1961; Vítkovice; Gold-level; 1999
+
+kosice-peace-marathon | Athletics | 4 | 10 | Košice | Slovakia | Košice | 1924 | Košice Peace Marathon | Košice
+C: Europe's oldest marathon, run every year since 1941, has been held in this eastern city since 1924.
+T: Older than any but two
+S: The Košice Peace Marathon has been held in the city since 1924, making it the oldest marathon in Europe and the third-oldest in the world, after Boston in 1897 and Yonkers in 1907. It has been run every single year since 1941, which makes it the oldest continuously run marathon in the world.
+V: 1924; oldest marathon in Europe; third-oldest; 1897; 1907; 1941
+
+planica-flying | Winter sports | 4 | 15 | Planica | Slovenia | Planica Nordic Centre | 1936 | Planica
+C: In 1936 Sepp Bradl made the first ski jump over 100 metres in history in this Alpine valley.
+T: The birthplace of ski flying
+S: Planica is an Alpine valley near Kranjska Gora, famous for ski jumping. Stanko Bloudek's giant hill, completed in 1934, gave rise to ski flying, and in 1936 Sepp Bradl made the first ski jump over 100 metres in history there. The valley extends into Triglav National Park.
+V: Kranjska Gora; Bloudek; 1934; 1936; Sepp Bradl; 100 metres; Triglav
+
+wielka-krokiew | Winter sports | 3 | 10 | Zakopane | Poland | Wielka Krokiew, Zakopane | 1925 | Wielka Krokiew
+C: Up to 40,000 fans pack the stadium below the Wielka Krokiew ski jump in this mountain town.
+T: Forty thousand and one
+S: Wielka Krokiew, the Great Krokiew, opened in 1925 on the slope of Krokiew mountain. It is a regular World Cup venue, and its ski jumping stadium holds 40,001 people. It hosted the 1929, 1939 and 1962 Nordic World Ski Championships, and since 1989 it has been named after the jumper Stanisław Marusarz.
+V: 1925; 40,001; 1929, 1939, and 1962; 1989; Marusarza
+
+hungaroring-1986 | Formula 1 | 3 | 15 | Mogyoród | Hungary | Hungaroring | 1986 | Hungaroring
+C: In 1986 the first Formula 1 race behind the Iron Curtain was held at a circuit in this village near Budapest.
+T: Behind the Iron Curtain
+S: In 1986 the Hungaroring hosted the first Formula 1 Grand Prix behind the Iron Curtain. Bernie Ecclestone had wanted a race in the Soviet Union, but a Hungarian friend suggested Budapest instead. In 1989 Nigel Mansell won there from 12th on the grid after a pass on Ayrton Senna.
+V: 1986; Iron Curtain; Ecclestone; USSR; 1989; 12th
+
+spengler-cup | Ice hockey | 2 | 15 | Davos | Switzerland | Eisstadion Davos | 1923 | Spengler Cup
+C: The Spengler Cup, the oldest invitational ice hockey tournament, is played each Christmas week in this resort.
+T: Hockey between Christmas and New Year
+S: First held in 1923, the Spengler Cup is often cited as the oldest invitational ice hockey tournament in the world. It is hosted by HC Davos and played every year between 26 and 31 December at the Eisstadion. Dr Carl Spengler devised it to promote teams from German-speaking Europe.
+V: 1923; oldest invitational ice hockey tournament; HC Davos; 26 and 31 December; Carl Spengler
+
+red-bull-ring | Formula 1 | 3 | 15 | Spielberg | Austria | Red Bull Ring, Spielberg | 1970 | Red Bull Ring
+C: The F1 circuit once called the Österreichring, now the Red Bull Ring, is in the Styrian hills at this town.
+T: Three names, one hill
+S: The circuit was founded as the Österreichring and hosted the Austrian Grand Prix for 18 straight years, from 1970 to 1987. It was later shortened and rebuilt as the A1-Ring, hosting the race again from 1997 to 2003. Today it is the 4.326-kilometre Red Bull Ring.
+V: Österreichring; 18 consecutive years; 1970 to 1987; A1-Ring; 1997 to 2003; 4.326
+
+rally-finland | Motorsport | 4 | 15 | Jyväskylä | Finland | Jyväskylä | 1951 | Rally Finland | Jyväskylä
+C: The fastest event in world rallying, full of jumps and blind crests, is based in this lakeland city.
+T: The Grand Prix of rallying
+S: Rally Finland was first held in 1951 as the Jyväskylä Grand Prix, an endurance event that stretched as far as Lapland. It is driven on wide, smooth gravel roads with blind crests and big jumps, and is the fastest event in the World Rally Championship, nicknamed the Grand Prix of Rallying.
+V: 1951; Jyväskylä Grand Prix; Lapland; blind crests; fastest event; Grand Prix of Rallying
+
+webb-dover-1875 | Swimming | 2 | 15 | Dover | England, UK | Dover beach, Kent | 1875 | Matthew Webb | Dover
+C: In 1875 Matthew Webb swam the English Channel for the first time without aids, starting from this port.
+T: A jar of porpoise oil
+S: Captain Matthew Webb learned to swim as a boy in the River Severn and became a merchant seaman. On his second attempt, in 1875, he swam from this port to Cap Gris-Nez in France, the first person to cross the Channel without artificial aids, using porpoise oil to keep warm. Public donations raised him 2,424 pounds.
+V: River Severn; second attempt; 1875; Cap Gris-Nez; porpoise oil; £2,424
+
+djokovic-belgrade | Tennis | 2 | 15 | Belgrade | Serbia | Belgrade | 1987 | Novak Djokovic | Belgrade
+C: Novak Djokovic, winner of a record 24 Grand Slam titles, was born in this capital city in 1987.
+T: Spotted at a mountain camp
+S: Novak Djokovic was born on 22 May 1987. As a six-year-old he met coach Jelena Genčić at a tennis camp on Mount Kopaonik, where his parents ran a fast-food restaurant, and she worked with him for the next six years. He went on to win a record 24 majors and spend a record 428 weeks as world number one.
+V: 22 May 1987; Jelena Genčić; Kopaonik; fast-food; 24 majors; 428 weeks
+
+hajos-budapest | Swimming | 3 | 10 | Budapest | Hungary | Alfréd Hajós National Swimming Stadium, Margaret Island | 1896 | Alfréd Hajós | Budapest
+C: The first modern Olympic swimming champion designed the swimming stadium on an island in this capital.
+T: The champion who drew the pool
+S: At the 1896 Athens Games, 18-year-old Alfréd Hajós won two swimming golds in the cold sea of the Bay of Zea. He was an architecture student, and he later designed the national swimming stadium on Margaret Island in the Danube, built in 1930. He also played in his country's first national football team in 1902.
+V: 1896; Bay of Zea; 18-year-old; architecture student; Margaret Island; 1930; 1902
+
+katie-taylor-bray | Boxing | 4 | 15 | Bray | Ireland | Bray, County Wicklow | 2012 | Katie Taylor | Bray, County Wicklow
+C: Katie Taylor, 2012 Olympic champion and undisputed pro world champion, was born in this seaside town.
+T: Flag bearer and champion
+S: Katie Taylor was born on 2 July 1986 and also played international football. She campaigned for women's boxing to enter the Olympics, carried her country's flag at the 2012 London opening ceremony and went on to win lightweight gold. As a professional she became undisputed champion at lightweight and then super lightweight.
+V: 2 July 1986; footballer; flag bearer; 2012; lightweight; undisputed
+
+hambledon-cradle | Cricket | 4 | 10 | Hambledon | England, UK | Broadhalfpenny Down, Hambledon | 1750 | Broadhalfpenny Down
+C: The cricket ground called the 'Cradle of Cricket', Broadhalfpenny Down, is in this Hampshire village.
+T: The cradle of cricket
+S: Broadhalfpenny Down was the home of the Hambledon Club, one of the most important cricket clubs of the 18th century. From the 1750s to the 1780s the village was a leading centre of the game, which is why the ground is called the Cradle of Cricket. It sits across the road from the Bat and Ball Inn.
+V: Hambledon Club; 18th century; 1750s to the 1780s; Cradle of Cricket; Bat and Ball Inn
+
+gleneagles-2014 | Golf | 3 | 15 | Auchterarder | Scotland, UK | Gleneagles Hotel | 2014 | Gleneagles Hotel
+C: The 2014 Ryder Cup was played at a grand railway hotel with three golf courses near this Perthshire town.
+T: A hotel built by a railway
+S: Gleneagles Hotel was commissioned by the Caledonian Railway and opened in 1924. During the Second World War it served as a military hospital. It has three tournament-standard golf courses, and the hotel was redeveloped for the 40th Ryder Cup in 2014.
+V: Caledonian Railway; 1924; military hospital; three tournament-standard golf courses; 40th Ryder Cup in 2014
+
+troon-postage-stamp | Golf | 4 | 10 | Troon | Scotland, UK | Royal Troon Golf Club | 1878 | Royal Troon Golf Club
+C: The tiny par-3 8th hole of this Ayrshire links, the 'Postage Stamp', is just 112 metres long.
+T: The Postage Stamp
+S: The club was founded in 1878 with only five holes and now has 45. Its Old Course has hosted the Open Championship ten times, most recently in 2024. Its par-3 8th hole, the Postage Stamp, is only 112 metres long, but its tiny green covers just 245 square metres.
+V: 1878; five holes; 45 holes; 2024 for the tenth time; Postage Stamp; 112 m; 245 m2
+
+valderrama-1997 | Golf | 4 | 10 | Sotogrande | Spain | Real Club Valderrama, Sotogrande | 1997 | Valderrama Golf Club
+C: In 1997 this resort's Valderrama course hosted the first Ryder Cup ever held in continental Europe.
+T: The Ryder Cup goes south
+S: Valderrama hosted the Ryder Cup in 1997, the first time the event had been held outside the United States or the United Kingdom. The club is in a Mediterranean resort a few miles up the coast from the Strait of Gibraltar and has a single 18-hole course, plus a 9-hole par 3 course.
+V: 1997; first time the event had been held outside; Strait of Gibraltar; 18-hole; 9-hole
+
+thomond-park-1978 | Rugby | 3 | 10 | Limerick | Ireland | Thomond Park, Limerick | 1978 | Thomond Park
+C: Munster beat the All Blacks 12–0 in 1978 at Thomond Park, the rugby ground of this city on the Shannon.
+T: Twelve thousand witnesses
+S: On 31 October 1978 Munster beat New Zealand's All Blacks 12–0 in front of 12,000 fans at Thomond Park. The ground was later rebuilt, and since its redevelopment in 2008 it has held 25,600 people. Munster were also unbeaten there in European competition from 1995 until 2007.
+V: 31 October 1978; 12–0; 12,000; 2008; 25,600; 1995; 2007
+
+aviva-lansdowne | Rugby | 3 | 10 | Dublin | Ireland | Aviva Stadium, Dublin | 2010 | Aviva Stadium
+C: The national rugby team plays at the Aviva Stadium, on the old Lansdowne Road site in this capital.
+T: Built on Lansdowne Road
+S: The Aviva Stadium, which holds 51,711 people, all seated, was built on the site of the old Lansdowne Road stadium, which was demolished in 2007. It is home to both the national rugby team and the national football team. During UEFA competitions it is called the Dublin Arena.
+V: 51,711; Lansdowne Road; 2007; Dublin Arena
+
+bastad-tennis | Tennis | 4 | 10 | Båstad | Sweden | Båstad tennis stadium | 1948 | Båstad
+C: The largest tennis centre court in its country, holding more than 5,000, is in this summer resort.
+T: A summer tennis town
+S: Båstad has about 7,000 permanent residents, but its population more than doubles between April and September, and grows even larger in July. The resort is well known for tennis, and its centre court, the largest in Sweden, holds more than 5,000 spectators.
+V: 7,000; April and September; July; largest centre court in Sweden; 5,000
+
+herzogenaurach-dassler | Football | 4 | 10 | Herzogenaurach | Germany | Herzogenaurach | 1948 | Herzogenaurach
+C: Two rival sportswear giants, founded by feuding brothers in 1948, are based in this small Bavarian town.
+T: Brothers on opposite banks
+S: Adidas and Puma were founded by the brothers Adolf and Rudolf Dassler after a bitter family split in 1948. Both companies still have their headquarters in the town, which is named after the Aurach river and is 23 kilometres from Nuremberg. The car parts maker Schaeffler is also based there.
+V: Adolf Dassler; Rudolf Dassler; 1948; Aurach; 23 km; Schaeffler
+
+fifa-zurich | Football | 3 | 10 | Zürich | Switzerland | FIFA headquarters, Zürichberg | 2006 | FIFA headquarters
+C: FIFA's headquarters, with most of its floors underground, stands on a wooded hill in this Swiss city.
+T: Two thirds underground
+S: FIFA has had its headquarters in this complex on the Zürichberg hill since it was completed in 2006. The main building has only two upper levels but five underground levels, so two thirds of it lies below ground. It also has a meditation room and full-size football and beach football pitches.
+V: 2006; Zürichberg; two upper levels; five underground levels; two thirds; meditation room

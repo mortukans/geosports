@@ -1,0 +1,319 @@
+# Batch 4: South America
+pele-1000-maracana | Football | 2 | 10 | Rio de Janeiro | Brazil | Maracanã Stadium, Rio de Janeiro | 1969 | Pelé | Maracanã Stadium
+C: Pelé scored his 1,000th goal, a penalty against Vasco da Gama, in this city's giant stadium in 1969.
+T: The thousandth goal
+S: On 19 November 1969 Pelé scored his 1,000th goal from a penalty kick against Vasco da Gama at the Maracanã. Fans had waited weeks for the moment, and the game stopped while crowds swarmed the pitch. Pelé dedicated the goal to the children of Brazil.
+V: 19 November 1969; 1,000th goal; Vasco da Gama; penalty
+
+rio-2016 | Olympics | 1 | 15 | Rio de Janeiro | Brazil | Maracanã Stadium, Rio de Janeiro | 2016 | 2016 Summer Olympics | Maracanã Stadium
+C: The first Olympic Games ever held in South America opened in this city in August 2016.
+T: A team without a country
+S: The 2016 Games ran from 5 to 21 August, the first ever held in South America. More than 11,000 athletes took part, and a Refugee Olympic Team competed for the first time. Golf and rugby sevens joined the programme, golf for the first time since 1904.
+V: 5 to 21 August; first; 11,000; Refugee Olympic Team; 1904
+
+santos-fc-1912 | Football | 3 | 10 | Santos | Brazil | Vila Belmiro, Santos | 1912 | Santos FC | Santos, São Paulo
+C: Pelé spent almost his whole club career at the team from this Atlantic port city, founded in 1912.
+T: The club that toured the world
+S: Santos FC was founded on 14 April 1912 and plays at the small Vila Belmiro stadium. With Pelé in the side in the 1960s, it won the Copa Libertadores in 1962 and 1963 and toured the world playing exhibition matches. The club has never been relegated from the top division.
+V: 14 April 1912; Vila Belmiro; 1962; 1963; Pelé
+
+sao-silvestre-1925 | Athletics | 2 | 15 | São Paulo | Brazil | Avenida Paulista, São Paulo | 1925 | Saint Silvester Road Race | São Paulo
+C: Runners have raced through this megacity on New Year's Eve, along Avenida Paulista, since 1925.
+T: The last race of the year
+S: The São Silvestre race is held on 31 December every year and was first run in 1925. It was started by journalist Cásper Líbero, who had seen a night race in Paris. The course is 15 kilometres long and finishes on Avenida Paulista.
+V: 31 December; 1925; Cásper Líbero; 15 km; Avenida Paulista
+
+manaus-2014 | Football | 4 | 10 | Manaus | Brazil | Arena da Amazônia, Manaus | 2014 | Arena da Amazônia
+C: England played Italy at the 2014 World Cup in this Amazon rainforest city, far up the river.
+T: A stadium shaped like a basket
+S: The Arena da Amazônia was built for the 2014 World Cup on the site of the old Vivaldão stadium. Its design was inspired by the straw baskets made in the region. It hosted four group matches, including Italy's 2–1 win over England on 14 June 2014.
+V: Vivaldão; basket; four; 2014
+
+river-plate-1978 | Football | 2 | 10 | Buenos Aires | Argentina | Estadio Monumental, Buenos Aires | 1978 | Estadio Monumental Antonio Vespucio Liberti
+C: The hosts won the 1978 World Cup final at River Plate's 'Monumental' in this capital city.
+T: Ticker tape in the Monumental
+S: River Plate's stadium opened in 1938 and is the largest in Argentina. On 25 June 1978 it staged the World Cup final, where the hosts beat the Netherlands 3–1 after extra time, with Mario Kempes scoring twice. Fans covered the pitch in torn paper, a celebration known as ticker tape.
+V: 1938; largest; 1978; Netherlands; 3–1; Kempes
+
+palermo-polo | Other | 3 | 10 | Buenos Aires | Argentina | Campo Argentino de Polo, Palermo, Buenos Aires | 1893 | Argentine Open Polo Championship | Campo Argentino de Polo
+C: Polo's most important tournament, the Argentine Open, has been played in this capital since 1893.
+T: The cathedral of polo
+S: The Argentine Open is the most important polo tournament in the world and was first played in 1893. Since 1928 it has been held at the Campo Argentino de Polo in the Palermo district, known as the Cathedral of Polo. Only teams with the highest handicaps can enter.
+V: 1893; Palermo; Cathedral of Polo
+
+messi-rosario | Football | 2 | 15 | Rosario | Argentina | Rosario | 1987 | Lionel Messi | Rosario
+C: Lionel Messi was born in 1987 in this city on the Paraná River and started out at Newell's Old Boys.
+T: A contract on a napkin
+S: Lionel Messi was born on 24 June 1987 and joined Newell's Old Boys at the age of six. At ten he was diagnosed with a growth hormone deficiency. Barcelona agreed to pay for his treatment, and their first offer to him was famously written on a paper napkin.
+V: 24 June 1987; Newell's Old Boys; growth hormone deficiency; napkin
+
+rally-argentina | Motorsport | 4 | 20 | Villa Carlos Paz | Argentina | Villa Carlos Paz, Córdoba | 1980 | Rally Argentina | Villa Carlos Paz
+C: The World Rally Championship's Argentine round is based in this lakeside resort in the Córdoba hills.
+T: El Condor and the water splash
+S: Rally Argentina has been part of the World Rally Championship since 1980. Its gravel stages in the hills of Córdoba province include El Condor, a high and rocky stage often covered in fog. Huge crowds gather at the water splash, where cars plough through rivers.
+V: 1980; Córdoba; El Condor
+
+cerro-catedral | Winter sports | 3 | 15 | San Carlos de Bariloche | Argentina | Cerro Catedral | 1938 | Cerro Catedral
+C: South America's biggest ski area, Cerro Catedral, rises above this Patagonian lakeside city.
+T: Skiing in Patagonia
+S: x
+V: Bariloche
+
+aconcagua-1897 | Other | 2 | 30 | Aconcagua | Argentina | Aconcagua, Mendoza Province | 1897 | Aconcagua
+C: The highest mountain outside Asia, at 6,961 metres, was first climbed by Matthias Zurbriggen in 1897.
+T: The highest outside Asia
+S: At 6,961 metres, the mountain is the highest in both the Southern and the Western Hemisphere. Swiss guide Matthias Zurbriggen first reached the summit on 14 January 1897. Its normal route needs no technical climbing, but the altitude and weather make it a serious challenge.
+V: 6,961; Matthias Zurbriggen; 14 January 1897
+
+fangio-balcarce | Formula 1 | 4 | 15 | Balcarce | Argentina | Juan Manuel Fangio Museum, Balcarce | 1957 | Juan Manuel Fangio | Balcarce
+C: Five-time Formula 1 champion Juan Manuel Fangio was born in this town in 1911, home to his museum.
+T: Five titles, four teams
+S: Juan Manuel Fangio won the Formula 1 world championship five times, in 1951 and from 1954 to 1957, a record that stood for 46 years. He won his titles with four different teams. He was born in 1911 in the town, which now holds a museum dedicated to him.
+V: 1911; five; 1951; 1957; four different teams; 46 years
+
+termas-motogp | Motorsport | 5 | 15 | Termas de Río Hondo | Argentina | Autódromo Termas de Río Hondo | 2014 | Autódromo Termas de Río Hondo
+C: This spa town in Santiago del Estero province brought MotoGP back to the country in 2014.
+T: A circuit in a spa town
+S: x
+V: 2014
+
+portillo-1966 | Winter sports | 4 | 15 | Portillo | Chile | Portillo, Los Andes | 1966 | Portillo, Chile
+C: The first world alpine ski championships held in the Southern Hemisphere came to this Andes resort in 1966.
+T: The yellow hotel by the lake
+S: x
+V: 1966
+
+ciclovia-bogota | Cycling | 2 | 15 | Bogotá | Colombia | Ciclovía, Bogotá | 1974 | Ciclovía
+C: Every Sunday since 1974, more than 120 km of this capital's streets have been closed to cars for cyclists.
+T: Streets without cars
+S: x
+V: Bogotá; 1974
+
+bernal-zipaquira | Cycling | 4 | 15 | Zipaquirá | Colombia | Zipaquirá | 2019 | Egan Bernal | Zipaquirá
+C: Egan Bernal, the first Latin American to win the Tour de France, grew up in this salt-mining town.
+T: The youngest in 110 years
+S: Egan Bernal was born in Bogotá in 1997 and grew up in the town, where he started out in mountain biking. In 2019 he won the Tour de France, becoming the first Latin American winner and the youngest champion in 110 years. In 2021 he also won the Giro d'Italia.
+V: 1997; mountain biking; 2019; first Latin American; 2021 Giro
+
+pajon-medellin | Cycling | 3 | 10 | Medellín | Colombia | Medellín | 2012 | Mariana Pajón | Medellín
+C: BMX racer Mariana Pajón, Olympic champion in 2012 and 2016, comes from this city of eternal spring.
+T: Queen of BMX
+S: x
+V: 2012; 2016
+
+quito-atahualpa | Football | 3 | 10 | Quito | Ecuador | Estadio Olímpico Atahualpa, Quito | 1951 | Estadio Olímpico Atahualpa
+C: Visiting national teams struggle for breath at this capital's Atahualpa stadium, about 2,800 m up.
+T: Home advantage in thin air
+S: x
+V: 2,7
+
+jefferson-perez-cuenca | Athletics | 4 | 15 | Cuenca | Ecuador | Cuenca | 1996 | Jefferson Pérez | Cuenca, Ecuador
+C: Race walker Jefferson Pérez, his country's first Olympic medallist in 1996, comes from this Andean city.
+T: A walk of thanks
+S: x
+V: 1996
+
+parque-central-1930 | Football | 3 | 10 | Montevideo | Uruguay | Gran Parque Central, Montevideo | 1930 | Estadio Gran Parque Central
+C: One of the two very first World Cup matches was played on 13 July 1930 at Nacional's ground in this city.
+T: Kick-off for the World Cup
+S: x
+V: 13 July 1930
+
+punta-del-este-eprix | Motorsport | 3 | 15 | Punta del Este | Uruguay | Punta del Este Street Circuit | 2014 | Punta del Este ePrix | Punta del Este
+C: Electric Formula E cars raced past the beaches of this glamorous seaside resort in the 2010s.
+T: x
+S: x
+V: 2014
+
+chacaltaya | Winter sports | 5 | 20 | Chacaltaya | Bolivia | Chacaltaya ski resort | 1939 | Chacaltaya
+C: This mountain once had the world's highest ski lift, but the glacier it served melted away by 2009.
+T: x
+S: x
+V: 2009
+
+aparicio-maracaibo | Baseball | 4 | 15 | Maracaibo | Venezuela | Maracaibo | 1984 | Luis Aparicio | Maracaibo
+C: Shortstop Luis Aparicio, the first Venezuelan in baseball's Hall of Fame, was born in this lake city.
+T: x
+S: x
+V: 1984
+
+bourda-georgetown | Cricket | 4 | 10 | Georgetown | Guyana | Bourda, Georgetown | 1930 | Bourda | Georgetown, Guyana
+C: The only Test cricket ground in South America, Bourda, stands in this capital city below sea level.
+T: x
+S: x
+V: 1930
+
+medina-maresias | Other | 4 | 15 | Maresias | Brazil | Maresias, São Sebastião | 2014 | Gabriel Medina | Maresias
+C: Surfer Gabriel Medina, his country's first world champion in 2014, grew up on this beach.
+T: x
+S: x
+V: 2014
+
+capoeira-salvador | Other | 3 | 15 | Salvador | Brazil | Salvador, Bahia | 2014 | Capoeira | Salvador, Bahia
+C: Capoeira, a martial art disguised as a dance, grew up among enslaved Africans around this Bahian city.
+T: x
+S: x
+V: 2014
+
+kuerten-florianopolis | Tennis | 3 | 15 | Florianópolis | Brazil | Florianópolis | 1997 | Gustavo Kuerten | Florianópolis
+C: Gustavo 'Guga' Kuerten, three-time French Open champion, was born in this island city.
+T: x
+S: x
+V: 1997
+
+ginobili-bahia-blanca | Basketball | 4 | 15 | Bahía Blanca | Argentina | Bahía Blanca | 2004 | Manu Ginóbili | Bahía Blanca
+C: Manu Ginóbili, Olympic champion in 2004 and four-time NBA winner, grew up in this port, its basketball capital.
+T: x
+S: x
+V: 2004
+
+santiago-1962 | Football | 2 | 10 | Santiago | Chile | Estadio Nacional, Santiago | 1962 | Estadio Nacional Julio Martínez Prádanos
+C: Brazil beat Czechoslovakia 3–1 in the 1962 World Cup final in this capital's national stadium.
+T: x
+S: x
+V: 1962
+
+# ---- stubs filled after reading the articles
+cerro-catedral | Winter sports | 3 | 15 | San Carlos de Bariloche | Argentina | Cerro Catedral, Bariloche | | San Carlos de Bariloche
+C: The largest ski resort in South America, Cerro Catedral, rises above this Patagonian lakeside city.
+T: Skiing in Patagonia
+S: The nearby Cerro Catedral is the largest ski resort in South America, which makes the city a winter sports capital. It is also a traditional destination for student tourism, as school groups from all over the country travel there to celebrate the end of their secondary studies. Its lakeside setting has earned it comparisons with the Alps.
+V: largest ski resort in South America; student tourism
+
+termas-motogp | Motorsport | 5 | 15 | Termas de Río Hondo | Argentina | Autódromo Termas de Río Hondo | 2014 | Autódromo Termas de Río Hondo
+C: MotoGP came back to the country in 2014, after fifteen years away, at a circuit in this spa town.
+T: Rebuilt for the bikes
+S: The circuit opened in 2008 and was completely rebuilt in 2012 to a design by the Italian Jarno Zaffelli. In 2014 it brought Grand Prix motorcycle racing back to Argentina after fifteen years. Touring cars of the WTCC also raced there in 2013, and the track is about 4.8 kilometres long.
+V: 2008; 2012; Jarno Zaffelli; 2014; fifteen years; 2013
+
+portillo-1966 | Winter sports | 4 | 15 | Portillo | Chile | Hotel Portillo | 1966 | Portillo, Chile
+C: The 1966 Alpine World Ski Championships, won big by Jean-Claude Killy, were held at this Andes resort.
+T: Killy's breakthrough
+S: The resort hosted the Alpine World Ski Championships in August 1966, the event where Jean-Claude Killy emerged as a star by winning the downhill and the combined. Its hotel sits 2,880 metres above sea level, about 160 kilometres by road from Santiago, and the resort has 35 named runs and 14 lifts.
+V: August 1966; Killy; downhill and combined; 2,880 m; 160 km; 35 named runs; 14 lifts
+
+ciclovia-bogota | Cycling | 2 | 15 | Bogotá | Colombia | Ciclovía, Bogotá | 1974 | Ciclovía | Bogotá
+C: Every Sunday since 1974, more than 120 km of this capital's streets have been closed to cars.
+T: Streets without cars
+S: The first car-free Sunday took place in December 1974, organised by Jaime Ortiz Mariño and other cycling fans. Every Sunday and public holiday from 7 a.m. to 2 p.m., main streets are closed to cars so people can cycle, run and skate. About 2 million people use more than 120 kilometres of car-free streets.
+V: December 1974; Jaime Ortiz Mariño; 7 am until 2 pm; 2 million; 120 km
+
+pajon-medellin | Cycling | 3 | 10 | Medellín | Colombia | Medellín | 2012 | Mariana Pajón | Medellín
+C: BMX racer Mariana Pajón, Olympic champion in 2012 and 2016, has a BMX track named after her in this city.
+T: Queen of BMX
+S: Mariana Pajón won BMX gold at the London Olympics on 10 August 2012 and again at Rio in 2016, becoming the first Colombian with two Olympic gold medals. She also carried the flag in 2012. A BMX circuit in her home city was named after her, and she won the 2016 world title there.
+V: 10 August 2012; 2016; first Colombian to win two Olympic gold medals; flag-bearer; Queen of BMX
+
+quito-atahualpa | Football | 3 | 10 | Quito | Ecuador | Estadio Olímpico Atahualpa, Quito | 1951 | Atahualpa Olympic Stadium
+C: Visiting national teams struggle for breath at this capital's Atahualpa stadium, 2,782 metres up.
+T: Home advantage in thin air
+S: The stadium was built in 1951 and named after the Inca emperor Atahualpa. At an elevation of 2,782 metres, the thin air has helped the home national team beat Brazil twice, Argentina twice and Paraguay three times. It holds 35,258 people.
+V: 1951; Inca Emperor; 2,782; Brazil twice; Paraguay three times; 35,258
+
+jefferson-perez-cuenca | Athletics | 4 | 15 | Cuenca | Ecuador | Cuenca | 1996 | Jefferson Pérez | Cuenca, Ecuador
+C: Race walker Jefferson Pérez, his country's first Olympic champion in 1996, was born in this Andean city.
+T: A 459 km walk home
+S: Jefferson Pérez won the 20 km walk at the 1996 Atlanta Olympics, the youngest Olympic race walk champion ever. Afterwards he made a 459-kilometre pilgrimage, walking, jogging and running from Quito's Franciscan cathedral back to his home town. He added a silver medal at the 2008 Beijing Olympics.
+V: 1996; youngest ever Olympic race walk champion; 459 km; Franciscan cathedral; 2008
+
+parque-central-1930 | Football | 3 | 10 | Montevideo | Uruguay | Gran Parque Central, Montevideo | 1930 | Estadio Gran Parque Central
+C: One of the two very first World Cup matches was played on 13 July 1930 at Nacional's ground in this city.
+T: The oldest stadium in the Americas
+S: Built in 1900, the Gran Parque Central is the oldest stadium still in use in the Americas. On 13 July 1930 it hosted one of the first two matches in World Cup history, in which the United States beat Belgium 3–0. The other opening match, France against Mexico, was played at the same time across the city.
+V: 1900; oldest current stadium in America; 13 July 1930; United States defeated Belgium 3–0
+
+punta-del-este-eprix | Motorsport | 3 | 15 | Punta del Este | Uruguay | Punta del Este Street Circuit | 2014 | Punta del Este ePrix | Punta del Este
+C: Electric Formula E cars raced along the harbour of this glamorous seaside resort three times from 2014.
+T: Electric cars by the harbour
+S: The Punta del Este ePrix was first raced in the 2014–15 Formula E season and held three times, the last in 2018. The 2.785-kilometre street circuit ran along the resort's harbour, had 20 turns and was based on a former TC2000 track. Sébastien Buemi won the race twice.
+V: 2014–15; 2018; 2.785; 20 turns; TC2000; Buemi
+
+chacaltaya | Winter sports | 5 | 20 | Chacaltaya | Bolivia | Chacaltaya ski area | 1939 | Chacaltaya
+C: This 5,395-metre mountain had the world's highest lift-served ski area, until its glacier vanished by 2009.
+T: A ski tow from a car engine
+S: The glacier on the mountain was the country's only ski resort and the highest lift-served ski area in the world. Its rope tow, the first in South America, was built in 1939 using an automobile engine. The glacier, as old as 18,000 years, shrank to almost nothing by 2007 and was completely gone by 2009.
+V: highest lift-served ski area; 1939; automobile engine; 18,000 years; 2007; 2009
+
+aparicio-maracaibo | Baseball | 4 | 15 | Maracaibo | Venezuela | Maracaibo | 1984 | Luis Aparicio | Maracaibo
+C: Shortstop Luis Aparicio, the first Venezuelan in baseball's Hall of Fame, was born in this lake city.
+T: The son of El Grande
+S: Luis Aparicio's father, known as El Grande, was a notable shortstop who owned a winter league team. His son won the American League Rookie of the Year award in 1956 after leading the league in stolen bases, the first Latin American player to win it. In 1984 he became the first Venezuelan in the Hall of Fame.
+V: El Grande; Rookie of the Year Award in 1956; stolen bases; first Latin American; 1984
+
+bourda-georgetown | Cricket | 4 | 10 | Georgetown | Guyana | Bourda, Georgetown | 1930 | Bourda
+C: Bourda, a Test cricket ground surrounded by a moat, stands in this capital on the South American mainland.
+T: A cricket ground with a moat
+S: Bourda is one of only two cricket stadiums on the South American mainland and has hosted Test matches for the West Indies. It is the only one surrounded by a moat, dug for flood prevention and drainage. The ground was dubbed The Cornerstone in 1930 after a match against a visiting England side.
+V: one of the two cricket stadiums in the South American mainland; moat; Cornerstone; 1930
+
+medina-maresias | Other | 4 | 15 | São Sebastião | Brazil | Maresias, São Sebastião | 2014 | Gabriel Medina | São Sebastião, São Paulo
+C: Surfer Gabriel Medina, world champion in 2014, 2018 and 2021, grew up on Maresias beach in this coastal town.
+T: Surfing from age four
+S: Gabriel Medina was born in 1993 and raised in the district of Maresias. He started surfing at the age of four and won his first national title at 11. He became the first Brazilian world surfing champion in 2014, won again in 2018 and 2021, and took a bronze medal at the 2024 Olympics.
+V: 1993; Maresias; age four; 11; 2014, 2018 and 2021; 2024
+
+capoeira-salvador | Other | 3 | 15 | Salvador | Brazil | Salvador, Bahia | 2014 | Capoeira | Salvador, Bahia
+C: Capoeira, a martial art played like a dance to the twang of a berimbau, grew up in this Bahian capital.
+T: A fight inside a circle
+S: Capoeira is played inside a ceremonial circle to music led by a bow-shaped instrument called the berimbau. Its basic movement is the ginga, a rhythmic sidestep, mixed with kicks, sweeps and cartwheels. The two masters who shaped the modern art both came from Bahia, and in 2014 UNESCO gave capoeira protected heritage status.
+V: ceremonial circle; berimbau; ginga; cartwheels; Bahia; 2014
+
+kuerten-florianopolis | Tennis | 3 | 15 | Florianópolis | Brazil | Florianópolis | 2001 | Gustavo Kuerten | Florianópolis
+C: Gustavo 'Guga' Kuerten, three-time French Open champion, was born in this southern island city.
+T: A heart drawn in the clay
+S: Gustavo Kuerten won the French Open in 1997, 2000 and 2001, along with the 2000 Masters Cup. After beating Àlex Corretja in the 2001 final he drew a big heart on the red clay with his racket. He is widely regarded as the best Brazilian tennis player of all time.
+V: 1997, 2000, and 2001; Corretja; heart on the red clay; best Brazilian tennis player
+
+ginobili-bahia-blanca | Basketball | 4 | 15 | Bahía Blanca | Argentina | Bahía Blanca | 2004 | Manu Ginóbili | Bahía Blanca
+C: Manu Ginóbili, Olympic champion in 2004 and four-time NBA winner, was born in this Atlantic port in 1977.
+T: Gold in Athens
+S: Manu Ginóbili was born on 28 July 1977 into a basketball family. He led his country to the gold medal at the 2004 Athens Olympics, where he was named the tournament's most valuable player. With the San Antonio Spurs, he, Tim Duncan and Tony Parker formed a Big Three that won four NBA championships.
+V: 28th of July 1977; 2004; Most Valuable Player; Big Three; four NBA championships
+
+santiago-1962 | Football | 2 | 10 | Santiago | Chile | Estadio Nacional, Santiago | 1962 | Estadio Nacional Julio Martínez Prádanos
+C: Brazil beat Czechoslovakia 3–1 in the 1962 World Cup final in this capital's national stadium.
+T: Modelled on Berlin
+S: The national stadium was inaugurated on 3 December 1938, with a design based on the Olympic Stadium in Berlin. It hosted the 1962 World Cup final, won 3–1 by Brazil. The 1959 world basketball championship was also played outdoors there, because the indoor arena intended for it was not ready.
+V: 3 December 1938; Olympiastadion in Berlin; 3–1; 1959 World Basketball Championship; outdoors
+
+rio-2016 | Olympics | 1 | 15 | Rio de Janeiro | Brazil | Maracanã Stadium, Rio de Janeiro | 2016 | 2016 Summer Olympics | Maracanã Stadium
+C: The first Olympic Games ever held in South America opened in this city in August 2016.
+T: A team without a country
+S: The city was chosen at an IOC session in Copenhagen on 2 October 2009. In 2016, 11,238 athletes from 207 nations took part, including first-time entrants Kosovo, South Sudan and the Refugee Olympic Team. Rugby sevens and golf were part of the programme, with medals in 306 events.
+V: 2 October 2009; 11,238; 207 nations; Kosovo; South Sudan; Refugee Olympic Team; 306
+
+santos-fc-1912 | Football | 3 | 10 | Santos | Brazil | Vila Belmiro, Santos | 1912 | Santos FC | Santos, São Paulo
+C: Pelé spent almost his whole club career at the team from this Atlantic port city, founded in 1912.
+T: Libertadores with Pelé
+S: Santos FC was founded in 1912 and plays at the small Vila Belmiro stadium. With Pelé in the side, the club won the Copa Libertadores in 1962 and 1963, becoming one of the most famous teams in the world. It has also produced later stars such as Neymar.
+V: 1912; Vila Belmiro; 1962; 1963; Pelé; Neymar
+
+river-plate-1978 | Football | 2 | 10 | Buenos Aires | Argentina | Estadio Monumental, Buenos Aires | 1978 | Estadio Monumental Antonio Vespucio Liberti
+C: The hosts won the 1978 World Cup final at River Plate's 'Monumental' in this capital city.
+T: The biggest in South America
+S: River Plate's Monumental is the largest stadium in both Argentina and all of South America, with a capacity of 85,018. It was the main venue of the 1951 Pan American Games and hosted the 1978 World Cup final between Argentina and the Netherlands. It has also staged four Copa América finals.
+V: largest stadium in both Argentina and all of South America; 85,018; 1951 Pan American Games; Netherlands; four finals of the Copa América
+
+aconcagua-1897 | Other | 2 | 30 | Aconcagua | Argentina | Aconcagua, Mendoza Province | 1897 | Aconcagua
+C: The highest mountain outside Asia, almost 7,000 metres tall, was first climbed by Matthias Zurbriggen in 1897.
+T: The highest outside Asia
+S: At 6,967 metres, the mountain is the highest outside Asia and the second most topographically prominent peak in the world. Swiss guide Matthias Zurbriggen first reached the summit on 14 January 1897. Its normal route needs no technical climbing, but the altitude and weather make it a serious challenge.
+V: 6,967; second-most topographically prominent; Matthias Zurbriggen; 14 January 1897
+
+fangio-balcarce | Formula 1 | 4 | 15 | Balcarce | Argentina | Juan Manuel Fangio Museum, Balcarce | 1957 | Juan Manuel Fangio | Balcarce, Buenos Aires
+C: Five-time Formula 1 champion Juan Manuel Fangio was born in this town in 1911, home to his museum.
+T: Five titles, four teams
+S: Juan Manuel Fangio won the Formula 1 world championship five times, in 1951 and from 1954 to 1957, a record that stood for 46 years. He won his titles with four different teams. He was born in 1911 in the town, which now holds a museum dedicated to him.
+V: 1911; five; 1951; 1957; four different teams; 46 years
+
+cerro-catedral | Winter sports | 3 | 15 | San Carlos de Bariloche | Argentina | Cerro Catedral, Bariloche | | San Carlos de Bariloche
+C: The largest ski resort in South America, Cerro Catedral, rises above this Patagonian lakeside city.
+T: Skiing in Patagonia
+S: The city lies in the foothills of the Patagonian Andes on the southern shore of Nahuel Huapi Lake, with 135,755 people at the 2022 census. The nearby Cerro Catedral is the largest ski resort in South America. The city is also a traditional destination for school groups celebrating the end of secondary school.
+V: Nahuel Huapi; 135,755; largest ski resort in South America; student tourism
+
+aparicio-maracaibo | Baseball | 4 | 15 | Maracaibo | Venezuela | Maracaibo | 1984 | Luis Aparicio | Maracaibo
+C: Shortstop Luis Aparicio, the first player from his country in baseball's Hall of Fame, was born in this city.
+T: The son of El Grande
+S: Luis Aparicio's father, known as El Grande, was a notable shortstop who owned a winter league team. His son won the American League Rookie of the Year award in 1956 after leading the league in stolen bases, the first Latin American player to win it. In 1984 he became the first Venezuelan in the Hall of Fame.
+V: El Grande; Rookie of the Year Award in 1956; stolen bases; first Latin American; 1984

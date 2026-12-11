@@ -1,0 +1,42 @@
+# Special: Cricket's great grounds (Cricket)
+cgg-sydney | Cricket | 2 | 10 | Sydney | Australia | Sydney Cricket Ground, Moore Park | 1854 | Sydney Cricket Ground
+C: This harbour city's cricket ground began life as a soldiers' Garrison Ground, opened in 1854.
+T: Built by Bradman's father
+S: The ground was first opened in February 1854 and was known as the Garrison Ground. In the 1890s a cycling track was built around it, and one of the carpenters who made the formwork was George Bradman, the father of Don Bradman. In 1898 floodlights were put up over the track for night racing.
+V: February 1854; Garrison Ground; George Bradman; 1898; floodlights
+
+cgg-mumbai | Cricket | 2 | 10 | Mumbai | India | Wankhede Stadium, Mumbai | 2011 | Wankhede Stadium
+C: The hosts won the 2011 Cricket World Cup final at the Wankhede Stadium in this city.
+T: Champions at home
+S: Wankhede Stadium was built in about 13 months and opened in time for a Test against the West Indies in 1975. In the 2011 World Cup final India beat Sri Lanka there, becoming the first country to win the Cricket World Cup on home soil. It also hosted the last match of Sachin Tendulkar's career.
+V: 13 months; 1975; 2011 Cricket World Cup Final; Sri Lanka; first country to win the Cricket World Cup on home soil; Tendulkar
+
+cgg-bridgetown | Cricket | 3 | 10 | Bridgetown | Barbados | Kensington Oval, Bridgetown | 1930 | Kensington Oval
+C: Kensington Oval, home of cricket on its island since 1882, stands in the western part of this capital.
+T: The Pickwick Cricket Club
+S: Cricket at the Oval began in 1882 when the Pickwick Cricket Club took over the ground. The first international match came in 1895, and the first Test, a draw between the West Indies and England, in January 1930. The stands were rebuilt for the 2007 World Cup at a cost of 45 million US dollars.
+V: 1882; Pickwick Cricket Club; 1895; January 1930; 2007 Cricket World Cup; US$45 Million
+
+cgg-sharjah | Cricket | 3 | 10 | Sharjah | United Arab Emirates | Sharjah Cricket Stadium | 1986 | Sharjah Cricket Stadium
+C: Javed Miandad hit a last-ball six to win a 1986 final here, at the ground with the most internationals.
+T: Six off the last ball
+S: The stadium in this desert emirate hosted its first international matches in April 1984. On 18 April 1986 Javed Miandad, on 116 not out, hit a six off the last ball to beat India in the Austral-Asia Cup final. By October 2025 it had hosted 318 international matches, more than any other ground.
+V: April 1984; 18 April 1986; Javed Miandad; 116*; last-ball six; 318 matches
+
+cgg-manchester | Cricket | 3 | 10 | Manchester | England, UK | Old Trafford Cricket Ground | 1956 | Old Trafford Cricket Ground
+C: Jim Laker took 19 wickets in one Test in 1956 at the Old Trafford cricket ground in this city.
+T: Nineteen for ninety
+S: Old Trafford opened in 1857 and has been home to Lancashire since 1864, making it England's second-oldest Test venue. In 1956 Jim Laker became the first bowler to take all ten wickets in a Test innings, and finished the match with 19 wickets for 90 runs, a record never matched in Test or first-class cricket.
+V: 1857; 1864; second oldest Test venue; 1956; Jim Laker; 19 wickets for 90 runs; unmatched
+
+cgg-london-oval | Cricket | 3 | 10 | London | England, UK | The Oval, Kennington | 1880 | The Oval
+C: The country's first home Test in 1880, and the defeat that created the Ashes, were both at this city's Oval.
+T: An obituary for English cricket
+S: The Oval has been the home of Surrey since 1845, and in September 1880 it hosted the first Test match in England. In 1882 Australia won there by seven runs within two days, and the Sporting Times printed a mocking obituary for English cricket. That joke led to the Ashes trophy, still played for today.
+V: 1845; September 1880; 1882; seven runs; Sporting Times; obituary; Ashes
+
+cgg-sheffield | Cricket | 4 | 10 | Sheffield | England, UK | Bramall Lane, Sheffield | 1902 | Bramall Lane
+C: A football ground that began as a cricket ground staged a Test against Australia in 1902 in this city.
+T: Test cricket at a football ground
+S: Bramall Lane was originally a cricket ground, named after the Bramall family of file makers. In 1902 it staged a Test between England and Australia, and in 1912 an FA Cup final replay. It has been the home of Sheffield United since 1889 and is the oldest major stadium in the world still hosting professional football.
+V: cricket ground; Bramall family; 1902; Australia; 1912; 1889; oldest major stadium

@@ -1,0 +1,108 @@
+# Batch 12: more places (difficulty 2-3)
+hinkle-fieldhouse | Basketball | 3 | 10 | Indianapolis | Indiana, USA | Hinkle Fieldhouse, Butler University | 1928 | Hinkle Fieldhouse
+C: The final scenes of the basketball film 'Hoosiers' were shot in a 1928 college fieldhouse in this city.
+T: The biggest arena in the land
+S: Hinkle Fieldhouse, on the campus of Butler University, was completed in early 1928 and was the largest basketball arena in the United States until 1950. It was renamed in 1966 after Butler's long-time coach Tony Hinkle. The 1986 film Hoosiers, inspired by tiny Milan High School's title win, filmed its championship game there.
+V: Butler University; 1928; largest basketball arena in the U.S. until 1950; 1966; Hoosiers (1986); Milan
+
+belfry-ryder-cup | Golf | 3 | 10 | Wishaw | England, UK | The Belfry, Wishaw | 1985 | The Belfry
+C: The Belfry, a golf resort near Birmingham that has hosted the Ryder Cup four times, is in this village.
+T: Four Ryder Cups
+S: The Belfry has hosted the Ryder Cup four times and has staged more than twenty European Tour events. Besides its golf courses, the resort has a 4-star hotel, tennis courts and a leisure spa, and in 2013 it went through a comprehensive refurbishment.
+V: four times; more than twenty European Tour; 4-star hotel; tennis courts; 2013
+
+birkdale-southport | Golf | 3 | 10 | Southport | England, UK | Royal Birkdale Golf Club | 1889 | Royal Birkdale Golf Club
+C: Royal Birkdale, among the dunes of this seaside town, has hosted the Open Championship eleven times.
+T: The first 62 in a major
+S: The club was founded in 1889 as Birkdale Golf Club, later moved to its present site in the dunes and became Royal in 1951. It has hosted the Open Championship eleven times between 1954 and 2026. In 2017 Branden Grace became the first player in major championship history to score 62 in a single round there.
+V: 1889; Royal" status in 1951; eleven times between 1954 and 2026; 62; Branden Grace
+
+muirfield-1744 | Golf | 3 | 10 | Gullane | Scotland, UK | Muirfield, Gullane | 1744 | Muirfield
+C: Muirfield, home of a golf club whose records go back to 1744, overlooks the sea at this village.
+T: Thirteen rules of golf
+S: Muirfield is the home of The Honourable Company of Edinburgh Golfers and overlooks the Firth of Forth. The club's records go back continuously to 1744, when it produced thirteen Rules of Golf for its first competition, played at Leith Links for a Silver Club. It is one of the courses that host the Open Championship.
+V: Honourable Company of Edinburgh Golfers; Firth of Forth; 1744; thirteen; Leith Links; Silver Clu
+
+cake-tin-wellington | Rugby | 2 | 10 | Wellington | New Zealand | Sky Stadium, Wellington | 2000 | Wellington Regional Stadium
+C: The round stadium nicknamed 'The Cake Tin' hosts rugby in this windy capital city.
+T: The Cake Tin
+S: The multi-purpose stadium opened in 2000 and is known to locals as The Cake Tin because of its round, metallic shape. It was built to replace the old Athletic Park, which was no longer good enough for international matches. Its first naming sponsor stayed for twenty years, until 31 December 2019.
+V: 2000; The Cake Tin; Athletic Park; twenty years; 31 December 2019
+
+bellerive-hobart | Cricket | 3 | 10 | Hobart | Tasmania, Australia | Bellerive Oval, Hobart | 1989 | Bellerive Oval
+C: Bellerive Oval, the biggest stadium on its island and a Test ground since 1989, is in this capital.
+T: A recreation ground from 1914
+S: In 1913 a piece of land near Bellerive Beach was sold to the local council, and a year later the new Bellerive recreation ground was ready for use. It has hosted one-day internationals since 1988 and Test matches since 1989, and it is now the largest stadium in Tasmania.
+V: 1913; Bellerive Beach; One year later; 1988; 1989; largest stadium in Tasmania
+
+finke-desert-race | Motorsport | 3 | 20 | Alice Springs | Northern Territory, Australia | Alice Springs Inland Dragway | 1976 | Finke Desert Race | Alice Springs
+C: Motorbikes and buggies race 229 km across the desert from this outback town to the community of Aputula.
+T: There and back
+S: The Finke Desert Race started in 1976 as a there-and-back challenge for a group of local motorbike riders. Riders, and now cars, buggies and quad bikes, race through desert country from the dragway in town to the remote community of Aputula, called Finke until the 1980s. It is held each year on the King's Birthday long weekend.
+V: 1976; there and back; motorbike riders; Aputula; called Finke until the 1980s; King's B
+
+negro-leagues-museum | Baseball | 3 | 10 | Kansas City | Missouri, USA | Negro Leagues Baseball Museum | 1990 | Negro Leagues Baseball Museum
+C: A museum telling the story of the Negro leagues opened in 1990 in the 18th and Vine district of this city.
+T: The 18th and Vine district
+S: The Negro Leagues Baseball Museum was founded in 1990 to preserve the history of Negro league baseball in America. It stands in the historic 18th and Vine District, once the hub of African-American cultural life in the city, close to where the Negro National League was founded in 1920.
+V: 1990; 18th & Vine; hub of African-American cultural activity; 1920
+
+saratoga-1863 | Other | 3 | 10 | Saratoga Springs | New York, USA | Saratoga Race Course | 1863 | Saratoga Race Course
+C: Opened in 1863, this spa town's racecourse is often called the oldest major sporting venue in the country.
+T: The Graveyard of Champions
+S: Saratoga Race Course opened in 1863 on Union Avenue and is often considered the oldest major sporting venue of any kind in the United States. It is nicknamed The Spa, after the nearby mineral springs, and the Graveyard of Champions, because so many famous favourites have lost there.
+V: 1863; Union Avenue; oldest major sporting venue; The Spa; mineral springs; Graveyard of Champions
+
+lebron-akron | Basketball | 3 | 10 | Akron | Ohio, USA | St. Vincent–St. Mary High School, Akron | 2003 | LeBron James | Akron, Ohio
+C: LeBron James, the NBA's all-time leading scorer, was born and raised in this Midwest city.
+T: Famous before the NBA
+S: LeBron James was born on 30 December 1984 and raised in the city and gained national attention while still at St. Vincent–St. Mary High School, where he was already touted as a future superstar. He went on to hold NBA records for points, games played, minutes played and field goals.
+V: December 30, 1984; Born and raised in Akron; St. Vincent–St. Mary High School; most games played; most minutes played; field goals; all-time leading scorer
+
+cameron-crazies | Basketball | 3 | 10 | Durham | North Carolina, USA | Cameron Indoor Stadium, Duke University | 1940 | Cameron Indoor Stadium
+C: Duke's 'Cameron Crazies' make deafening noise in the college basketball arena in this southern city.
+T: Louder than a jet
+S: Cameron Indoor Stadium opened in January 1940 as Duke Indoor Stadium and was renamed in 1972 after Eddie Cameron, Duke's former coach. Its student fans, the Cameron Crazies, are famous for their noise, which has been measured as high as 121.3 decibels.
+V: January 1940; Duke Indoor Stadium; 1972; Eddie Cameron; Cameron Crazies; 121.3 dB
+
+brockton-champions | Boxing | 3 | 10 | Brockton | Massachusetts, USA | Brockton | 1952 | Brockton, Massachusetts
+C: Rocky Marciano and Marvin Hagler both came from this New England shoe city, the 'City of Champions'.
+T: The City of Champions
+S: The city is the sixth-largest in Massachusetts and is sometimes called the City of Champions because of its native boxers Rocky Marciano and Marvin Hagler. Its high school sports teams have also been very successful, adding to the nickname. During the Civil War it was America's largest producer of shoes, and in 1883 Thomas Edison switched on its pioneering underground electricity system.
+V: sixth-largest; City of Champions; Rocky Marciano; Marvin Hagler; Brockton High School; largest producer of shoes; Thomas Edison; 1883
+
+torrey-pines | Golf | 3 | 10 | San Diego | California, USA | Torrey Pines Golf Course | 1957 | Torrey Pines Golf Course
+C: Tiger Woods won the 2008 US Open on the clifftop Torrey Pines course in this sunny Pacific city.
+T: Two US Opens on the cliffs
+S: Torrey Pines opened in 1957 and its 36 holes sit on coastal cliffs overlooking the Pacific Ocean, next to the Torrey Pines State Natural Reserve. Its South Course has hosted two U.S. Opens: Tiger Woods won in 2008 and Jon Rahm in 2021.
+V: 1957; 36-hole; coastal cliffs; Pacific Ocean; 2008; Jon Rahm; 2021
+
+joe-louis-arena | Ice hockey | 3 | 10 | Detroit | Michigan, USA | Joe Louis Arena, Detroit | 1979 | Joe Louis Arena
+C: The Red Wings played at Joe Louis Arena, the heart of 'Hockeytown', in this Motor City from 1979.
+T: The heart of Hockeytown
+S: Joe Louis Arena was completed in 1979 at a cost of 57 million dollars, replacing the Olympia Stadium. It stood on the bank of the Detroit River next to Cobo Center and was named after the boxer Joe Louis. Fans knew it as the heart of Hockeytown until the Red Wings left in 2017.
+V: 1979; $57 million; Olympia Stadium; Cobo Center; Hockeytown; 2017
+
+sebring-12-hours | Motorsport | 3 | 15 | Sebring | Florida, USA | Sebring International Raceway | 1950 | Sebring International Raceway
+C: A famous 12-hour sports car race is run partly on an old wartime airfield in this town.
+T: Racing on a training base
+S: Sebring International Raceway ran its first race in 1950 and is one of the oldest continuously operating race tracks in the United States. It is built partly on an airport that began as Hendricks Army Airfield, a Second World War training base. It hosts the famous 12 Hours of Sebring sports car race.
+V: 1950; oldest continuously operating; Hendricks Army Airfield; 12 Hours of Sebring
+
+long-beach-gp | Motorsport | 3 | 10 | Long Beach | California, USA | Grand Prix of Long Beach street circuit | 1975 | Grand Prix of Long Beach
+C: North America's longest-running major street race, started in 1975, runs along this port city's waterfront.
+T: From F5000 to Formula 1
+S: The Grand Prix of Long Beach was started in 1975 by Christopher Pook as a Formula 5000 race and later became a Formula 1 event, the United States Grand Prix West. Now an IndyCar race held each April, it is the second-oldest continuously running event in American open-wheel racing, behind only the Indianapolis 500.
+V: 1975; Christopher Pook; Formula 5000; United States Grand Prix West; April; second-oldest; Indianapolis 500
+
+lake-louise-world-cup | Winter sports | 3 | 15 | Lake Louise | Alberta, Canada | Lake Louise Ski Resort | 1980 | Lake Louise Ski Resort
+C: Each season's World Cup speed races start at this ski resort in Banff National Park.
+T: The first stop of the season
+S: The ski resort is the first stop on the FIS Alpine Ski World Cup speed circuit each season, and the only place in Canada where World Cup alpine racing is held. The event is also known as the Lake Louise Winterstart. Skiing at Lake Louise goes back to the 1920s, when it was the gateway to the Skoki Ski Lodge.
+V: first stop; FIS Alpine Ski World Cup; only place in Canada; Winterstart; 1920s; Skoki
+
+watkins-glen | Formula 1 | 3 | 15 | Watkins Glen | New York, USA | Watkins Glen International | 1961 | Watkins Glen International
+C: The US Grand Prix was held at this village's circuit by Seneca Lake for 20 straight years, from 1961 to 1980.
+T: Racing through the village
+S: The first Watkins Glen Grand Prix took place in 1948 on a 10.622-kilometre course over local public roads, passing right through the village. A permanent circuit was later built nearby, at the southern tip of Seneca Lake, and it hosted the Formula 1 United States Grand Prix for twenty straight years, from 1961 to 1980.
+V: 1948; 10.622 km; public roads; Seneca Lake; twenty consecutive years from 1961 to 1980

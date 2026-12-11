@@ -1,0 +1,114 @@
+# Batch 11: well-known places (mostly difficulty 2)
+athens-2004 | Olympics | 2 | 10 | Athens | Greece | Athens Olympic Sports Complex | 2004 | 2004 Summer Olympics | Athens Olympic Sports Complex
+C: The Summer Olympics returned to the country that invented them in 2004, held in this capital.
+T: Fixing a medal mistake
+S: The 2004 Games ran from 13 to 29 August, with 10,625 athletes from 201 countries competing in 301 events. They brought a new design for the medals, showing the Panathenaic Stadium in Athens. It corrected a long-running mistake, as medals since 1928 had shown the Roman Colosseum rather than a Greek venue.
+V: 13 to 29 August 2004; 10,625; 201 countries; 301 medal events; Panathenaic Stadium; 1928; Colosseum
+
+olimpico-rome | Football | 2 | 10 | Rome | Italy | Stadio Olimpico, Rome | 1990 | Stadio Olimpico
+C: The Stadio Olimpico, home of two rival clubs and roofed for the 1990 World Cup, is in this capital.
+T: Rebuilt for 1990
+S: The stadium took the name Olimpico in 1955, when the city was chosen to host the 1960 Summer Olympics. Until 1990 it was almost entirely open to the sky, apart from one grandstand. For the 1990 World Cup it was rebuilt and roofed, and with more than 70,000 seats it is the second-largest sports venue in Italy.
+V: 1955; 1960 Summer Olympics; 1990; Monte Mario Grandstand; 70,000; second-largest
+
+juventus-stadium | Football | 2 | 10 | Turin | Italy | Juventus Stadium, Turin | 2011 | Juventus Stadium
+C: Juventus play at their own all-seater stadium, now named after a sponsor, in this northern city.
+T: A stadium of their own
+S: Juventus Stadium is an all-seater football ground in the Vallette borough of the city and has been the club's home since 2011. Since July 2017 it has been called the Allianz Stadium for sponsorship reasons, and in Italy it is sometimes simply known as Lo Stadium.
+V: Vallette; 2011; July 2017; Allianz Stadium; Lo Stadium
+
+berlin-2006 | Football | 2 | 10 | Berlin | Germany | Olympiastadion, Berlin | 2006 | 2006 FIFA World Cup final | Olympiastadion (Berlin)
+C: Italy beat France on penalties in the 2006 World Cup final at this capital's Olympic stadium.
+T: Five penalties to three
+S: The 2006 final was played on 9 July and finished 1–1 after extra time. Italy then won the penalty shoot-out 5–3 to lift the World Cup for the fourth time. In the semi-final, they had beaten the hosts Germany with two very late goals from Fabio Grosso and Alessandro Del Piero.
+V: 9 July 2006; 1–1; 5–3; Grosso; Del Piero
+
+madrid-open-caja | Tennis | 2 | 10 | Madrid | Spain | Caja Mágica, Madrid | 2009 | Madrid Open (tennis)
+C: A clay-court Masters tournament played at the 'Magic Box', the Caja Mágica, takes place in this capital.
+T: Blue clay for a year
+S: The Madrid Open is played on red clay at the Caja Mágica in Manzanares Park. It has not always been that way: the event was played on hard courts from 2002 to 2008, and in 2012 it tried bright blue clay courts. Former player Ion Țiriac owned the tournament for many years.
+V: Caja Mágica; Manzanares Park; hard courts from 2002–2008; blue clay courts in 2012; Ion Țiriac
+
+manchester-velodrome | Cycling | 2 | 10 | Manchester | England, UK | National Cycling Centre, Manchester | 1994 | National Cycling Centre
+C: Britain's first indoor cycling track, built in 1994, made this northern city the home of British Cycling.
+T: Three world championships
+S: The velodrome of the National Cycling Centre was built in 1994 as part of the city's bids for the Olympics and was Britain's first indoor cycling track. It hosted track cycling at the 2002 Commonwealth Games and a record three UCI Track Cycling World Championships, in 1996, 2000 and 2008. British Cycling has its offices there.
+V: 1994; Britain's first indoor cycling track; 2002 Commonwealth Games; 1996, 2000 and 2008; British Cycling
+
+swilcan-bridge | Golf | 2 | 10 | St Andrews | Scotland, UK | Swilcan Bridge, Old Course | 1400 | Swilcan Bridge
+C: Golfers pose on the little stone Swilcan Bridge on the 18th hole of the Old Course in this town.
+T: A bridge built for sheep
+S: The small stone bridge on the 18th hole of the Old Course has existed in some form since the 15th century and was probably built at least 700 years ago to help shepherds get their livestock across the burn. Today it is one of the most photographed spots in golf, with the Royal and Ancient Clubhouse behind it.
+V: 18th hole; 15th century; 700 years; shepherds; Royal and Ancient Clubhouse
+
+george-best-belfast | Football | 2 | 10 | Belfast | Northern Ireland, UK | George Best Belfast City Airport | 1946 | George Best | George Best Belfast City Airport
+C: George Best, the 1968 Ballon d'Or winner, was born in this city, whose airport now bears his name.
+T: I think I've found you a genius
+S: George Best was born in 1946. When he was 15, the Manchester United scout who spotted him sent a telegram to manager Matt Busby saying he had found a genius. Best scored 179 goals in 470 appearances for the club and won the Ballon d'Or in 1968. The city's airport was later renamed in his honour.
+V: 1946; age of 15; telegram; Matt Busby; 179 goals in 470; Ballon d'Or in 1968; George Best Belfast City Airport
+
+federer-basel | Tennis | 2 | 10 | Basel | Switzerland | Basel | 1981 | Roger Federer | Basel
+C: Roger Federer, a former ball boy at his home-town tournament, was born in this Rhine city in 1981.
+T: From ball boy to champion
+S: Roger Federer was born on 8 August 1981. He was once a ball boy and won the Wimbledon junior title in 1998. Five years later, at 21, he won his first major title at Wimbledon in 2003, and he went on to spend 310 weeks as world number one.
+V: 8 August 1981; ball boy; Wimbledon junior champion in 1998; 2003; age 21; 310 weeks
+
+dodger-stadium | Baseball | 2 | 10 | Los Angeles | California, USA | Dodger Stadium, Elysian Park | 1962 | Dodger Stadium
+C: The Dodgers have played since 1962 at a ballpark in Chavez Ravine in this huge city.
+T: Third oldest in the majors
+S: Dodger Stadium opened in 1962 and was built in less than three years for 23 million dollars. It is the oldest major league ballpark west of the Mississippi River and the third oldest overall, after Fenway Park and Wrigley Field. It is often called Chavez Ravine, after the valley it sits in.
+V: 1962; less than three years; $23 million; west of the Mississippi; third-oldest; Chavez Ravine
+
+oracle-park-splash | Baseball | 2 | 10 | San Francisco | California, USA | Oracle Park, San Francisco | 2000 | Oracle Park
+C: Home runs land in the bay at McCovey Cove, beyond the right-field wall of the Giants' ballpark in this city.
+T: Splash hits
+S: The Giants have played at the ballpark on San Francisco Bay since 2000. The water beyond the right-field wall is unofficially called McCovey Cove, after Giants great Willie McCovey. By August 2026, Giants players had hit 110 splash hits into the cove on the fly, 35 of them by Barry Bonds.
+V: 2000; McCovey Cove; Willie McCovey; 110; 35; Barry Bonds
+
+astrodome-houston | Baseball | 2 | 10 | Houston | Texas, USA | Astrodome, Houston | 1965 | Astrodome
+C: The 'Eighth Wonder of the World', the first domed stadium, opened in 1965 in this space city.
+T: The birth of AstroTurf
+S: The Astrodome opened in 1965 as the world's first multi-purpose domed sports stadium and was nicknamed the Eighth Wonder of the World. When its natural grass died under the roof, it became the first major venue to install artificial turf, in 1966, which became known as AstroTurf. The Astros played there until 1999.
+V: 1965; first multi-purpose, domed; Eighth Wonder of the World; 1966; AstroTurf; 1999
+
+duke-waikiki | Swimming | 2 | 10 | Waikiki | Hawaii, USA | Waikiki Beach, Honolulu | 1912 | Duke Kahanamoku | Waikiki
+C: Olympic swimming champion and surfing pioneer Duke Kahanamoku grew up on this famous Honolulu beach.
+T: Swimmer and surfer
+S: Duke Kahanamoku's family moved to Kālia, near the beach, in 1893, and he grew up in the water. He won five Olympic swimming medals, in 1912, 1920 and 1924, and helped spread surfing around the world. A statue of him stands at Freshwater in New South Wales, where he showed Australians how to surf.
+V: 1893; Kālia; five-time Olympic medalist; 1912, 1920 and 1924; Freshwater
+
+americas-cup-auckland | Other | 2 | 10 | Auckland | New Zealand | Viaduct Harbour, Auckland | 2021 | America's Cup | Auckland
+C: The Kiwi team defended the America's Cup, sport's oldest international trophy, in this city in 2021.
+T: Older than any other trophy
+S: The America's Cup is the oldest international competition still running in any sport. It was first raced for on 22 August 1851 around the Isle of Wight in England, won by the schooner America. After winning the Cup in Bermuda in 2017, Emirates Team New Zealand successfully defended it at home in 2021.
+V: oldest international competition; 22 August 1851; Isle of Wight; America; 2017; Bermuda; 2021
+
+gold-coast-2018 | Other | 2 | 15 | Gold Coast | Queensland, Australia | Carrara Stadium, Gold Coast | 2018 | 2018 Commonwealth Games | Gold Coast, Queensland
+C: The 2018 Commonwealth Games, the first big multi-sport event with equal events for both sexes, were held here.
+T: Equal events, a blue koala
+S: The 2018 Commonwealth Games were held from 4 to 15 April. It was the fifth time Australia had hosted the Games, and the first time a major multi-sport event had an equal number of events for men and women. The mascot was Borobi, a blue koala with indigenous markings.
+V: 4 and 15 April 2018; fifth time; equal number of events; Borobi; blue koala
+
+pacaembu-museum | Football | 2 | 10 | São Paulo | Brazil | Pacaembu Stadium, São Paulo | 1940 | Pacaembu Stadium
+C: The country's Museum of Football is housed inside the 1940 Pacaembu stadium in this huge city.
+T: A museum under the stands
+S: The Pacaembu stadium was inaugurated on 27 April 1940 in the presence of President Getúlio Vargas. It hosted six matches at the 1950 World Cup. On 29 September 2008 the Museu do Futebol, the Museum of Football, opened inside it to tell the story of Brazilian football.
+V: 27 April 1940; Getúlio Vargas; Six 1950 FIFA World Cup matches; 29 September 2008; Museu do Futebol
+
+lima-2019 | Olympics | 2 | 15 | Lima | Peru | Estadio Nacional, Lima | 2019 | 2019 Pan American Games | Lima
+C: The 2019 Pan American Games, the first ever held in this country, took place in its capital.
+T: A village for 9,500
+S: The 2019 Pan American Games ran from 26 July to 11 August, with some early rounds starting on 24 July. They were the first Pan American Games held in Peru. The athletes' village in Villa El Salvador housed 9,500 athletes and officials in 1,700 apartments.
+V: July 26 to August 11, 2019; July 24; first Pan American Ga; 9,500; 1,700 units; Villa El Salvador
+
+lake-placid-1932 | Winter sports | 3 | 15 | Lake Placid | New York, USA | Lake Placid, New York | 1932 | 1932 Winter Olympics
+C: The first Winter Olympics held outside Europe took place in 1932 in this small Adirondack village.
+T: Seventeen nations
+S: The 1932 Winter Games opened on 4 February and closed on 13 February. They were the first held outside Europe and the first of four Winter Olympics in the United States, and the village hosted the Games again in 1980. Only 17 nations took part, down from 25 at the 1928 Games.
+V: February 4; February 13; first time the Winter Games were held outside of Europe; first of four; 17 nations; 25 nations
+
+mont-blanc-1786 | Other | 2 | 20 | Chamonix | France | Mont Blanc | 1786 | Mont Blanc
+C: Balmat and Paccard first climbed the Alps' highest peak, which towers over this town, in 1786.
+T: A reward for the summit
+S: Mont Blanc rises 4,807 metres on the border between France and Italy and is the highest mountain in the Alps. The first recorded ascent was made on 8 August 1786 by Jacques Balmat and the doctor Michel-Gabriel Paccard. The climb had been encouraged by Horace-Bénédict de Saussure, who offered a reward.
+V: 4,807; Franco-Italian border; 8 August 1786; Jacques Balmat; Michel-Gabriel Paccard; Horace-Bénédict de Saussure; rewarded
