@@ -222,4 +222,40 @@ final class ScreensUITests: XCTestCase {
         settle(2.4)
         Shot.save(app, "01e_sign_in_from_settings")
     }
+
+    // MARK: 14f — map styles (designer package 2)
+
+    func test07_MapStyles() {
+        let app = launch(["-tab", "me", "-open", "settings"])
+        tap(app.buttons["settings.mapStyle"], 20)
+        XCTAssertTrue(app.buttons["mapStyle.paper"].waitForExistence(timeout: 8))
+        settle(1.5)
+        Shot.save(app, "14f_map_style_atlas")
+        app.buttons["mapStyle.paper"].tap(); settle(1.2)
+        Shot.save(app, "14f_map_style_paper")
+        app.buttons["mapStyle.pitch"].tap(); settle(1.2)
+        Shot.save(app, "14f_map_style_pitch")
+        tap(app.buttons["mapStyle.back"]); settle(1.0)
+        Shot.save(app, "14_settings_map_style_row")
+    }
+
+    func test08_RoundInEachStyle() {
+        for style in ["paper", "pitch"] {
+            let app = launch(["-mapStyle", style])
+            tap(app.buttons["today.kickoff"], 20)
+            XCTAssertTrue(app.buttons["round.close"].waitForExistence(timeout: 10))
+            settle(1.5)
+            Shot.save(app, "03a_round_\(style)")
+            tapMap(app, 0.30, 0.63)
+            tap(app.buttons["round.lockIn"])
+            XCTAssertTrue(app.buttons["round.next"].waitForExistence(timeout: 8))
+            settle(3.0)
+            Shot.save(app, "05_reveal_\(style)")
+            app.terminate()
+        }
+        let today = launch(["-mapStyle", "pitch"])
+        XCTAssertTrue(today.buttons["today.kickoff"].waitForExistence(timeout: 20))
+        settle(2.0)
+        Shot.save(today, "02_today_pitch_globe")
+    }
 }

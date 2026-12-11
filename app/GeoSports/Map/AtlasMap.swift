@@ -204,15 +204,52 @@ final class AtlasData {
     }
 }
 
-enum AtlasStyle {
-    static let sea = Color(hex: 0xE1EDEF)
-    static let shadow = Color(hex: 0xB3C9B3)
-    static let tints: [Color] = [0xCFE5C3, 0xE6EDC9, 0xBFDDC0, 0xDCE8D2, 0xEAE3C8, 0xC6E0CF].map { Color(hex: $0) }
-    static let border = Color.white
-    static let coast = Color(hex: 0x7FA383)
-    static let countryLabel = Color(hex: 0x8C9C91)
-    static let cityLabel = Color(hex: 0x6F8176), coreCityLabel = Color(hex: 0x627469), cityDot = Color(hex: 0x8C9C91)
-    static let stateLabel = Color(hex: 0xA6B4AA), seaLabel = Color(hex: 0x8DADB3)
+/// Settings › Map style (board 14f). Same geometry, borders, lakes and label rules in every style; only colours change.
+/// Stored in @AppStorage("mapStyle"), default .atlas.
+enum MapStyle: String, CaseIterable, Identifiable {
+    case atlas, paper, pitch
+    var id: String { rawValue }
+    var titleKey: String { "mapStyle.\(rawValue)" }
+    var blurbKey: String { "mapStyle.\(rawValue).sub" }
+    var preview: String { "map-style-\(rawValue)" }        // asset: picker thumbnails
+    var palette: AtlasStyle { switch self { case .atlas: .atlas; case .paper: .paper; case .pitch: .pitch } }
+    static var current: MapStyle { MapStyle(rawValue: UserDefaults.standard.string(forKey: "mapStyle") ?? "") ?? .atlas }
+}
+
+struct AtlasStyle {
+    var sea: Color
+    var shadow: Color
+    var shadowBlur: CGFloat = 0           // paper: soft blurred lift instead of a hard offset
+    var fills: [Color]                    // 6 tints, or 1 colour repeated
+    var mow: Color? = nil                 // pitch: 14 pt stripes at −35° over the land
+    var border: Color
+    var states: Color
+    var coast: Color
+    var countryLabel: Color, cityLabel: Color, coreCityLabel: Color, cityDot: Color, stateLabel: Color, seaLabel: Color
+    var halo: Color = .white
+
+    /// The chosen style (read when drawing).
+    static var current: AtlasStyle { MapStyle.current.palette }
+
+    static let atlas = AtlasStyle(
+        sea: Color(hex: 0xE1EDEF), shadow: Color(hex: 0xB3C9B3),
+        fills: [0xCFE5C3, 0xE6EDC9, 0xBFDDC0, 0xDCE8D2, 0xEAE3C8, 0xC6E0CF].map { Color(hex: $0) },
+        border: .white, states: .white.opacity(0.85), coast: Color(hex: 0x7FA383),
+        countryLabel: Color(hex: 0x8C9C91), cityLabel: Color(hex: 0x6F8176), coreCityLabel: Color(hex: 0x627469),
+        cityDot: Color(hex: 0x8C9C91), stateLabel: Color(hex: 0xA6B4AA), seaLabel: Color(hex: 0x8DADB3))
+    static let paper = AtlasStyle(
+        sea: Color(hex: 0xDDEBDD), shadow: Color(hex: 0x9DB79A).opacity(0.45), shadowBlur: 2.4,
+        fills: Array(repeating: .white, count: 6),
+        border: Color(hex: 0xC9D6C4), states: Color(hex: 0xD5DFD1), coast: Color(hex: 0x9DB79A),
+        countryLabel: Color(hex: 0x8C9C91), cityLabel: Color(hex: 0x6F8176), coreCityLabel: Color(hex: 0x627469),
+        cityDot: Color(hex: 0x8C9C91), stateLabel: Color(hex: 0xA6B4AA), seaLabel: Color(hex: 0x89A88C))
+    static let pitch = AtlasStyle(
+        sea: Color(hex: 0xEEF3EA), shadow: Color(hex: 0x8DB89B),
+        fills: Array(repeating: Color(hex: 0x1E8A4C), count: 6), mow: Color(hex: 0x23955A),
+        border: .white.opacity(0.75), states: .white.opacity(0.85), coast: Color(hex: 0x0C6B37),
+        countryLabel: .white.opacity(0.9), cityLabel: .white, coreCityLabel: .white,
+        cityDot: .white, stateLabel: .white.opacity(0.72), seaLabel: Color(hex: 0x7FA08A),
+        halo: Color(hex: 0x083C1E).opacity(0.6))
 }
 
 // MARK: - View
@@ -233,6 +270,7 @@ struct AtlasMap<Overlay: View>: View {
         self.reserved = reserved; self.onTap = onTap; self.overlay = overlay
     }
 
+    @AppStorage("mapStyle") private var styleRaw = MapStyle.atlas.rawValue
     @State private var dragBase: (camera: MapCamera, translation: CGSize)?
     @State private var pinchStart: MapCamera?
     @State private var lastTap: (at: Date, point: CGPoint)?
@@ -240,6 +278,7 @@ struct AtlasMap<Overlay: View>: View {
 
     var body: some View {
         let _ = model.camera          // redraw on every camera change, also while the timeline is paused
+        let _ = styleRaw              // …and when the map style changes
         return GeometryReader { geo in
             TimelineView(.animation(paused: !model.isFlying)) { timeline in
                 let cam = model.displayCamera(at: timeline.date)
@@ -265,7 +304,7 @@ struct AtlasMap<Overlay: View>: View {
             .gesture(panZoom(size: geo.size), including: interactive ? .all : .subviews)
             .simultaneousGesture(SpatialTapGesture().onEnded { v in tapped(v.location, size: geo.size) }, including: interactive ? .all : .subviews)
         }
-        .background(AtlasStyle.sea)
+        .background(AtlasStyle.current.sea)
         .clipped()
     }
 
@@ -352,45 +391,61 @@ enum AtlasRenderer {
         var byColour = Array(repeating: Path(), count: 6)
         for c in shown { land.addPath(c.path); byColour[c.colour].addPath(c.path) }
 
-        // Everything below is drawn in unit space with one transform.
+        let st = AtlasStyle.current
+        // land shadow: a hard 2.5 pt offset (atlas, pitch) or a soft blurred lift (paper)
         var shadow = ctx
+        if st.shadowBlur > 0 { shadow.addFilter(.blur(radius: st.shadowBlur)) }
         shadow.translateBy(x: 0, y: 2.5)
         shadow.concatenate(cam.transform(in: size))
-        shadow.fill(land, with: .color(AtlasStyle.shadow))
+        shadow.fill(land, with: .color(st.shadow))
 
+        // Everything below is drawn in unit space with one transform.
         var g = ctx
         g.concatenate(cam.transform(in: size))
-        for i in 0..<6 where !byColour[i].isEmpty { g.fill(byColour[i], with: .color(AtlasStyle.tints[i])) }
-        g.stroke(land, with: .color(AtlasStyle.border), style: StrokeStyle(lineWidth: 1.2 / s, lineJoin: .round))
+        for i in 0..<6 where !byColour[i].isEmpty { g.fill(byColour[i], with: .color(st.fills[i])) }
+        if let mow = st.mow, !land.isEmpty {
+            // pitch: mowed stripes in screen points (14 pt wide at −35°), clipped to the land
+            var m = ctx
+            m.clip(to: land.applying(cam.transform(in: size)))
+            m.translateBy(x: size.width / 2, y: size.height / 2)
+            m.rotate(by: .degrees(-35))
+            let span = max(size.width, size.height) * 1.6
+            var stripes = Path()
+            var x = -span
+            while x < span { stripes.addRect(CGRect(x: x, y: -span, width: 14, height: span * 2)); x += 28 }
+            m.fill(stripes, with: .color(mow))
+        }
+        g.stroke(land, with: .color(st.border), style: StrokeStyle(lineWidth: 1.2 / s, lineJoin: .round))
         if !layer.lakes.isEmpty {
-            g.fill(layer.lakes, with: .color(AtlasStyle.sea))
-            g.stroke(layer.lakes, with: .color(AtlasStyle.coast), lineWidth: 0.7 / s)
+            g.fill(layer.lakes, with: .color(st.sea))
+            g.stroke(layer.lakes, with: .color(st.coast), lineWidth: 0.7 / s)
         }
         if z >= 1.6 && !layer.states.isEmpty {
-            g.stroke(layer.states, with: .color(AtlasStyle.border.opacity(0.85)), style: StrokeStyle(lineWidth: 0.8 / s, dash: [3 / s, 2 / s]))
+            g.stroke(layer.states, with: .color(st.states), style: StrokeStyle(lineWidth: 0.8 / s, dash: [3 / s, 2 / s]))
         }
-        g.stroke(land, with: .color(AtlasStyle.coast.opacity(0.55)), style: StrokeStyle(lineWidth: 0.6 / s, lineJoin: .round))
+        g.stroke(land, with: .color(st.coast.opacity(0.55)), style: StrokeStyle(lineWidth: 0.6 / s, lineJoin: .round))
     }
 
     static func drawLabels(_ ctx: inout GraphicsContext, size: CGSize, cam: MapCamera, data: AtlasData, reserved: [CGRect]) {
+        let st = AtlasStyle.current
         var halo = ctx
-        halo.addFilter(.shadow(color: .white.opacity(0.95), radius: 1.5))
+        halo.addFilter(.shadow(color: st.halo.opacity(0.95), radius: 1.5))
         for l in AtlasLabels.place(cam: cam, size: size, data: data.labels, reserved: reserved) {
             let name = l.name.uppercased()
             switch l.kind {
             case .country(let big):
                 halo.draw(Text(verbatim: name).font(.system(size: big ? 11.5 : 10.5, weight: .semibold)).tracking(big ? 1.4 : 1.26)
-                    .foregroundColor(AtlasStyle.countryLabel), at: l.at, anchor: .center)
+                    .foregroundColor(st.countryLabel), at: l.at, anchor: .center)
             case .state:
                 halo.draw(Text(verbatim: name).font(.system(size: 8.5, weight: .semibold)).tracking(0.85)
-                    .foregroundColor(AtlasStyle.stateLabel), at: l.at, anchor: .center)
+                    .foregroundColor(st.stateLabel), at: l.at, anchor: .center)
             case .sea:
                 ctx.draw(Text(verbatim: name).font(.system(size: 10, weight: .semibold)).tracking(1.6)
-                    .foregroundColor(AtlasStyle.seaLabel), at: l.at, anchor: .center)
+                    .foregroundColor(st.seaLabel), at: l.at, anchor: .center)
             case .city(let tier, let side):
-                ctx.fill(Path(ellipseIn: CGRect(x: l.at.x - 2, y: l.at.y - 2, width: 4, height: 4)), with: .color(AtlasStyle.cityDot))
+                ctx.fill(Path(ellipseIn: CGRect(x: l.at.x - 2, y: l.at.y - 2, width: 4, height: 4)), with: .color(st.cityDot))
                 let text = Text(verbatim: name).font(.system(size: tier == 0 ? 10 : 9.5, weight: tier == 0 ? .bold : .semibold)).tracking(tier == 0 ? 1 : 0.95)
-                    .foregroundColor(tier == 0 ? AtlasStyle.coreCityLabel : AtlasStyle.cityLabel)
+                    .foregroundColor(tier == 0 ? st.coreCityLabel : st.cityLabel)
                 switch side {
                 case .right: halo.draw(text, at: CGPoint(x: l.at.x + 6, y: l.at.y), anchor: .leading)
                 case .left: halo.draw(text, at: CGPoint(x: l.at.x - 6, y: l.at.y), anchor: .trailing)

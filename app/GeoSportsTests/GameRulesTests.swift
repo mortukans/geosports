@@ -364,3 +364,75 @@ final class WrappingMapTests: XCTestCase {
         XCTAssertGreaterThan(p.x, 181, "the east stays on the right on the Me map")
     }
 }
+
+
+@MainActor
+final class DesignPackage2Tests: XCTestCase {
+    override func tearDown() async throws { DayClock.nowOverride = nil; UserDefaults.standard.removeObject(forKey: "mapStyle") }
+
+    private func app(_ db: Database) -> AppState {
+        AppState(content: GameContent.load(), store: LocalStore(persistent: false, seed: db), shop: Shop())
+    }
+
+    func testBestFlagIsYesterdaysHighestScore() {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-24")
+        let content = GameContent.load()
+        let state = app(DemoData.make(content: content, today: "2026-12-24", finishToday: false))
+        let best = state.bestFlag
+        XCTAssertFalse(best.isToday)
+        XCTAssertFalse(best.isNew)
+        guard let flag = best.flag else { return XCTFail("demo data played yesterday") }
+        XCTAssertEqual(flag.day, "2026-12-23")
+        XCTAssertEqual(flag.matchday, 14)
+        let yesterday = state.store.db.guesses.filter { $0.context == "daily:2026-12-23" }
+        XCTAssertEqual(flag.score, yesterday.map(\.score).max())
+        XCTAssertFalse(flag.place.isEmpty)
+    }
+
+    func testAfterPlayingTodayItShowsTodaysBest() {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-24")
+        let state = app(DemoData.make(content: GameContent.load(), today: "2026-12-24", finishToday: true))
+        XCTAssertTrue(state.bestFlag.isToday)
+        XCTAssertEqual(state.bestFlag.flag?.day, "2026-12-24")
+    }
+
+    func testNewPlayerAndMissedDay() {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-24")
+        let fresh = app(Database())
+        XCTAssertNil(fresh.bestFlag.flag)
+        XCTAssertTrue(fresh.bestFlag.isNew)
+        var db = Database()
+        db.guesses = [GuessRecord(context: "daily:2026-12-20", placeID: "montevideo-1930", sport: "Football", lat: 0, lon: 0, km: 100, score: 950, at: Date())]
+        let missed = app(db)
+        XCTAssertNil(missed.bestFlag.flag, "nothing yesterday")
+        XCTAssertFalse(missed.bestFlag.isNew)
+    }
+
+    func testTiesGoToTheCloserFlag() {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-24")
+        var db = Database()
+        db.guesses = [
+            GuessRecord(context: "daily:2026-12-23", placeID: "montevideo-1930", sport: "Football", lat: 0, lon: 0, km: 9, score: 1000, at: Date()),
+            GuessRecord(context: "daily:2026-12-23", placeID: "wimbledon-1877", sport: "Tennis", lat: 0, lon: 0, km: 0, score: 1000, at: Date())]
+        XCTAssertEqual(app(db).bestFlag.flag?.kmOff, 0)
+    }
+
+    func testMapStyleDefaultsToAtlasAndReadsTheSetting() {
+        UserDefaults.standard.removeObject(forKey: "mapStyle")
+        XCTAssertEqual(MapStyle.current, .atlas)
+        UserDefaults.standard.set("pitch", forKey: "mapStyle")
+        XCTAssertEqual(MapStyle.current, .pitch)
+        XCTAssertNotNil(AtlasStyle.current.mow, "pitch mows the land")
+        UserDefaults.standard.set("nonsense", forKey: "mapStyle")
+        XCTAssertEqual(MapStyle.current, .atlas)
+        for style in MapStyle.allCases { XCTAssertEqual(style.palette.fills.count, 6) }
+    }
+
+    func testSmallGlobeDataLoadsAndFacesTheFlag() {
+        XCTAssertGreaterThan(SmallGlobeData.shared.countries.count, 150)
+        let proj = Ortho(lon0: 7.4 + 4, lat0: 43.7 - 6, r: 80, c: CGPoint(x: 88, y: 92))
+        guard let monaco = proj.point(7.4, 43.7) else { return XCTFail("the flag faces the viewer") }
+        XCTAssertLessThan(hypot(monaco.x - 88, monaco.y - 92), 20, "a little up-left of the centre")
+        XCTAssertNil(proj.point(7.4 + 180, -43.7), "the far side is hidden")
+    }
+}

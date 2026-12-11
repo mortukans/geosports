@@ -9,14 +9,14 @@ struct TodayView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                header.riseIn(0.15)
+                header
                 if app.store.db.run.justEnded(on: app.today) && app.todayResult == nil { runEnded }
                 if app.todayPlaces.isEmpty {
                     StateCard(title: "state.offline.title", message: "error.load", action: "common.tryAgain") { app.clockTick += 1 }
                 } else if let result = app.todayResult {
-                    fullTimeCard(result).riseIn(0.3)
+                    fullTimeCard(result).riseIn(0.15)
                 } else {
-                    kickOffCard.riseIn(0.3)
+                    kickOffCard.riseIn(0.15)
                 }
                 SpecialsShelf(specials: app.shelf, progress: { app.progress($0) }, open: { app.openSpecial = $0 }, seeAll: { showAllSpecials = true })
                     .padding(.horizontal, -16)
@@ -40,21 +40,14 @@ struct TodayView: View {
                 Spacer()
                 RunChipView(days: app.run)
             }
-            // MATCHDAY over the number; the flag is planted to the right of whichever of the two is wider,
-            // so a one-digit Matchday never puts it on the word.
-            VStack(alignment: .leading, spacing: 0) {
-                Text("today.matchday").font(GS.Font.display(34, .extraBold)).tracking(1.5).textCase(.uppercase)
-                    .foregroundStyle(GS.Palette.turf).padding(.top, 14)
-                Text(verbatim: "\(app.todayNumber)")
-                    .font(GS.Font.display(168)).foregroundStyle(GS.Palette.ink)
-                    .minimumScaleFactor(0.5).lineLimit(1)
-                    .padding(.top, -34).padding(.bottom, -30)
+            .accessibilityElement(children: .combine)
+            // Yesterday's best flag (option E): the matchday number moved into the ticket below.
+            let best = app.bestFlag
+            YesterdayBestFlag(best: best.flag, isToday: best.isToday, isNew: best.isNew) {
+                if let f = best.flag { app.openDay(f.day) }
             }
-            .fixedSize()
-            .overlay(alignment: .topTrailing) { MiniFlag(height: 46, delay: 0.3).offset(x: 40, y: 12) }
-                .accessibilityIdentifier("today.number")
+            .padding(.top, 10)
         }
-        .accessibilityElement(children: .combine)
     }
 
     private var runEnded: some View {
@@ -72,10 +65,16 @@ struct TodayView: View {
         let progress = app.todayProgress
         return VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 18) {
-                HStack {
-                    GSLabel(text: "today.five", color: GS.Palette.floodlight)
+                HStack(alignment: .bottom) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        GSLabel(text: "today.five", color: GS.Palette.floodlight)
+                        Text(verbatim: L("today.matchday", app.todayNumber)).font(GS.Font.display(40)).textCase(.uppercase)
+                            .foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                            .accessibilityIdentifier("today.number")
+                    }
                     Spacer()
-                    Text("today.five.sub").font(.system(size: 14.5)).foregroundStyle(.white.opacity(0.9))
+                    Text("today.five.sub").font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.9))
+                        .multilineTextAlignment(.trailing).frame(maxWidth: 110, alignment: .trailing)
                 }
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(Array(app.todayPlaces.enumerated()), id: \.element.id) { i, p in
