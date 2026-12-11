@@ -374,8 +374,8 @@ struct SaveRunSheet: View {
             Text("save.body").font(.system(size: 16)).foregroundStyle(GS.Palette.mute)
             GSLabel(text: "save.username", color: GS.Palette.ink).padding(.top, 6)
             UsernameField(name: $name)
-            SignInWithAppleButton(.signIn) { $0.requestedScopes = [.fullName, .email] } onCompletion: { result in
-                if AppleSignIn.handle(result, app: app) { save(); dismiss() }
+            SignInWithAppleButton(.signIn) { AppleSignIn.configure($0) } onCompletion: { result in
+                Task { if await AppleSignIn.handle(result, app: app) { save(); dismiss() } else { app.showToast(L("login.error.apple")) } }
             }
             .signInWithAppleButtonStyle(.black).frame(height: 56).clipShape(Capsule())
             Button("common.notNow") { save(); dismiss() }.font(.system(size: 16, weight: .semibold)).tint(GS.Palette.turf)

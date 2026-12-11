@@ -11,6 +11,8 @@ final class LocalGameAPI: GameAPI {
     let store: LocalStore
     /// A short pause so the "submitting" state is visible, as it will be with a network call.
     var latency: Duration = .milliseconds(250)
+    /// Called after each locked flag (the online outbox sends it on).
+    var onGuess: (() -> Void)?
 
     init(content: GameContent, store: LocalStore) { self.content = content; self.store = store }
 
@@ -89,6 +91,7 @@ final class LocalGameAPI: GameAPI {
                                  km: r.shownKm, score: r.score, at: DayClock.now)
         store.mutate { $0.guesses.append(record) }
         finishIfComplete(context, places: list)
+        onGuess?()
         return Self.result(place: place, record: record)
     }
 

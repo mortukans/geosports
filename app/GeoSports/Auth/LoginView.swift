@@ -9,12 +9,25 @@ enum Backend {
     static let remoteAuth = false
 }
 
+@MainActor
 enum AppleSignIn {
-    /// Stores the Apple identity in the in-app database. With Supabase this becomes signInWithIdToken(.apple).
-    @MainActor
-    static func handle(_ result: Result<ASAuthorization, Error>, app: AppState) -> Bool {
+    /// The raw nonce of the request in flight; its SHA-256 goes to Apple, the raw value to Supabase.
+    private static var rawNonce = ""
+
+    static func configure(_ request: ASAuthorizationAppleIDRequest) {
+        request.requestedScopes = [.fullName, .email]
+        rawNonce = SupabaseClient.makeNonce()
+        request.nonce = SupabaseClient.sha256(rawNonce)
+    }
+
+    /// Signs in on the server (when online play is on), then stores the Apple identity in the in-app database.
+    static func handle(_ result: Result<ASAuthorization, Error>, app: AppState) async -> Bool {
         guard case .success(let auth) = result, let credential = auth.credential as? ASAuthorizationAppleIDCredential else { return false }
+        if let online = app.online {
+            do { try await online.signInWithApple(credential, rawNonce: rawNonce) } catch { return false }
+        }
         app.signedInWithApple(userID: credential.user, email: credential.email, givenName: credential.fullName?.givenName)
+        app.online?.flush()
         return true
     }
 }
@@ -61,8 +74,8 @@ struct LoginView: View {
             Text("login.body").font(.system(size: 15.5)).foregroundStyle(GS.Palette.mute)
                 .riseIn(0.95, duration: 0.45)
             VStack(spacing: 10) {
-                SignInWithAppleButton(.signIn) { $0.requestedScopes = [.fullName, .email] } onCompletion: { result in
-                    if AppleSignIn.handle(result, app: app) { done() } else { failed = true }
+                SignInWithAppleButton(.signIn) { AppleSignIn.configure($0) } onCompletion: { result in
+                    Task { if await AppleSignIn.handle(result, app: app) { done() } else { failed = true } }
                 }
                 .signInWithAppleButtonStyle(.black).frame(height: 56).clipShape(Capsule())
                 .accessibilityIdentifier("login.apple")

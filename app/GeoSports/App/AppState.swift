@@ -10,6 +10,8 @@ final class AppState {
     let api: LocalGameAPI
     let shop: Shop
     let feedback = FeedbackCenter()
+    /// Supabase sync; nil when this build has no backend configured (and in tests).
+    let online: OnlineSync?
 
     enum Tab: String, CaseIterable { case today, table, archive, me }
     var tab: Tab = .today
@@ -24,6 +26,10 @@ final class AppState {
     init(content: GameContent, store: LocalStore, shop: Shop) {
         self.content = content; self.store = store; self.shop = shop
         api = LocalGameAPI(content: content, store: store)
+        online = SupabaseConfig.current.map { OnlineSync(client: SupabaseClient(config: $0), store: store) }
+        online?.notice = { [weak self] text in self?.showToast(text) }
+        online?.sportFor = { [content] id in content.places[id]?.sport ?? "" }
+        api.onGuess = { [weak self] in self?.online?.flush() }
         feedback.submit = { [weak self] submission in self?.saveFeedback(submission) ?? "GS-0000" }
         feedback.notice = { [weak self] text in self?.showToast(text) }
     }
@@ -46,6 +52,7 @@ final class AppState {
             db.feedback.append(FeedbackRecord(ticket: ticket, kind: s.kind, area: s.area, body: s.body, importance: s.importance, screen: s.screen,
                                               via: s.via, device: s.device, wantsReply: s.wantsReply, imageFiles: files, createdAt: DayClock.now))
         }
+        online?.flush()
         return ticket
     }
 
@@ -69,6 +76,7 @@ final class AppState {
         let app = AppState(content: content, store: LocalStore(persistent: !testing, seed: seed), shop: Shop())
         if let t = LaunchConfig.value("-tab"), let tab = Tab(rawValue: t) { app.tab = tab }
         if !LaunchConfig.isUnitTest { app.shop.start() }
+        app.online?.flush()
         return app
     }
 
@@ -148,9 +156,17 @@ final class AppState {
     }
     func signOut() {
         store.mutate { db in db.profile.signedInWith = nil; db.profile.appleUserID = nil; db.profile.email = nil }
+        Task { await online?.signOut() }
     }
-    func setUsername(_ name: String) { store.mutate { $0.profile.username = name } }
-    func deleteAccount() {
+    func setUsername(_ name: String) { store.mutate { $0.profile.username = name }; online?.flush() }
+    /// Deletes the account on the server first (when online play is on); keeps everything if that fails.
+    func deleteAccount() async {
+        if let online {
+            do { try await online.deleteAccount() } catch {
+                showToast(L("online.deleteNeedsConnection"))
+                return
+            }
+        }
         Reminders.cancel()
         store.wipe()
         UserDefaults.standard.set(false, forKey: "onboarded")

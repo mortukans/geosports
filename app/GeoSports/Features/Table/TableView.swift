@@ -1,6 +1,6 @@
 //  TableView.swift — boards 09 and 10. Friends | World, Today · Week · Season.
-//  While the game runs on the in-app database there are no other players yet: the table shows your own row,
-//  and says plainly that friends and the world table arrive with online play.
+//  With online play the rows come from the server (`leaderboard`); without it (tests, offline builds) the table
+//  shows your own row from the in-app database and says that friends arrive with online play.
 
 import SwiftUI
 
@@ -9,6 +9,11 @@ struct TableView: View {
     @State private var scope = 0          // 0 friends, 1 world
     @State private var period = 0         // 0 today, 1 week, 2 season
     @State private var showScoring = false
+    @State private var rows: [LeaderRow]?
+    @State private var loadFailed = false
+    @State private var addingFriend = false
+    @State private var codeInput = ""
+    private var periodKey: String { ["today", "week", "season"][period] }
 
     var body: some View {
         ScrollView {
@@ -16,7 +21,7 @@ struct TableView: View {
                 HStack {
                     ScreenTitle(key: "table.title")
                     Spacer()
-                    ShareLink(item: L("table.invite.text")) {
+                    ShareLink(item: app.online?.friendCode.map { L("table.invite.code", $0) } ?? L("table.invite.text")) {
                         Text("table.invite").font(.system(size: 15, weight: .semibold)).foregroundStyle(GS.Palette.ink)
                             .padding(.horizontal, 14).frame(height: 38).overlay(Capsule().stroke(GS.Palette.ink, lineWidth: 1.5))
                     }
@@ -41,6 +46,13 @@ struct TableView: View {
         .background(GS.Palette.chalk)
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { app.feedback.currentScreen = "table" }
+        .task(id: "\(scope)-\(period)-\(app.clockTick)-\(app.isPro)") { await load() }
+        .refreshable { await load() }
+        .alert(Text("table.addFriend"), isPresented: $addingFriend) {
+            TextField("table.addFriend.placeholder", text: $codeInput).textInputAutocapitalization(.characters).autocorrectionDisabled()
+            Button("common.done") { Task { await addFriend() } }
+            Button("common.cancel", role: .cancel) { codeInput = "" }
+        }
         .sheet(isPresented: $showScoring) { HowScoringView().presentationDetents([.large]).presentationCornerRadius(GS.Radius.sheet) }
     }
 
@@ -93,7 +105,107 @@ struct TableView: View {
         }
     }
 
-    private var friends: some View {
+    // MARK: online
+
+    private func load() async {
+        guard let online = app.online, scope == 0 || app.isPro else { rows = nil; return }
+        loadFailed = false
+        do {
+            let r = try await online.leaderboard(scope: scope == 0 ? "friends" : "world", period: periodKey)
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { rows = r }
+        } catch {
+            if !Task.isCancelled { loadFailed = true }
+        }
+    }
+
+    private func addFriend() async {
+        let code = codeInput.trimmingCharacters(in: .whitespaces)
+        codeInput = ""
+        guard let online = app.online, !code.isEmpty else { return }
+        do {
+            let name = try await online.addFriend(code: code)
+            app.showToast(L("table.addFriend.done", name))
+            await load()
+        } catch { app.showToast(L("table.addFriend.failed")) }
+    }
+
+    private var header: some View {
+        HStack {
+            GSLabel(text: "table.pos", color: GS.Palette.mute).frame(width: 44, alignment: .leading)
+            GSLabel(text: "table.player", color: GS.Palette.mute)
+            Spacer()
+            GSLabel(text: "table.days", color: GS.Palette.mute).frame(width: 44, alignment: .trailing)
+            GSLabel(text: "table.pts", color: GS.Palette.mute).frame(width: 80, alignment: .trailing)
+        }
+        .padding(.horizontal, 14).frame(height: 38)
+    }
+
+    private func onlineRows(_ list: [LeaderRow]) -> some View {
+        VStack(spacing: 0) {
+            header.riseIn(0.05, distance: 10, duration: 0.35)
+            Divider()
+            ForEach(Array(list.enumerated()), id: \.element.id) { i, r in
+                HStack {
+                    Text(verbatim: "\(r.pos)").font(GS.Font.display(24)).frame(width: 44, alignment: .leading)
+                    Avatar(name: r.isYou ? app.displayName : r.name, size: 32)
+                    Text(verbatim: r.isYou ? L("table.you", app.displayName) : r.name).font(.system(size: 16, weight: .semibold)).lineLimit(1)
+                    Spacer()
+                    Text(verbatim: "\(r.days)").font(GS.Font.data).foregroundStyle(GS.Palette.mute).frame(width: 30, alignment: .trailing)
+                    Text(verbatim: r.days == 0 ? "–" : r.points.grouped).font(GS.Font.display(26)).frame(width: 84, alignment: .trailing)
+                }
+                .foregroundStyle(GS.Palette.ink)
+                .padding(.horizontal, 14).frame(height: 56)
+                .background { if r.isYou { YourRowPulse() } }
+                .overlay(alignment: .leading) { if r.isYou { Rectangle().fill(GS.Palette.floodlight).frame(width: 4) } }
+                .accessibilityElement(children: .combine)
+                .riseIn(0.08 + Double(min(i, 10)) * 0.03, distance: 10, duration: 0.35)
+                if i < list.count - 1 { Divider().padding(.leading, 14) }
+            }
+        }
+        .id("\(scope)-\(period)")
+        .gsCard()
+        .clipShape(RoundedRectangle(cornerRadius: GS.Radius.card))
+    }
+
+    private var statusLine: some View {
+        Group {
+            if loadFailed { Text("table.offline") } else if rows == nil { Text("table.loading") }
+        }
+        .font(.system(size: 14)).foregroundStyle(GS.Palette.mute).frame(maxWidth: .infinity)
+    }
+
+    private var friendCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let code = app.online?.friendCode {
+                Text(verbatim: L("table.yourCode", code)).font(GS.Font.data).foregroundStyle(GS.Palette.ink)
+                    .textSelection(.enabled)
+            }
+            if rows.map({ $0.count <= 1 }) ?? false {
+                Text("table.empty.friends").font(.system(size: 15)).foregroundStyle(GS.Palette.mute)
+            }
+            Button { addingFriend = true } label: {
+                Text("table.addFriend").font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).frame(height: 48).background(GS.Palette.ink, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("table.addFriend")
+        }
+        .padding(18).frame(maxWidth: .infinity, alignment: .leading).gsCard()
+    }
+
+    @ViewBuilder private var friends: some View {
+        if app.online != nil {
+            VStack(alignment: .leading, spacing: 14) {
+                if let rows { onlineRows(rows) } else { localFriends.opacity(0.6) }
+                statusLine
+                friendCard
+            }
+        } else {
+            localFriends
+        }
+    }
+
+    private var localFriends: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(spacing: 0) {
                 HStack {
@@ -124,15 +236,40 @@ struct TableView: View {
             }
             .gsCard()
             .clipShape(RoundedRectangle(cornerRadius: GS.Radius.card))
-            VStack(alignment: .leading, spacing: 6) {
-                Text("table.friends.soon.title").font(GS.Font.display(26)).textCase(.uppercase)
-                Text("table.friends.soon.body").font(.system(size: 15)).foregroundStyle(GS.Palette.mute)
+            if app.online == nil {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("table.friends.soon.title").font(GS.Font.display(26)).textCase(.uppercase)
+                    Text("table.friends.soon.body").font(.system(size: 15)).foregroundStyle(GS.Palette.mute)
+                }
+                .padding(18).frame(maxWidth: .infinity, alignment: .leading).gsCard()
             }
-            .padding(18).frame(maxWidth: .infinity, alignment: .leading).gsCard()
         }
     }
 
-    private var world: some View {
+    @ViewBuilder private var world: some View {
+        if app.online != nil && !app.isPro {
+            VStack(spacing: 12) {
+                Text("table.world.lockTitle").font(GS.Font.display(30)).textCase(.uppercase).foregroundStyle(.white)
+                Text("table.world.locked").font(.system(size: 15)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
+                Button { app.paywallSource = "table" } label: {
+                    Text("table.world.cta").font(.system(size: 16, weight: .bold)).foregroundStyle(GS.Palette.ink)
+                        .padding(.horizontal, 22).frame(height: 46).background(GS.Palette.floodlight, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(24).frame(maxWidth: .infinity)
+            .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: GS.Radius.card))
+        } else if app.online != nil {
+            VStack(spacing: 14) {
+                if let rows { onlineRows(rows) }
+                statusLine
+            }
+        } else {
+            worldSoon
+        }
+    }
+
+    private var worldSoon: some View {
         VStack(spacing: 10) {
             Text("table.world.lockTitle").font(GS.Font.display(30)).textCase(.uppercase).foregroundStyle(.white)
             Text("table.world.soon").font(.system(size: 15)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)

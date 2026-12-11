@@ -74,6 +74,7 @@ struct Database: Codable {
     var reminderHour = 9
     var reminderMinute = 0
     var isProOverride = false                       // test builds only
+    var online = OnlineState()                      // outbox bookkeeping for Supabase
 
     init() {}
 
@@ -96,6 +97,7 @@ struct Database: Codable {
         reminderHour = try c.decodeIfPresent(Int.self, forKey: .reminderHour) ?? 9
         reminderMinute = try c.decodeIfPresent(Int.self, forKey: .reminderMinute) ?? 0
         isProOverride = try c.decodeIfPresent(Bool.self, forKey: .isProOverride) ?? false
+        online = try c.decodeIfPresent(OnlineState.self, forKey: .online) ?? OnlineState()
     }
 }
 
