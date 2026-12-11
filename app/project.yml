@@ -41,6 +41,9 @@ targets:
           - BigShouldersDisplay-ExtraBold.ttf
           - BigShouldersDisplay-Black.ttf
         ITSAppUsesNonExemptEncryption: false
+        # Supabase project (Mantins1 org, Frankfurt). The anon key is public by design: RLS + RPCs guard the data.
+        SupabaseURL: "https://amwjlnpafrgaywbfkbnb.supabase.co"
+        SupabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtd2psbnBhZnJnYXl3YmZrYm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjI4NDIsImV4cCI6MjExMjU5ODg0Mn0.h-OWnDHmXMbd3KFGEOYVXou9ckC84B00geGes837RNo"
     entitlements:
       path: GeoSports/GeoSports.entitlements
       properties:
