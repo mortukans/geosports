@@ -1,0 +1,421 @@
+[
+ {
+  "id": "world-cup-2026",
+  "title": "World Cup 2026",
+  "sport": "Football",
+  "dateLine": "June–July 2026",
+  "style": "ink",
+  "poster": "2026",
+  "blurb": "Canada, Mexico and the USA hosted the first 48-team World Cup across 16 cities. Find the 8 places that made the summer.",
+  "teasers": [
+   "Opening night",
+   "Canada kicks off at home",
+   "Five more host cities",
+   "Final night"
+  ],
+  "places": [
+   {
+    "answer": "Mexico City",
+    "country": "Mexico",
+    "venue": "Estadio Azteca, Mexico City",
+    "year": "2026"
+   },
+   {
+    "answer": "Toronto",
+    "country": "Canada",
+    "venue": "BMO Field, Toronto",
+    "year": "2026"
+   },
+   {
+    "answer": "Guadalajara",
+    "country": "Mexico",
+    "venue": "Estadio Akron, Guadalajara",
+    "year": "1970"
+   },
+   {
+    "answer": "Vancouver",
+    "country": "Canada",
+    "venue": "BC Place, Vancouver",
+    "year": "2015"
+   },
+   {
+    "answer": "Kansas City",
+    "country": "USA",
+    "venue": "Arrowhead Stadium, Kansas City",
+    "year": "2014"
+   },
+   {
+    "answer": "Arlington",
+    "country": "USA",
+    "venue": "AT&T Stadium, Arlington, Texas",
+    "year": "2026"
+   },
+   {
+    "answer": "Philadelphia",
+    "country": "USA",
+    "venue": "Lincoln Financial Field, Philadelphia",
+    "year": "2026"
+   },
+   {
+    "answer": "East Rutherford",
+    "country": "New Jersey, USA",
+    "venue": "MetLife Stadium, East Rutherford",
+    "year": "2026"
+   }
+  ]
+ },
+ {
+  "id": "ali-big-nights",
+  "title": "Ali's big nights",
+  "sport": "Boxing",
+  "dateLine": "1960–1978",
+  "style": "gold",
+  "poster": "1974",
+  "blurb": "From Olympic gold at 18 to a third world title at 36. Follow Muhammad Ali around the globe through six nights that made The Greatest.",
+  "teasers": [
+   "Gold at eighteen",
+   "Shaking up the world",
+   "The Fight of the Century",
+   "The jungle, the Thrilla and the dome"
+  ],
+  "places": [
+   {
+    "answer": "Rome",
+    "country": "Italy",
+    "venue": "Palazzo dello Sport, Rome",
+    "year": "1960"
+   },
+   {
+    "answer": "Miami Beach",
+    "country": "USA",
+    "venue": "Convention Hall, Miami Beach, Florida",
+    "year": "1964"
+   },
+   {
+    "answer": "New York City",
+    "country": "USA",
+    "venue": "Madison Square Garden, New York",
+    "year": "1971"
+   },
+   {
+    "answer": "Kinshasa",
+    "country": "DR Congo",
+    "venue": "Stade Tata Raphaël, Kinshasa",
+    "year": "1974"
+   },
+   {
+    "answer": "Quezon City",
+    "country": "Philippines",
+    "venue": "Araneta Coliseum, Quezon City",
+    "year": "1975"
+   },
+   {
+    "answer": "New Orleans",
+    "country": "USA",
+    "venue": "Superdome, New Orleans",
+    "year": "1978"
+   }
+  ]
+ },
+ {
+  "id": "legendary-climbs",
+  "title": "Legendary climbs",
+  "sport": "Cycling",
+  "dateLine": "Tour · Giro · Vuelta",
+  "style": "paper",
+  "poster": "21",
+  "blurb": "Seven mountains where the grand tours are won and lost. Find the hairpins, the high passes and one infamous goat track.",
+  "teasers": [
+   "Twenty-one hairpins",
+   "The bald giant",
+   "A broken fork in the Pyrenees",
+   "The steepest ramps in the Vuelta"
+  ],
+  "places": [
+   {
+    "answer": "Alpe d'Huez",
+    "country": "France",
+    "venue": "Alpe d'Huez, Isère",
+    "year": "1952"
+   },
+   {
+    "answer": "Mont Ventoux",
+    "country": "France",
+    "venue": "Mont Ventoux, Vaucluse",
+    "year": "2016"
+   },
+   {
+    "answer": "Col du Tourmalet",
+    "country": "France",
+    "venue": "Col du Tourmalet, Hautes-Pyrénées",
+    "year": "1913"
+   },
+   {
+    "answer": "Passo dello Stelvio",
+    "country": "Italy",
+    "venue": "Passo dello Stelvio, Lombardy–South Tyrol",
+    "year": "1953"
+   },
+   {
+    "answer": "Alto de l'Angliru",
+    "country": "Spain",
+    "venue": "Alto de l'Angliru, Asturias",
+    "year": "1999"
+   },
+   {
+    "answer": "Col du Galibier",
+    "country": "France",
+    "venue": "Col du Galibier, Savoie–Hautes-Alpes",
+    "year": "1911"
+   },
+   {
+    "answer": "Monte Zoncolan",
+    "country": "Italy",
+    "venue": "Monte Zoncolan, Friuli",
+    "year": "2003"
+   }
+  ]
+ },
+ {
+  "id": "cricket-great-grounds",
+  "title": "Cricket's great grounds",
+  "sport": "Cricket",
+  "dateLine": "1854–2011",
+  "style": "turf",
+  "poster": "22yd",
+  "blurb": "Seven grounds where cricket history was made, from a soldiers' parade ground to a World Cup won at home. Find the ovals, the stands and one football ground that once hosted a Test.",
+  "teasers": [
+   "The Garrison Ground",
+   "A mocking obituary",
+   "Nineteen wickets",
+   "A six off the last ball"
+  ],
+  "places": [
+   {
+    "answer": "Sydney",
+    "country": "Australia",
+    "venue": "Sydney Cricket Ground, Moore Park",
+    "year": "1854"
+   },
+   {
+    "answer": "London",
+    "country": "England, UK",
+    "venue": "The Oval, Kennington",
+    "year": "1880"
+   },
+   {
+    "answer": "Manchester",
+    "country": "England, UK",
+    "venue": "Old Trafford Cricket Ground",
+    "year": "1956"
+   },
+   {
+    "answer": "Bridgetown",
+    "country": "Barbados",
+    "venue": "Kensington Oval, Bridgetown",
+    "year": "1930"
+   },
+   {
+    "answer": "Sharjah",
+    "country": "United Arab Emirates",
+    "venue": "Sharjah Cricket Stadium",
+    "year": "1986"
+   },
+   {
+    "answer": "Mumbai",
+    "country": "India",
+    "venue": "Wankhede Stadium, Mumbai",
+    "year": "2011"
+   },
+   {
+    "answer": "Sheffield",
+    "country": "England, UK",
+    "venue": "Bramall Lane, Sheffield",
+    "year": "1902"
+   }
+  ]
+ },
+ {
+  "id": "marathon-majors",
+  "title": "The Marathon Majors",
+  "sport": "Athletics",
+  "dateLine": "1897–2025",
+  "style": "gold",
+  "poster": "42.2",
+  "blurb": "Seven city marathons make up running's grand slam, from the oldest annual race to the newest Major. Find the start lines, the bridges and the record-breaking streets.",
+  "teasers": [
+   "Heartbreak Hill",
+   "Loops of a park",
+   "The record factory",
+   "Over the bridge"
+  ],
+  "places": [
+   {
+    "answer": "Boston",
+    "country": "Massachusetts, USA",
+    "venue": "Boylston Street finish, Boston",
+    "year": "1897"
+   },
+   {
+    "answer": "New York City",
+    "country": "New York, USA",
+    "venue": "Central Park, New York City",
+    "year": "1970"
+   },
+   {
+    "answer": "Chicago",
+    "country": "Illinois, USA",
+    "venue": "Grant Park, Chicago",
+    "year": "1977"
+   },
+   {
+    "answer": "Berlin",
+    "country": "Germany",
+    "venue": "Brandenburg Gate, Berlin",
+    "year": "1974"
+   },
+   {
+    "answer": "London",
+    "country": "England, UK",
+    "venue": "The Mall, London",
+    "year": "1981"
+   },
+   {
+    "answer": "Tokyo",
+    "country": "Japan",
+    "venue": "Tokyo Metropolitan Government Building, Shinjuku",
+    "year": "2007"
+   },
+   {
+    "answer": "Sydney",
+    "country": "Australia",
+    "venue": "Sydney Harbour Bridge",
+    "year": "2000"
+   }
+  ]
+ },
+ {
+  "id": "f1-title-deciders",
+  "title": "Formula 1 title deciders",
+  "sport": "Formula 1",
+  "dateLine": "1959–2010",
+  "style": "ink",
+  "poster": "1976",
+  "blurb": "Seven final races where the world championship was won and lost on the last day. Find the circuits of exploding tyres, empty fuel tanks and a title settled by half a point.",
+  "teasers": [
+   "Pushing to the line",
+   "Three points behind",
+   "Half a point",
+   "The final corners"
+  ],
+  "places": [
+   {
+    "answer": "Sebring",
+    "country": "Florida, USA",
+    "venue": "Sebring International Raceway",
+    "year": "1959"
+   },
+   {
+    "answer": "Oyama",
+    "country": "Japan",
+    "venue": "Fuji Speedway, Oyama",
+    "year": "1976"
+   },
+   {
+    "answer": "Estoril",
+    "country": "Portugal",
+    "venue": "Circuito do Estoril",
+    "year": "1984"
+   },
+   {
+    "answer": "Adelaide",
+    "country": "Australia",
+    "venue": "Adelaide Street Circuit",
+    "year": "1986"
+   },
+   {
+    "answer": "Jerez de la Frontera",
+    "country": "Spain",
+    "venue": "Circuito de Jerez",
+    "year": "1997"
+   },
+   {
+    "answer": "São Paulo",
+    "country": "Brazil",
+    "venue": "Interlagos circuit, São Paulo",
+    "year": "2008"
+   },
+   {
+    "answer": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "venue": "Yas Marina Circuit, Abu Dhabi",
+    "year": "2010"
+   }
+  ]
+ },
+ {
+  "id": "olympic-winter-games",
+  "title": "Olympic Winter Games",
+  "sport": "Winter sports",
+  "dateLine": "1956–2018",
+  "style": "paper",
+  "poster": "1924",
+  "blurb": "Eight Winter Olympics on three continents, from the first Games on television to the first in Korea. Find the ski jumps, ice rinks and mountain towns that lit the flame.",
+  "teasers": [
+   "Disney runs the show",
+   "Cool Runnings",
+   "Perfect scores for Boléro",
+   "The first NHL Olympics"
+  ],
+  "places": [
+   {
+    "answer": "Cortina d'Ampezzo",
+    "country": "Italy",
+    "venue": "Olympic Ice Stadium, Cortina d'Ampezzo",
+    "year": "1956"
+   },
+   {
+    "answer": "Squaw Valley",
+    "country": "California, USA",
+    "venue": "Squaw Valley Resort",
+    "year": "1960"
+   },
+   {
+    "answer": "Innsbruck",
+    "country": "Austria",
+    "venue": "Bergisel, Innsbruck",
+    "year": "1976"
+   },
+   {
+    "answer": "Sarajevo",
+    "country": "Bosnia and Herzegovina",
+    "venue": "Zetra Olympic Hall, Sarajevo",
+    "year": "1984"
+   },
+   {
+    "answer": "Calgary",
+    "country": "Alberta, Canada",
+    "venue": "Canada Olympic Park, Calgary",
+    "year": "1988"
+   },
+   {
+    "answer": "Lillehammer",
+    "country": "Norway",
+    "venue": "Lysgårdsbakken, Lillehammer",
+    "year": "1994"
+   },
+   {
+    "answer": "Nagano",
+    "country": "Japan",
+    "venue": "Nagano Olympic Stadium",
+    "year": "1998"
+   },
+   {
+    "answer": "Pyeongchang",
+    "country": "South Korea",
+    "venue": "Alpensia Resort, Pyeongchang",
+    "year": "2018"
+   }
+  ]
+ }
+]
