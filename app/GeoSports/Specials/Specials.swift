@@ -77,7 +77,8 @@ enum SpecialPins {
         "SF": .init(x: 44.8, y: 157.4)]
     /// Order the flags drop in on the detail hero: the opener first, the final last.
     static let order = ["MEX", "TOR", "LA", "SEA", "VAN", "SF", "GDL", "MTY", "DAL", "HOU", "KC", "ATL", "MIA", "BOS", "PHI", "NYNJ"]
-    static func has(_ special: SpecialDef) -> Bool { special.id == "world-cup-2026" }
+    /// The pins belonged to the old atlas-map art; the photo art (handoff/specials-art-1) has no map to pin.
+    static func has(_ special: SpecialDef) -> Bool { false }
 }
 
 /// Host dots on the card: pop in one by one (0.8 s + 70 ms each), then pulse (2.4 s, staggered).
@@ -253,28 +254,15 @@ struct SpecialDetail: View {
     }
 }
 
-/// 02b hero: the atlas art revealed by the sheet's circular wipe, with a flag dropping on each host city
-/// (90 ms apart, white ripple), the opener and the final bigger and lime.
+/// 02b hero: the Special's photo art, revealed by the sheet's circular wipe.
 struct SpecialHero: View {
     let special: SpecialDef
+    /// The photo art fills the 300 pt window edge to edge (designer's mock-up, handoff/specials-art-1).
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            Image("\(special.id)-hero").resizable().frame(width: 390, height: 330)
-            if SpecialPins.has(special) {
-                ForEach(Array(SpecialPins.order.enumerated()), id: \.offset) { i, key in
-                    if let p = SpecialPins.hero[key] {
-                        let big = key == "NYNJ" || key == "MEX"
-                        RingPulse(size: 18, color: GS.Palette.turf, delay: 1.2 + Double(i) * 0.09, scale: 3).position(p)
-                        MiniFlag(height: big ? 30 : 20, pennant: big ? CGSize(width: 22, height: 15) : CGSize(width: 15, height: 10),
-                                 fill: big ? GS.Palette.floodlight : .white, delay: 1 + Double(i) * 0.09, dropFrom: -50)
-                            .position(x: p.x + (big ? 12 : 8.5), y: p.y - (big ? 15 : 10))
-                    }
-                }
-            }
-        }
-        .frame(width: 390, height: 330)
-        .scaleEffect(0.88, anchor: .top)
-        .padding(.top, 30)
+        Image("\(special.id)-hero").resizable().scaledToFill()
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .clipped()
+            .accessibilityHidden(true)
     }
 }
 
