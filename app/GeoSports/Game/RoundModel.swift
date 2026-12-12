@@ -61,6 +61,13 @@ final class RoundModel {
     /// Tap on the map. Re-planting is allowed until LOCK IT IN.
     func plant(at c: Coordinate) {
         guard phase == .aiming || phase == .planted else { return }
+        var c = c
+        // store screenshots only: plant a believable near miss instead of where the test tapped
+        if LaunchConfig.isUITest, LaunchConfig.value("-nearFlags") == "YES", let local = api as? LocalGameAPI,
+           let clue, let p = local.content.places[clue.id] {
+            let miss = [(0.05, 0.08), (0.35, -0.4), (-0.15, 0.2), (0.9, 1.1), (0.02, -0.03)][current % 5]
+            c = Coordinate(lat: p.lat + miss.0, lon: p.lon + miss.1)
+        }
         flag = c; plantID += 1; phase = .planted; sendFailed = false
     }
 

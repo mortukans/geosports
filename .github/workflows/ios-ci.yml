@@ -9,6 +9,11 @@ on:
       - "docs/**"
       - "*.md"
   workflow_dispatch:
+    inputs:
+      store_shots:
+        description: "Take App Store screenshots on the largest iPhone (6.9-inch)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,7 +52,11 @@ jobs:
         id: sim
         run: |
           xcrun simctl list devices available | grep -E "iPhone" | head -20
-          NAME=$(xcrun simctl list devices available | grep -oE "iPhone 1[5-9] Pro" | sort -u | sort -V | tail -1)
+          if [ "${{ inputs.store_shots }}" = "true" ]; then
+            NAME=$(xcrun simctl list devices available | grep -oE "iPhone 1[6-9] Pro Max" | sort -u | sort -V | tail -1)
+          else
+            NAME=$(xcrun simctl list devices available | grep -oE "iPhone 1[5-9] Pro" | sort -u | sort -V | tail -1)
+          fi
           if [ -z "$NAME" ]; then NAME=$(xcrun simctl list devices available | grep -oE "iPhone [0-9]+( Pro)?" | sort -u | sort -V | tail -1); fi
           echo "Using simulator: $NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
@@ -64,10 +73,18 @@ jobs:
           grep -E "error:|Test Case .* failed|XCTAssert|Executed [0-9]+ tests|[*][*] (TEST|BUILD)" "$RUNNER_TEMP/xcodebuild.log" | sort -u | head -200 || true
           grep -qF "** TEST SUCCEEDED **" "$RUNNER_TEMP/xcodebuild.log"
 
+      - name: Clean status bar for store screenshots
+        if: ${{ inputs.store_shots }}
+        run: |
+          xcrun simctl boot "${{ steps.sim.outputs.name }}" || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.name }}" -b
+          xcrun simctl status_bar "${{ steps.sim.outputs.name }}" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4 --dataNetwork wifi
+
       - name: UI tests (journeys + screenshots)
         working-directory: app
         env:
           TEST_RUNNER_SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
+          TEST_RUNNER_STORE_SHOTS: ${{ inputs.store_shots && '1' || '0' }}
         run: |
           mkdir -p "$RUNNER_TEMP/screenshots"
           xcodebuild test \
