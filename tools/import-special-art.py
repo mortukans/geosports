@@ -32,12 +32,12 @@ for f in sorted(src.iterdir()):
             nh = int(im.width / r); y = (im.height - nh) // 2; im = im.crop((0, y, im.width, y + nh))
     folder = assets / f'{name}.imageset'
     folder.mkdir(exist_ok=True)
-    for old in folder.glob('*.png'):
+    for old in list(folder.glob('*.png')) + list(folder.glob('*.jpg')):
         old.unlink()
     images = []
     for scale in (2, 3):
-        out = f'{name}@{scale}x.png'
-        im.resize((w * scale, h * scale), Image.LANCZOS).save(folder / out, optimize=True)
+        out = f'{name}@{scale}x.jpg'            # photos: JPEG keeps the app small
+        im.resize((w * scale, h * scale), Image.LANCZOS).save(folder / out, quality=88, optimize=True, progressive=False)
         images.append({'idiom': 'universal', 'filename': out, 'scale': f'{scale}x'})
     images.insert(0, {'idiom': 'universal', 'scale': '1x'})
     (folder / 'Contents.json').write_text(json.dumps({'images': images, 'info': {'author': 'xcode', 'version': 1}}, indent=2))

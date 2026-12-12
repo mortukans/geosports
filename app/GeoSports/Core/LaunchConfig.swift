@@ -42,7 +42,7 @@ enum DemoData {
     /// Two weeks of play ending yesterday (one missed day covered by a rain delay), plus a finished Special.
     static func make(content: GameContent, today: String, finishToday: Bool) -> Database {
         var db = Database()
-        db.profile.username = "martins"
+        db.profile.username = "flagplanter"
         db.profile.sports = ["Football", "Tennis", "Formula 1"]
         db.profile.createdAt = DayClock.date(for: DayClock.epochKey)
         var rng = SeededRandom(214)
