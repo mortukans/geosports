@@ -13,6 +13,19 @@ struct TableView: View {
     @State private var loadFailed = false
     @State private var addingFriend = false
     @State private var codeInput = ""
+    /// Rows come from the server (or the screenshot demo) instead of the in-app database.
+    private var live: Bool { app.online != nil || Self.demo }
+    static var demo: Bool { LaunchConfig.value("-demoTable") == "YES" }
+    static func demoRows(you: String, today: Bool, yourPoints: Int) -> [LeaderRow] {
+        let names = ["tifosi88", "sofia_m", "JK_Riga", "lukas_k", "offside_trap", "emils_v", "pitchside_anna", "GoalLineGeo", "bigsam_23", "netcord"]
+        let pts = today ? [4448, 4302, 3977, 3610, 3388, 3152, 2940, 2611, 2285, 1856] : [12060, 11410, 10388, 9598, 8872, 8069, 7421, 6329, 5742, 4516]
+        var all = zip(names, pts).map { (name: $0, points: $1, you: false) }
+        all.append((name: you, points: today ? yourPoints : yourPoints * 3, you: true))
+        all.sort { $0.points > $1.points }
+        return all.enumerated().map { i, r in
+            LeaderRow(pos: i + 1, player: r.you ? "you" : r.name, name: r.name, days: today ? 1 : 3, points: r.points, isYou: r.you)
+        }
+    }
     private var periodKey: String { ["today", "week", "season"][period] }
 
     var body: some View {
@@ -108,6 +121,10 @@ struct TableView: View {
     // MARK: online
 
     private func load() async {
+        if Self.demo {                                    // store screenshots: a filled table without a server
+            rows = Self.demoRows(you: app.displayName, today: period == 0, yourPoints: app.todayResult?.total ?? 0)
+            return
+        }
         guard let online = app.online, scope == 0 || app.isPro else { rows = nil; return }
         loadFailed = false
         do {
@@ -194,7 +211,7 @@ struct TableView: View {
     }
 
     @ViewBuilder private var friends: some View {
-        if app.online != nil {
+        if live {
             VStack(alignment: .leading, spacing: 14) {
                 if let rows { onlineRows(rows) } else { localFriends.opacity(0.6) }
                 statusLine
@@ -236,7 +253,7 @@ struct TableView: View {
             }
             .gsCard()
             .clipShape(RoundedRectangle(cornerRadius: GS.Radius.card))
-            if app.online == nil {
+            if !live {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("table.friends.soon.title").font(GS.Font.display(26)).textCase(.uppercase)
                     Text("table.friends.soon.body").font(.system(size: 15)).foregroundStyle(GS.Palette.mute)
@@ -247,7 +264,7 @@ struct TableView: View {
     }
 
     @ViewBuilder private var world: some View {
-        if app.online != nil && !app.isPro {
+        if live && !app.isPro {
             VStack(spacing: 12) {
                 Text("table.world.lockTitle").font(GS.Font.display(30)).textCase(.uppercase).foregroundStyle(.white)
                 Text("table.world.locked").font(.system(size: 15)).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.center)
@@ -259,7 +276,7 @@ struct TableView: View {
             }
             .padding(24).frame(maxWidth: .infinity)
             .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: GS.Radius.card))
-        } else if app.online != nil {
+        } else if live {
             VStack(spacing: 14) {
                 if let rows { onlineRows(rows) }
                 statusLine
