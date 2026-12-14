@@ -149,6 +149,16 @@ final class SupabaseClient {
         do { return try SupabaseClient.decoder.decode(T.self, from: data) } catch { throw SupabaseError.decoding }
     }
 
+    /// Calls an Edge Function as the signed-in player. Returns the raw JSON body.
+    @discardableResult
+    func invoke(_ function: String, _ body: [String: Any]) async throws -> Data {
+        let s = try await ensureSession()
+        var r = request("functions/v1/\(function)", method: "POST")
+        r.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        r.httpBody = try JSONSerialization.data(withJSONObject: body)
+        return try await send(r)
+    }
+
     /// Inserts one row into a table the player may insert into (feedback).
     func insert(_ table: String, _ row: [String: Any]) async throws {
         let s = try await ensureSession()
