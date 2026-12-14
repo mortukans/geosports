@@ -132,6 +132,10 @@ final class OnlineSync {
         }
         _ = try await client.signInWithApple(idToken: token, rawNonce: rawNonce)
         if let mergeCode { _ = try? await client.rpc("merge_guest", ["p_code": mergeCode]) }
+        // keep Apple's refresh token on the server so deleting the account can revoke it (Guideline 5.1.1(v))
+        if let codeData = credential.authorizationCode, let code = String(data: codeData, encoding: .utf8) {
+            _ = try? await client.invoke("account", ["action": "apple-code", "code": code])
+        }
         store.mutate { $0.online.pushedProfile = nil }      // send the name and sports to the account
         try? await pullState()
         flush()
@@ -146,7 +150,8 @@ final class OnlineSync {
 
     /// Deletes the account on the server. Throws when offline: the local data is kept until this succeeds.
     func deleteAccount() async throws {
-        try await client.rpc("delete_me")
+        // revokes Sign in with Apple (if used), then deletes the account and everything in it
+        try await client.invoke("account", ["action": "delete"])
         client.forgetSession()
         friendCode = nil
     }
