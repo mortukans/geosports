@@ -134,6 +134,6 @@ struct PaywallView: View {
 enum Links {
     static let terms = "https://mortukans.github.io/geosports/terms.html"
     static let privacy = "https://mortukans.github.io/geosports/privacy.html"
-    /// The public App Store link. Nil until the app is live: a shared score never carries a link that doesn't work.
-    static let appStore: String? = nil
+    /// The public App Store link (app id 6845632962). Ships from 1.0.1, after 1.0.0 is live.
+    static let appStore: String? = "https://apps.apple.com/app/id6845632962"
 }

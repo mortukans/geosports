@@ -34,7 +34,7 @@ struct TableView: View {
                 HStack {
                     ScreenTitle(key: "table.title")
                     Spacer()
-                    ShareLink(item: app.online?.friendCode.map { L("table.invite.code", $0) } ?? L("table.invite.text")) {
+                    ShareLink(item: [app.online?.friendCode.map { L("table.invite.code", $0) } ?? L("table.invite.text"), Links.appStore].compactMap { $0 }.joined(separator: "\n")) {
                         Text("table.invite").font(.system(size: 15, weight: .semibold)).foregroundStyle(GS.Palette.ink)
                             .padding(.horizontal, 14).frame(height: 38).overlay(Capsule().stroke(GS.Palette.ink, lineWidth: 1.5))
                     }

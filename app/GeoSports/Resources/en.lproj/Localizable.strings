@@ -159,7 +159,7 @@
 /* Table */
 "table.title" = "Table";
 "table.invite" = "+ Invite";
-"table.invite.text" = "I'm playing GeoSports: five sport clues, five flags on the map, about a minute a day. Find it on the App Store.";
+"table.invite.text" = "I'm playing GeoSports: five sport clues, five flags on the map, about a minute a day.";
 "table.friends" = "Friends";
 "table.world" = "World";
 "table.today" = "Today";

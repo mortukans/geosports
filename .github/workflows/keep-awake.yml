@@ -1,0 +1,20 @@
+name: Keep Supabase awake
+# Free Supabase projects pause after ~7 days without API traffic. One tiny read a day keeps GeoSports online.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row through the public API
+        env:
+          URL: https://amwjlnpafrgaywbfkbnb.supabase.co
+          # The public anon key (already shipped inside the app, safe to publish).
+          KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtd2psbnBhZnJnYXl3YmZrYm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjI4NDIsImV4cCI6MjExMjU5ODg0Mn0.h-OWnDHmXMbd3KFGEOYVXou9ckC84B00geGes837RNo
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/rpc/ping" -X POST -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d "{}")
+          echo "HTTP $code"
+          test "$code" = 200
