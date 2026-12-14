@@ -32,6 +32,7 @@ struct PaywallView: View {
                 .accessibilityElement(children: .combine)
                 VStack(alignment: .leading, spacing: 10) {
                     benefit("paywall.b1").riseIn(0.3, distance: 16); benefit("paywall.b2").riseIn(0.5, distance: 16); benefit("paywall.b3").riseIn(0.7, distance: 16)
+                    benefit("paywall.benefit.noAds").riseIn(0.9, distance: 16)
                 }
                 Spacer(minLength: 8)
                 planCard(isYearly: true)

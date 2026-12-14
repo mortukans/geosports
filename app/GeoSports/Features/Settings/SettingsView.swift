@@ -91,6 +91,14 @@ struct SettingsView: View {
                     row { icon("iphone.radiowaves.left.and.right", GS.Palette.turf); Toggle("settings.shakeToReport", isOn: $shakeToReport).tint(GS.Palette.turf) }
                     Divider().padding(.leading, 16)
                     button { showScoring = true } label: { Text("settings.howScoring"); Spacer(); chevron }
+                    AdPrivacyChoicesRow {
+                        VStack(spacing: 0) {
+                            Divider().padding(.leading, 16)
+                            HStack(spacing: 12) { icon("hand.raised.fill", GS.Palette.ink); Text("settings.adPrivacy"); Spacer(); chevron }
+                                .padding(.horizontal, 16).frame(minHeight: 52).contentShape(Rectangle())
+                        }
+                    }
+                    .buttonStyle(.plain).foregroundStyle(GS.Palette.ink)
                 }
                 group("settings.legal") {
                     button { if let u = URL(string: Links.terms) { openURL(u) } } label: { Text("settings.terms"); Spacer(); chevron }

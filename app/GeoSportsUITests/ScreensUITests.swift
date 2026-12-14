@@ -258,4 +258,38 @@ final class ScreensUITests: XCTestCase {
         settle(2.0)
         Shot.save(today, "02_today_pitch_globe")
     }
+
+    // MARK: AdMob banner bay (placeholder of real size; the SDK never loads in tests)
+
+    func test09_AdBanner() {
+        let app = launch(["-open", "round", "-adsDemo", "YES"])
+        XCTAssertTrue(app.buttons["round.close"].waitForExistence(timeout: 20))
+        let bay = app.otherElements["round.adBay"]
+        XCTAssertTrue(bay.waitForExistence(timeout: 6), "free player: the ad bay shows on the clue screen")
+        settle(1.5)
+        Shot.save(app, "18_ad_clue_aiming")
+        tapMap(app, 0.5, 0.45)
+        XCTAssertTrue(app.buttons["round.lockIn"].waitForExistence(timeout: 6))
+        settle(1.0)
+        Shot.save(app, "18_ad_flag_planted")
+        let gap = bay.frame.minY - app.buttons["round.lockIn"].frame.maxY
+        XCTAssertGreaterThanOrEqual(gap, 18 + 16, "LOCK IT IN keeps clear of the ad (button inside its card)")
+        app.buttons["round.lockIn"].tap()
+        XCTAssertTrue(app.buttons["round.next"].waitForExistence(timeout: 8))
+        settle(2.5)
+        Shot.save(app, "18_ad_hidden_on_reveal")
+        XCTAssertFalse(bay.isHittable, "no ad on the reveal")
+        app.terminate()
+
+        let paid = launch(["-open", "round", "-adsDemo", "YES", "-pro", "YES"])
+        XCTAssertTrue(paid.buttons["round.close"].waitForExistence(timeout: 20))
+        settle(2.0)
+        XCTAssertFalse(paid.otherElements["round.adBay"].exists, "Season Ticket: no ads")
+        Shot.save(paid, "18_ad_paid_player")
+        paid.terminate()
+
+        let wall = launch(["-open", "paywall"])
+        settle(2.5)
+        Shot.save(wall, "12_season_ticket_no_ads")
+    }
 }

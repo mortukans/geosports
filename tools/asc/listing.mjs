@@ -30,9 +30,9 @@ SPECIALS
 Themed bundles for the biggest moments in sport: the World Cup 2026 host cities, Ali's big nights, legendary cycling climbs, cricket's great grounds, the Marathon Majors, Formula 1 title deciders and the Olympic Winter Games. Play them free and collect a stamp for each.
 
 SEASON TICKET (OPTIONAL)
-The daily game is free, every day. The Season Ticket unlocks every past Matchday in the archive, featured packs, random rounds and the world table. Yearly (with a free trial) or monthly, auto-renewing, cancel any time in your Apple Account settings.
+The daily game is free, every day, with a small banner ad on the clue screen. The Season Ticket removes all ads and unlocks every past Matchday in the archive, featured packs, random rounds and the world table. Yearly (with a free trial) or monthly, auto-renewing, cancel any time in your Apple Account settings.
 
-Play as a guest, or sign in with Apple to keep your run on every phone. No ads, no tracking.
+Play as a guest, or sign in with Apple to keep your run on every phone.
 
 Terms of Use: ${SITE}/terms.html
 Privacy Policy: ${SITE}/privacy.html`;
