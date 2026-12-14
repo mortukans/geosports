@@ -15,6 +15,8 @@ struct RoundScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Bottom edge of the clue card on screen (measured), so the map can start right under it.
     @State private var cardBottom: CGFloat = 0
+    /// Bottom safe area of the play screen (grows by the ad bay's height for free players).
+    @State private var bottomInset: CGFloat = 34
     /// Bumped when a lock-in fails: the button shakes.
     @State private var failTick = 0
 
@@ -96,7 +98,10 @@ struct RoundScreen: View {
             .animation(.spring(response: 0.45, dampingFraction: 0.82), value: model.current)
             .onChange(of: model.cameraTick, initial: true) { _, _ in fly(size: size) }
             .onChange(of: cardBottom) { _, _ in if !revealShownOnce && model.phase == .aiming { fly(size: size) } }   // card measured after the first frame
+            .onChange(of: geo.safeAreaInsets.bottom, initial: true) { _, b in bottomInset = b }
         }
+        // free players: one AdMob banner under the controls while aiming and planted (Ads/Ads.swift)
+        .roundBanner(isClue: model.phase == .aiming || model.phase == .planted)
     }
 
     private func fly(size: CGSize) {
@@ -104,7 +109,7 @@ struct RoundScreen: View {
         case .world:
             revealShown = false
             // the map's top edge just under the clue card, its bottom just above the hint
-            let top = (cardBottom > 0 ? cardBottom : 54 + 200) + 8, bottom = size.height - 104
+            let top = (cardBottom > 0 ? cardBottom : 54 + 200) + 8, bottom = size.height - bottomInset - 70
             let world = MapCamera.wholeWorld(size: size, top: top, bottom: bottom)
             model.map.minScale = world.scale
             guard let lon = model.clue?.hintLon else { model.map.fly(to: world, duration: 0); break }

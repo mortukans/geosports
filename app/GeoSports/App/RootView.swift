@@ -44,6 +44,9 @@ struct RootView: View {
         .feedbackHost(app.feedback, level: 0)
         .overlay(alignment: .bottom) { ToastView(text: app.toast).padding(.bottom, 110) }
         .onAppear { handleLaunchOpen() }
+        // ads: the Season Ticket switches them off; consent + SDK start only after onboarding, free players only
+        .onChange(of: app.isPro, initial: true) { _, pro in AdsManager.shared.isAdFree = pro }
+        .task(id: onboarded) { if onboarded && !app.isPro { await AdsManager.shared.gatherConsentAndStart() } }
     }
 
     /// Screenshot hooks (see LaunchConfig).

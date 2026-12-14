@@ -364,3 +364,8 @@
 "table.yourCode" = "Your code %@";
 "table.world.locked" = "The world table is part of the Season Ticket.";
 "table.world.cta" = "Get Season Ticket";
+
+/* Ads (AdMob banner, free players) */
+"ads.a11y.label" = "Advertisement";
+"settings.adPrivacy" = "Ad privacy choices";
+"paywall.benefit.noAds" = "No ads, ever";
