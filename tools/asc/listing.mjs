@@ -4,7 +4,7 @@
 import { asc } from './client.mjs';
 
 const VERSION = '1.0.0';
-const SITE = 'https://mortukans.github.io/geosports-site';
+const SITE = 'https://mortukans.github.io/geosports';
 const LOCALE = 'en-GB';
 
 const SUBTITLE = 'Daily sport geography game';
