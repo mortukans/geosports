@@ -11,17 +11,19 @@ import UserMessagingPlatform
 // MARK: - Config
 
 enum AdsConfig {
-    /// Google's sample adaptive-banner unit until the real "Round banner" unit exists in AdMob.
-    /// Release builds switch to the real id as soon as `realRoundBannerUnitID` is filled in.
+    /// Google's sample adaptive-banner unit: Debug and TestFlight builds, so no tester ever taps a real ad.
     static let testRoundBannerUnitID = "ca-app-pub-3940256099942544/2435281174"
-    static let realRoundBannerUnitID = ""          // AdMob › Apps › GeoSports › Ad units › "Round banner"
+    /// AdMob › Apps › GeoSports › Ad units › "Round banner": App Store builds only.
+    static let realRoundBannerUnitID = "ca-app-pub-8093231342012061/6366650999"
     static var roundBannerUnitID: String {
         #if DEBUG
         return testRoundBannerUnitID
         #else
-        return realRoundBannerUnitID.isEmpty ? testRoundBannerUnitID : realRoundBannerUnitID
+        return isTestFlight ? testRoundBannerUnitID : realRoundBannerUnitID
         #endif
     }
+    /// TestFlight (and Xcode) installs carry a sandbox receipt; App Store installs don't.
+    static var isTestFlight: Bool { Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" }
     static let bayTopPadding: CGFloat = 8
     /// Minimum clear space between the LOCK IT IN card (or the aim pill) and the ad bay.
     static let clearance: CGFloat = 18
