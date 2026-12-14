@@ -19,7 +19,7 @@ function jwt() {
 }
 
 export async function asc(method, path, body) {
-  const res = await fetch(`https://api.appstoreconnect.apple.com/v1${path}`, {
+  const res = await fetch(path.startsWith("/v2/") ? `https://api.appstoreconnect.apple.com${path}` : `https://api.appstoreconnect.apple.com/v1${path}`, {
     method,
     headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
