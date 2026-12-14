@@ -92,7 +92,7 @@ console.log('subtitle + categories set (Games › Trivia, Sports; secondary Spor
     catch (e) {
       const bools = [...e.message.matchAll(/attribute '(\w+)'\. Expected a BOOLEAN/g)].map(m => m[1]);
       if (!bools.length) { console.log('age rating:', e.message.slice(0, 300)); break; }
-      for (const k of bools) attrs[k] = false;
+      for (const k of bools) attrs[k] = k === 'advertising';   // AdMob banner for free players
     }
   }
 }
