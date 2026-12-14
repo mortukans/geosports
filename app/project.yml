@@ -49,7 +49,7 @@ targets:
           - BigShouldersDisplay-ExtraBold.ttf
           - BigShouldersDisplay-Black.ttf
         ITSAppUsesNonExemptEncryption: false
-        # AdMob: test app id until the real one exists (GAD_APP_ID build setting below)
+        # AdMob app id (GAD_APP_ID build setting below)
         GADApplicationIdentifier: $(GAD_APP_ID)
         NSUserTrackingUsageDescription: "Your data is used to show you more relevant ads. GeoSports works the same either way."
         SKAdNetworkItems:
@@ -118,8 +118,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: lv.geosports.app
         PRODUCT_NAME: GeoSports
-        # Google's sample AdMob app id; replace with the real one (AdMob › Apps › GeoSports › App settings)
-        GAD_APP_ID: ca-app-pub-3940256099942544~1458002511
+        # AdMob › Apps › GeoSports (publisher 8093231342012061, same account as AI Recap)
+        GAD_APP_ID: ca-app-pub-8093231342012061~8936974018
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
