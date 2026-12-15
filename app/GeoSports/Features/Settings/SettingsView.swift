@@ -110,6 +110,11 @@ struct SettingsView: View {
                 }
                 Text("settings.shakeNote").font(.system(size: 13)).foregroundStyle(GS.Palette.mute).padding(.top, 6).padding(.horizontal, 4)
                 Text(verbatim: DeviceInfo.summary + " · " + L("settings.credits")).font(.system(size: 12)).foregroundStyle(GS.Palette.mute).padding(.horizontal, 4)
+                if AdsConfig.isTestFlight {
+                    Text(verbatim: AdsManager.shared.statusLine).font(.system(size: 11, design: .monospaced))
+                        .foregroundStyle(GS.Palette.mute).padding(.horizontal, 4).textSelection(.enabled)
+                        .accessibilityIdentifier("settings.adsStatus")
+                }
             }
             .padding(.horizontal, 16).padding(.top, 8)
             .tabBarClearance()
