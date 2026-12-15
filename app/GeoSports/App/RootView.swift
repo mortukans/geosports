@@ -46,7 +46,11 @@ struct RootView: View {
         .onAppear { handleLaunchOpen() }
         // ads: the Season Ticket switches them off; consent + SDK start only after onboarding, free players only
         .onChange(of: app.isPro, initial: true) { _, pro in AdsManager.shared.isAdFree = pro }
-        .task(id: onboarded) { if onboarded && !app.isPro { await AdsManager.shared.gatherConsentAndStart() } }
+        .task(id: onboarded) {
+            guard onboarded, !AdsConfig.isTesting else { return }
+            for _ in 0..<25 where !app.shop.entitlementsChecked { try? await Task.sleep(for: .milliseconds(200)) }   // ≤ 5 s
+            if !app.isPro { await AdsManager.shared.gatherConsentAndStart() }
+        }
     }
 
     /// Screenshot hooks (see LaunchConfig).

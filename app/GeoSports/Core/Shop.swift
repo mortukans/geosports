@@ -15,6 +15,8 @@ final class Shop {
     private(set) var isPro = false
     private(set) var expires: Date?
     private(set) var loaded = false
+    /// True after the first entitlement check, so ads never start for a Season Ticket holder at launch.
+    private(set) var entitlementsChecked = false
     private(set) var trialEligible = false
     private(set) var purchasing = false
     @ObservationIgnored private var updates: Task<Void, Never>?
@@ -52,6 +54,7 @@ final class Shop {
         }
         isPro = active
         expires = until
+        entitlementsChecked = true
     }
 
     func purchase(_ product: Product) async -> Bool {

@@ -48,6 +48,14 @@ final class AdsManager {
     private(set) var privacyOptionsRequired = false
     @ObservationIgnored private var started = false
     @ObservationIgnored private var gathering = false
+    /// One-line ads state for TestFlight builds (Settings footer): consent, SDK, last banner result.
+    private(set) var consentNote = "not asked"
+    private(set) var bannerNote = "no request yet"
+    func noteBanner(_ text: String) { bannerNote = text }
+    var statusLine: String {
+        let sdk = isReady ? "SDK ready" : (started ? "SDK starting" : "SDK off")
+        return "Ads: \(isAdFree ? "ad-free" : "free") · consent \(consentNote) · \(sdk) · \(bannerNote)"
+    }
 
     var canShowBanners: Bool { !isAdFree && (isReady || AdsConfig.demo) }
 
@@ -67,7 +75,13 @@ final class AdsManager {
             try await ConsentForm.loadAndPresentIfRequired(from: nil)
         } catch {
             // keep going: canRequestAds may still be true from an earlier session
+            consentNote = "error \((error as NSError).code)"
         }
+        let info = ConsentInformation.shared
+        if !consentNote.hasPrefix("error") {
+            consentNote = ["unknown", "required", "not required", "obtained"][min(info.consentStatus.rawValue, 3)]
+        }
+        consentNote += info.canRequestAds ? ", can request" : ", CANNOT request"
         privacyOptionsRequired = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
         startIfAllowed()
     }
@@ -107,40 +121,61 @@ final class Connectivity {
 
 // MARK: - Banner (UIKit bridge)
 
-/// Anchored adaptive banner, full width. Reports its real height, or 0 when nothing filled.
-struct AdaptiveBanner: UIViewRepresentable {
-    let width: CGFloat
-    @Binding var height: CGFloat
+/// Loads one anchored adaptive banner for the round, off screen, at its real size. The bay is laid out only
+/// once an ad has arrived, so a half-mounted (1 pt, transparent) view never blocks or hides the request.
+@MainActor @Observable
+final class RoundBannerLoader: NSObject, BannerViewDelegate {
+    private(set) var banner: BannerView?
+    private(set) var height: CGFloat = 0
 
-    func makeCoordinator() -> Coordinator { Coordinator(height: $height) }
-
-    func makeUIView(context: Context) -> BannerView {
-        let banner = BannerView(adSize: currentOrientationAnchoredAdaptiveBanner(width: width))
-        banner.adUnitID = AdsConfig.roundBannerUnitID
-        banner.delegate = context.coordinator
-        banner.rootViewController = UIApplication.shared.connectedScenes
+    func load(width: CGFloat) {
+        guard banner == nil, width > 0 else { return }
+        let b = BannerView(adSize: currentOrientationAnchoredAdaptiveBanner(width: width))
+        b.adUnitID = AdsConfig.roundBannerUnitID
+        b.delegate = self
+        b.rootViewController = UIApplication.shared.connectedScenes
             .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }.first
-        banner.load(Request())             // UMP decides personalised vs non-personalised
-        return banner
+        banner = b
+        AdsManager.shared.noteBanner(AdsConfig.isTestFlight ? "loading test ad" : "loading")
+        b.load(Request())                   // UMP decides personalised vs non-personalised
     }
 
-    func updateUIView(_ banner: BannerView, context: Context) {}
-
-    final class Coordinator: NSObject, BannerViewDelegate {
-        @Binding var height: CGFloat
-        init(height: Binding<CGFloat>) { _height = height }
-        func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+    nonisolated func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+        MainActor.assumeIsolated {
+            AdsManager.shared.noteBanner("filled")
             withAnimation(.easeOut(duration: 0.25)) { height = bannerView.adSize.size.height }
         }
-        func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
+    }
+
+    nonisolated func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
+        let ns = error as NSError
+        MainActor.assumeIsolated {
+            AdsManager.shared.noteBanner("no fill (\(ns.code): \(ns.localizedDescription))")
             withAnimation(.easeOut(duration: 0.25)) { height = 0 }
         }
     }
 }
 
+/// Hosts the already-loaded banner view.
+private struct LoadedBanner: UIViewRepresentable {
+    let banner: BannerView
+    func makeUIView(context: Context) -> UIView {
+        let host = UIView()
+        banner.translatesAutoresizingMaskIntoConstraints = false
+        host.addSubview(banner)
+        NSLayoutConstraint.activate([
+            banner.centerXAnchor.constraint(equalTo: host.centerXAnchor),
+            banner.topAnchor.constraint(equalTo: host.topAnchor),
+            banner.widthAnchor.constraint(equalToConstant: banner.adSize.size.width),
+            banner.heightAnchor.constraint(equalToConstant: banner.adSize.size.height),
+        ])
+        return host
+    }
+    func updateUIView(_ host: UIView, context: Context) {}
+}
+
 /// UI tests: a grey stand-in of the banner's real size (62 pt on large phones), so screenshots show the layout.
 private struct DemoBanner: View {
-    @Binding var height: CGFloat
     var body: some View {
         HStack(spacing: 10) {
             RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x6366F1)).frame(width: 40, height: 40)
@@ -154,7 +189,6 @@ private struct DemoBanner: View {
                 .padding(.horizontal, 14).frame(height: 30).background(Color.blue, in: Capsule())
         }
         .padding(.horizontal, 12)
-        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { withAnimation(.easeOut(duration: 0.25)) { height = 62 } } }
     }
 }
 
@@ -164,14 +198,24 @@ private struct DemoBanner: View {
 /// clear space above. Takes no space until an ad fills; never appears if none does.
 struct RoundAdBay: View {
     let width: CGFloat
-    @State private var bannerHeight: CGFloat = 0
+    let loader: RoundBannerLoader
+    @State private var demoHeight: CGFloat = 0
+    private var bannerHeight: CGFloat { AdsConfig.demo ? demoHeight : loader.height }
     private var filled: Bool { bannerHeight > 0 }
 
     var body: some View {
         Group {
-            if AdsConfig.demo { DemoBanner(height: $bannerHeight) } else { AdaptiveBanner(width: width, height: $bannerHeight) }
+            if AdsConfig.demo {
+                DemoBanner().onAppear {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { withAnimation(.easeOut(duration: 0.25)) { demoHeight = 62 } }
+                }
+            } else if filled, let banner = loader.banner {
+                LoadedBanner(banner: banner)
+            } else {
+                Color.clear
+            }
         }
-        .frame(width: width, height: filled ? bannerHeight : 1)          // 1 pt while loading keeps it alive
+        .frame(width: width, height: filled ? bannerHeight : 0)
         .opacity(filled ? 1 : 0)
         .padding(.top, filled ? AdsConfig.bayTopPadding : 0)
         .frame(maxWidth: .infinity)
@@ -202,13 +246,16 @@ private struct RoundBannerModifier: ViewModifier {
     @State private var ads = AdsManager.shared
     @State private var net = Connectivity.shared
     @State private var width: CGFloat = 0
+    @State private var loader = RoundBannerLoader()
+    private var active: Bool { ads.canShowBanners && net.isOnline && width > 0 }
 
     func body(content: Content) -> some View {
         content
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+            .onChange(of: active, initial: true) { _, on in if on && !AdsConfig.demo { loader.load(width: width) } }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if ads.canShowBanners && net.isOnline && width > 0 {
-                    RoundAdBay(width: width)
+                if active {
+                    RoundAdBay(width: width, loader: loader)
                         .frame(height: isClue ? nil : 0, alignment: .top)
                         .opacity(isClue ? 1 : 0)
                         .clipped()
