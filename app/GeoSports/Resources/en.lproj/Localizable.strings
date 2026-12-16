@@ -338,10 +338,14 @@
 "save.rule" = "3 to 16 characters: letters, digits or underscore.";
 "save.footnote" = "You can keep playing without an account.";
 "reminder.title" = "Want a daily nudge?";
-"reminder.body" = "One notification a day, at the time you pick. Nothing else, ever.";
+"reminder.body" = "One notification at the time you pick, only on days you haven't played yet. Nothing else, ever.";
 "reminder.other" = "Other";
 "reminder.cta" = "Turn on reminder";
-"reminder.push" = "Today's Matchday has kicked off. Five new places, about a minute. Keep the run going.";
+"reminder.push" = "Matchday %d has kicked off. Five new places, about a minute.";
+"reminder.push.2" = "Matchday %d is live. Five flags are waiting to be planted.";
+"reminder.push.3" = "Matchday %d: five new sport places. Can you beat yesterday?";
+"reminder.push.run" = "Matchday %1$d is live. Your %2$d-day run is on the line.";
+"reminder.push.newRun" = "Matchday %d is live. A fresh run starts today.";
 "reminder.denied" = "Notifications are off for GeoSports. Turn them on in the Settings app.";
 "state.offline.title" = "The floodlights are out.";
 "state.offline.body" = "Connect to play today's five. We'll keep trying in the background.";

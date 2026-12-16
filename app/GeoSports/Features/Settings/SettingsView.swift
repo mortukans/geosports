@@ -149,7 +149,7 @@ struct SettingsView: View {
     private func setReminder(on: Bool, at time: Date) {
         let c = Calendar.current.dateComponents([.hour, .minute], from: time)
         app.store.mutate { db in db.reminderOn = on; db.reminderHour = c.hour ?? 9; db.reminderMinute = c.minute ?? 0 }
-        if on { Reminders.schedule(hour: c.hour ?? 9, minute: c.minute ?? 0) } else { Reminders.cancel() }
+        app.syncReminders()
     }
 
     // MARK: list pieces
