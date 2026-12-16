@@ -152,7 +152,7 @@ struct FullTimeView: View {
         .padding(14).gsCard()
     }
 
-    /// First finished Matchday → "Save your run" (guests). Third → the daily reminder. Never both at once.
+    /// First finished Matchday → "Save your run" (guests), else the daily reminder; guests get the reminder on the second. Never both at once.
     private func promptIfNeeded() {
         guard isToday, !LaunchConfig.isUITest || LaunchConfig.value("-prompts") == "YES" else { return }
         let db = app.store.db
@@ -160,7 +160,7 @@ struct FullTimeView: View {
             if app.isGuest && !db.askedSaveRun && db.dailyFinishes >= 1 {
                 app.store.mutate { $0.askedSaveRun = true }
                 showSaveRun = true
-            } else if !db.askedReminder && !db.reminderOn && db.dailyFinishes >= 3 {
+            } else if !db.askedReminder && !db.reminderOn && db.dailyFinishes >= 1 {
                 app.store.mutate { $0.askedReminder = true }
                 showReminder = true
             }
@@ -438,7 +438,7 @@ struct ReminderSheet: View {
                 Image("mark-white").resizable().frame(width: 26, height: 26).padding(6).background(GS.Palette.turf, in: RoundedRectangle(cornerRadius: 9))
                 VStack(alignment: .leading, spacing: 2) {
                     HStack { Text(verbatim: "GeoSports").font(.system(size: 14, weight: .bold)); Spacer(); Text(verbatim: timeLabel).font(.system(size: 13)).foregroundStyle(GS.Palette.mute) }
-                    Text("reminder.push").font(.system(size: 14.5))
+                    Text(verbatim: String(format: L("reminder.push"), DayClock.todayNumber + 1)).font(.system(size: 14.5))
                 }
             }
             .padding(14).gsCard(radius: 20)
@@ -479,8 +479,8 @@ struct ReminderSheet: View {
     private func turnOn() async {
         let granted = await Reminders.requestPermission()
         if granted {
-            Reminders.schedule(hour: time.0, minute: time.1)
             app.store.mutate { db in db.reminderOn = true; db.reminderHour = time.0; db.reminderMinute = time.1 }
+            app.syncReminders()
         } else {
             app.showToast(L("reminder.denied"))
         }
