@@ -4,9 +4,8 @@ import { asc } from './client.mjs';
 const APP_ID = '6845632962';
 const [versionString, buildNo] = process.argv.slice(2);
 if (!versionString || !buildNo) throw new Error('usage: submit-update.mjs <version> <buildNumber>');
-const WHATS_NEW = {
-  'en-US': 'Invites and shared results now include a link to GeoSports on the App Store, so friends can join your table in one tap. Plus small fixes.',
-  'lv': 'Ielūgumos un kopīgotajos rezultātos tagad ir saite uz GeoSports App Store, lai draugi var pievienoties tavam galdam vienā pieskārienā. Kā arī nelieli labojumi.',
+const WHATS_NEW = {   // edit per release; locales without an entry use en-US
+  'en-US': "A smarter daily reminder: it only shows up on days you haven't played yet, and tells you when your run is on the line. Turn it on in Settings and pick your time. Plus small fixes.",
 };
 
 const vers = await asc('GET', `/apps/${APP_ID}/appStoreVersions?filter[platform]=IOS&limit=10`);
