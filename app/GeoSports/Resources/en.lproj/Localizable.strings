@@ -44,7 +44,7 @@
 
 /* Sign in */
 "login.title" = "Your run, on every phone.";
-"login.body" = "Sign in to keep your run and your stats safe. Online accounts and friends' tables are on the way.";
+"login.body" = "Sign in to keep your run and your stats safe, on any iPhone you use.";
 "login.guest" = "Play as a guest";
 "login.legal" = "Guests keep their run on this phone only. By continuing you accept the Terms and Privacy policy.";
 "login.error.apple" = "Sign in didn't finish. Try again, or play as a guest.";
@@ -230,7 +230,7 @@
 "paywall.headline" = "Every matchday. Any time.";
 "paywall.b1" = "Play any matchday you missed";
 "paywall.b2" = "Friday packs and random rounds";
-"paywall.b3" = "The world table, when it opens";
+"paywall.b3" = "The world table: the top 100 and your rank";
 "paywall.yearly" = "Season · yearly";
 "paywall.yearly.price" = "%@ a year · %@ a month";
 "paywall.save" = "Save 50%";
@@ -323,7 +323,7 @@
 "fb.importance.more" = "I'd play more";
 "fb.importance.must" = "Must have";
 "fb.feature.notify" = "Tell me when it ships";
-"fb.offlineNote" = "Replies by email start with online accounts";
+"fb.offlineNote" = "By email, if you are signed in";
 "fb.feature.shake.sub" = "Shake anywhere to report or suggest";
 "fb.feature.send" = "Send idea";
 "fb.sent.title" = "Thanks. It's on the team sheet.";

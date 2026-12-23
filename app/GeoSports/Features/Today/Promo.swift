@@ -102,9 +102,14 @@ struct PromoOverlay: View {
     @Environment(AppState.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduce
 
+    /// Waits (no haptic either) while a round, a sheet or another tab is in front.
+    private var visible: Promo? {
+        app.tab == .today && app.activeRound == nil && app.openSpecial == nil && app.paywallSource == nil && !app.showLogin ? app.promo : nil
+    }
+
     var body: some View {
         ZStack {
-            if let promo = app.promo, app.tab == .today {
+            if let promo = visible {
                 GS.Palette.ink.opacity(0.55).ignoresSafeArea()
                     .onTapGesture { app.closePromo() }
                     .accessibilityHidden(true)
@@ -115,8 +120,8 @@ struct PromoOverlay: View {
                     .accessibilityAddTraits(.isModal)
             }
         }
-        .animation(.spring(response: 0.45, dampingFraction: 0.7), value: app.promo)
-        .sensoryFeedback(.impact(weight: .medium), trigger: app.promo) { _, new in new != nil && Haptics.enabled }
+        .animation(.spring(response: 0.45, dampingFraction: 0.7), value: visible)
+        .sensoryFeedback(.impact(weight: .medium), trigger: visible) { _, new in new != nil && Haptics.enabled }
     }
 }
 
@@ -192,7 +197,7 @@ private struct PromoCard: View {
 
     private var later: some View {
         Button("common.later") { app.closePromo() }
-            .font(.system(size: 16, weight: .semibold)).tint(GS.Palette.turf)
+            .font(.system(size: 16, weight: .semibold)).foregroundStyle(GS.Palette.turf)
             .frame(maxWidth: .infinity, minHeight: 32)
             .accessibilityIdentifier("promo.later")
     }

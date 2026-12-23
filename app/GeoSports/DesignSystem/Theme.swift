@@ -358,5 +358,6 @@ struct CardBackground: ViewModifier {
 extension View {
     func gsCard(radius: CGFloat = GS.Radius.card) -> some View { modifier(CardBackground(radius: radius)) }
     /// Floating shadow used by the tab bar, round card and bottom sheet.
-    func gsFloat() -> some View { shadow(color: GS.Palette.ink.opacity(0.12), radius: 15, y: 10) }
+    /// Composited first: otherwise every text inside the card gets the shadow too.
+    func gsFloat() -> some View { compositingGroup().shadow(color: GS.Palette.ink.opacity(0.12), radius: 15, y: 10) }
 }
