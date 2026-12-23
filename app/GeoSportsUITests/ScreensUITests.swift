@@ -148,9 +148,16 @@ final class ScreensUITests: XCTestCase {
         XCTAssertLessThan(first.frame.minY, regular.frame.minY, "Christmas row is above the free Specials")
         app.swipeUp(velocity: .slow); settle(1.5)
         Shot.save(app, "02d_christmas_row")
+        let rowY = first.frame.midY
         for id in ["christmas-day-classics", "boxing-day-blockbusters", "christmas-on-the-map"] {
             let card = app.buttons["special.\(id)"]
-            if !card.isHittable { app.buttons["special.christmas-day-classics"].swipeLeft(); settle(0.8) }
+            // cards further along are outside the screen: drag the row (asking such a card if it is hittable fails the test)
+            for _ in 0..<3 where !(card.exists && card.frame.minX >= 0 && card.frame.midX < app.frame.maxX - 20) {
+                let y = rowY / app.frame.height
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: y))
+                    .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: y)))
+                settle(1.0)
+            }
             tap(card)
             XCTAssertTrue(app.buttons["special.play"].waitForExistence(timeout: 10), id)
             settle(2.0)
