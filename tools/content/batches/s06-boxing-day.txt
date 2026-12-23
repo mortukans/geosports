@@ -1,0 +1,42 @@
+# Special: Boxing Day blockbusters (seasonal, mixed sports)
+bxd-melbourne-test | Cricket | 1 | 15 | Melbourne | Australia | Melbourne Cricket Ground | 1980 | Boxing Day Test | Melbourne Cricket Ground
+C: The world's most famous Boxing Day Test match begins here every 26 December.
+T: The Test after Christmas
+S: Cricket on Boxing Day was not always a fixture here: no Test was played on the date in this city between 1953 and 1967. The 1974-75 Ashes had six matches to squeeze in, so the third began on 26 December. The ground drew its largest Boxing Day crowd in 2025, for an Ashes Test.
+V: between 1953 and 1967; six Tests in the 1974-75 Ashes; Third Test at Melbourne was scheduled to start on Boxing Day; largest Boxing Day crowd in 2025
+
+bxd-sydney-johnson-1908 | Boxing | 2 | 15 | Sydney | Australia | Sydney Stadium, Rushcutters Bay | 1908 | Sydney Stadium
+C: On Boxing Day 1908 Jack Johnson became the first Black heavyweight champion of the world in this city.
+T: Johnson takes the crown
+S: More than 20,000 people crammed into an open-air stadium on 26 December 1908 to see Tommy Burns defend his heavyweight title. It was the first time a Black man had fought for the world heavyweight championship, and Jack Johnson won it. The arena had been built as a temporary venue only months earlier.
+V: over 20,000; 26 December 1908; Tommy Burns; first time that a black man fought for the World Heavyweight; temporary open-air stadium; Johnson winning
+
+bxd-hobart-finish | Other | 3 | 15 | Hobart | Tasmania, Australia | Constitution Dock | 1945 | Sydney to Hobart Yacht Race | Constitution Dock
+C: Yachts that leave Sydney Harbour on Boxing Day race 630 nautical miles to finish in this port.
+T: New Year at the dock
+S: The race was first held in 1945 and covers about 630 nautical miles. It can be brutal: in 1998 an exceptionally strong storm sank five boats and six people died. Crews who make it south traditionally see in the New Year together at Constitution Dock, on the harbour front.
+V: 630 nautical miles; first Sydney to Hobart race was held in 1945; 1998; five boats sank and six people died; New Year's Eve at Constitution Dock
+
+bxd-sunbury-king-george | Other | 4 | 15 | Sunbury-on-Thames | Surrey, UK | Kempton Park Racecourse | 1947 | King George VI Chase | Kempton Park Racecourse
+C: Kauto Star won the King George VI Chase, a Boxing Day steeplechase, five times at the racecourse here.
+T: Five wins for Kauto Star
+S: The King George VI Chase moved to Boxing Day in 1947 and has become the big race of the Christmas holidays. Desert Orchid won it four times. Kauto Star went one better, winning in 2006, 2007, 2008, 2009 and 2011, each time with Ruby Walsh riding and Paul Nicholls as trainer.
+V: 1947 on a new date - Boxing Day; Desert Orchid won it four times and Kauto Star won it five times; 2006, 2007, 2008, 2009, 2011; Ruby Walsh; Paul Nicholls; Sunbury-on-Thames
+
+bxd-sheffield-1860 | Football | 3 | 15 | Sheffield | England, UK | Sandygate, Crosspool | 1860 | Sandygate Road
+C: The world's first football match between two clubs was played in this city on Boxing Day 1860.
+T: The first derby
+S: On 26 December 1860 Hallam met their neighbours from across the city at Sandygate, in the first football match ever played between two clubs. Hallam have played at the ground since that year, and Guinness has recognised it as the oldest football ground in the world.
+V: 26 December 1860; first inter-club football match; Hallam; since 1860; Oldest Football Ground in the World; Guinness
+
+bxd-liverpool-1920 | Football | 3 | 15 | Liverpool | England, UK | Goodison Park | 1920 | Dick, Kerr Ladies F.C. | Goodison Park
+C: A women's match drew 53,000 fans to Goodison Park in this city over the Boxing Day holiday in 1920.
+T: Fifty-three thousand
+S: Dick, Kerr Ladies played St Helens Ladies in front of 53,000 spectators to raise money for unemployed ex-servicemen. The crowd stood as a world record for a women's club match for over 98 years. In December 1921 the Football Association banned women's games from its members' grounds.
+V: St Helens Ladies at Goodison Park, Liverpool; 53,000 spectators; world record for women's club matches; over 98 years; 1921; banned
+
+bxd-paris-dakar-1978 | Motorsport | 2 | 15 | Paris | France | Place du Trocadéro | 1978 | 1979 Paris–Dakar Rally | Trocadéro, Paris
+C: The first Dakar Rally set off for the Sahara from this European capital on Boxing Day 1978.
+T: Next stop, the desert
+S: On 26 December 1978, 182 vehicles left the Place du Trocadéro for Dakar in Senegal, 10,000 kilometres away. The field was made up of 80 cars, 90 motorcycles and 12 trucks. The route crossed Algeria, Niger, Mali and Upper Volta, and the rally ended on 14 January 1979.
+V: 26 December 1978; 182; Place du Trocadéro; 10,000 kilometre; 80 cars, 90 motorcycles and 12 trucks; Algeria, Niger, Mali and Upper Volta; 14 January 1979

@@ -12,6 +12,8 @@ const file = process.argv[2] || path.join(here, '..', 'app', 'GeoSports', 'Resou
 const SPORTS = ['Football', 'Tennis', 'Athletics', 'Olympics', 'Boxing', 'Formula 1', 'Cycling', 'Cricket', 'Rugby',
   'Basketball', 'Golf', 'Winter sports', 'Ice hockey', 'Swimming', 'Baseball', 'Motorsport', 'Other'];
 const STYLES = ['ink', 'gold', 'paper', 'turf'];
+// Seasonal specials get their own row on Today while in season; they may mix sports and all be new at once.
+const SEASONS = { christmas: 'Christmas' };
 const DAY_COUNT = 90;
 const DAY_SIZE = 5;
 // Days 1-16 were the launch schedule and are frozen (players have already played them).
@@ -42,7 +44,7 @@ const CONTINENT = {
   'DR Congo': 'Africa', 'South Africa': 'Africa', 'Sudan': 'Africa', 'Kenya': 'Africa', 'Senegal': 'Africa',
   'Egypt': 'Africa', 'Morocco': 'Africa', 'Rwanda': 'Africa',
   'Japan': 'Asia', 'South Korea': 'Asia', 'China': 'Asia', 'India': 'Asia', 'Sri Lanka': 'Asia', 'Singapore': 'Asia',
-  'Philippines': 'Asia', 'Qatar': 'Asia',
+  'Philippines': 'Asia', 'Qatar': 'Asia', 'West Bank': 'Asia',
   'Australia': 'Oceania', 'New Zealand': 'Oceania', 'Fiji': 'Oceania', 'French Polynesia': 'Oceania',
   // added with the 90-day schedule
   'Ecuador': 'South America', 'Venezuela': 'South America', 'Guyana': 'South America', 'Paraguay': 'South America',
@@ -212,16 +214,17 @@ for (const [i, s] of specials.entries()) {
   if (!isStr(s.id) || !KEBAB.test(s.id)) err(w, 'id must be kebab-case');
   if (groupIds.has(s.id)) err(w, 'duplicate id'); groupIds.add(s.id);
   for (const k of ['title', 'dateLine', 'blurb', 'meta', 'poster']) if (!isStr(s[k])) err(w, `${k} must be a non-empty string`);
-  if (!SPORTS.includes(s.sport)) err(w, `sport "${s.sport}" is not in the SPORTS list`);
+  if ('season' in s && !SEASONS[s.season]) err(w, `season must be one of ${Object.keys(SEASONS).join(', ')}`);
+  if (s.season ? s.sport !== SEASONS[s.season] : !SPORTS.includes(s.sport)) err(w, `sport "${s.sport}" is not in the SPORTS list`);
   if (!STYLES.includes(s.style)) err(w, `style must be one of ${STYLES.join(', ')}`);
   if (isStr(s.poster) && s.poster.length > 5) err(w, 'poster must be at most 5 characters');
   if (typeof s.isNew !== 'boolean') err(w, 'isNew must be a boolean');
-  if (s.isNew === true && i !== specials.length - 1) err(w, 'only the newest special (the last one in the list) may be marked isNew');
+  if (s.isNew === true && !s.season && i !== specials.filter(x => !x.season).length - 1) err(w, 'only the newest special (the last one in the list) may be marked isNew');
   if (!Array.isArray(s.placeIds) || s.placeIds.length < 5 || s.placeIds.length > 10) { err(w, 'placeIds must list 5-10 ids'); continue; }
   if (new Set(s.placeIds).size !== s.placeIds.length) err(w, 'placeIds contains a duplicate');
   s.placeIds.forEach(id => use(id, w));
   const ps = s.placeIds.map(id => byId.get(id)).filter(Boolean);
-  for (const p of ps) if (p.sport !== s.sport) err(w, `${p.id} has sport "${p.sport}", special is "${s.sport}"`);
+  if (!s.season) for (const p of ps) if (p.sport !== s.sport) err(w, `${p.id} has sport "${p.sport}", special is "${s.sport}"`);
   if (!Array.isArray(s.teasers) || s.teasers.length < 3 || s.teasers.length > 4 || !s.teasers.every(isStr)) err(w, 'teasers must be 3-4 non-empty strings');
   else for (const t of s.teasers) for (const p of ps) {
     if (t.toLowerCase().includes(p.answer.toLowerCase())) err(w, `teaser "${t}" names the answer "${p.answer}"`);

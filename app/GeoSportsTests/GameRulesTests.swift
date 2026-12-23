@@ -140,6 +140,12 @@ final class ContentTests: XCTestCase {
         XCTAssertFalse(content.specials.isEmpty)
         for s in content.specials { XCTAssertEqual(content.places(s.placeIds).count, s.placeIds.count, s.id) }
         for pack in content.packs { XCTAssertEqual(content.places(pack.placeIds).count, 5, pack.id) }
+        XCTAssertEqual(content.specials.filter { $0.season == "christmas" }.count, 3)
+        for s in content.specials where s.season != nil {
+            XCTAssertTrue(s.inSeason(on: "2026-12-01") && s.inSeason(on: "2027-01-06") && s.inSeason(on: "2027-12-25"), s.id)
+            XCTAssertFalse(s.inSeason(on: "2026-11-30") || s.inSeason(on: "2027-01-07"), s.id)
+            XCTAssertFalse(s.showsNew(on: "2027-01-07"), s.id)
+        }
         XCTAssertEqual(content.dayPlaces(number: 1).first?.id, "montevideo-1930")
         XCTAssertEqual(content.dayPlaces(number: content.days.count + 1).map(\.id), content.dayPlaces(number: 1).map(\.id), "the schedule wraps")
     }

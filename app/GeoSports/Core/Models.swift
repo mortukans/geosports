@@ -66,8 +66,10 @@ struct SpecialDef: Codable, Identifiable, Hashable {
     let isNew: Bool
     let teasers: [String]
     let placeIds: [String]
+    /// "christmas" for seasonal bundles: their own row on Today while in season, then the normal shelf.
+    let season: String?
 
-    enum CodingKeys: String, CodingKey { case id, title, sport, dateLine, blurb, meta, style, poster, isNew, teasers, placeIds }
+    enum CodingKeys: String, CodingKey { case id, title, sport, dateLine, blurb, meta, style, poster, isNew, teasers, placeIds, season }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
@@ -78,10 +80,22 @@ struct SpecialDef: Codable, Identifiable, Hashable {
         meta = try c.decodeIfPresent(String.self, forKey: .meta) ?? ""
         style = try c.decodeIfPresent(String.self, forKey: .style) ?? "ink"
         poster = try c.decodeIfPresent(String.self, forKey: .poster) ?? ""
+        season = try c.decodeIfPresent(String.self, forKey: .season)
         isNew = try c.decodeIfPresent(Bool.self, forKey: .isNew) ?? false
         teasers = try c.decodeIfPresent([String].self, forKey: .teasers) ?? []
         placeIds = try c.decode([String].self, forKey: .placeIds)
     }
+}
+
+extension SpecialDef {
+    /// Christmas runs from 1 December to 6 January, in the player's own calendar, every year.
+    static func isChristmas(_ day: String) -> Bool {
+        let p = day.split(separator: "-").compactMap { Int($0) }
+        return p.count == 3 && (p[1] == 12 || (p[1] == 1 && p[2] <= 6))
+    }
+    func inSeason(on day: String) -> Bool { season == "christmas" && Self.isChristmas(day) }
+    /// A seasonal bundle stops being "new" once its season is over.
+    func showsNew(on day: String) -> Bool { isNew && (season == nil || inSeason(on: day)) }
 }
 
 struct PackDef: Codable, Identifiable, Hashable {

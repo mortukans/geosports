@@ -23,7 +23,7 @@ final class ScreensUITests: XCTestCase {
 
     private func launch(_ extra: [String] = [], seed: String = "demo", onboarded: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uitest", "-now", "2026-12-24T10:00", "-seed", seed, "-gsOnboarded", onboarded ? "YES" : "NO"] + extra
+        app.launchArguments = ["-uitest"] + extra + ["-now", "2026-12-24T10:00", "-seed", seed, "-gsOnboarded", onboarded ? "YES" : "NO"]   // first value wins
         app.launch()
         return app
     }
@@ -136,6 +136,37 @@ final class ScreensUITests: XCTestCase {
         tap(list.buttons["specials.seeAll"], 20)
         settle(1.2)
         Shot.save(list, "02c_specials_all")
+    }
+
+    /// The Christmas row sits above the free Specials in season, and its bundles open and play.
+    func test03b_ChristmasSpecials() {
+        let app = launch()
+        let first = app.buttons["special.christmas-day-classics"]
+        XCTAssertTrue(first.waitForExistence(timeout: 20))
+        let regular = app.buttons["specials.seeAll"]
+        XCTAssertTrue(regular.exists)
+        XCTAssertLessThan(first.frame.minY, regular.frame.minY, "Christmas row is above the free Specials")
+        app.swipeUp(velocity: .slow); settle(1.5)
+        Shot.save(app, "02d_christmas_row")
+        for id in ["christmas-day-classics", "boxing-day-blockbusters", "christmas-on-the-map"] {
+            let card = app.buttons["special.\(id)"]
+            if !card.isHittable { app.buttons["special.christmas-day-classics"].swipeLeft(); settle(0.8) }
+            tap(card)
+            XCTAssertTrue(app.buttons["special.play"].waitForExistence(timeout: 10), id)
+            settle(2.0)
+            Shot.save(app, "02d_\(id)")
+            if id == "christmas-on-the-map" { break }
+            app.buttons["Close"].firstMatch.tap(); settle(1.0)
+        }
+        app.buttons["special.play"].tap()
+        XCTAssertTrue(app.buttons["round.close"].waitForExistence(timeout: 10))
+        settle(1.5)
+        Shot.save(app, "02d_christmas_round")
+        app.terminate()
+
+        let after = launch(["-now", "2027-01-07T10:00"])
+        XCTAssertTrue(after.buttons["specials.seeAll"].waitForExistence(timeout: 20))
+        XCTAssertFalse(after.staticTexts["Christmas Specials"].exists, "the row is gone after 6 January")
     }
 
     // MARK: 09–14 — around the game

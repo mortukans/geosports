@@ -134,12 +134,17 @@ final class AppState {
         SpecialProgress(played: store.guesses(in: .special(special.id)).count, total: special.placeIds.count,
                         stamp: store.db.stamps[special.id] != nil)
     }
-    /// New first, then the sports picked in onboarding, then the rest.
+    /// The Christmas row above the shelf (empty outside the season).
+    var seasonal: [SpecialDef] { content.specials.filter { $0.inSeason(on: today) } }
+    /// Every Special, the ones in season first ("See all").
+    var allSpecials: [SpecialDef] { seasonal + content.specials.filter { !$0.inSeason(on: today) } }
+    /// New first, then the sports picked in onboarding, then the rest. Bundles in season have their own row.
     var shelf: [SpecialDef] {
         let mine = Set(store.db.profile.sports)
-        return content.specials.enumerated().sorted { a, b in
-            let ra = (a.element.isNew ? 0 : 2) + (mine.contains(a.element.sport) ? 0 : 1)
-            let rb = (b.element.isNew ? 0 : 2) + (mine.contains(b.element.sport) ? 0 : 1)
+        let day = today
+        return content.specials.filter { !$0.inSeason(on: day) }.enumerated().sorted { a, b in
+            let ra = (a.element.showsNew(on: day) ? 0 : 2) + (mine.contains(a.element.sport) ? 0 : 1)
+            let rb = (b.element.showsNew(on: day) ? 0 : 2) + (mine.contains(b.element.sport) ? 0 : 1)
             return ra == rb ? a.offset < b.offset : ra < rb
         }.map(\.element)
     }

@@ -57,6 +57,8 @@
 "specials.chip" = "Special · Free";
 "specials.seeAll" = "See all ›";
 "specials.sub" = "The biggest moments in sport, as bundles of clues. A new one every month.";
+"specials.christmas.title" = "Christmas Specials";
+"specials.christmas.sub" = "Three festive bundles of sporting history. Free for everyone.";
 "specials.new" = "New";
 "specials.playFree" = "Play free";
 "specials.play" = "Play the special";

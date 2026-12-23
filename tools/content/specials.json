@@ -50,5 +50,47 @@
     "isNew": true,
     "teasers": ["Disney runs the show", "Cool Runnings", "Perfect scores for Boléro", "The first NHL Olympics"],
     "placeIds": ["owg-cortina", "owg-squaw-valley", "owg-innsbruck", "owg-sarajevo", "owg-calgary", "owg-lillehammer", "owg-nagano", "owg-pyeongchang"]
+  },
+  {
+    "id": "christmas-day-classics",
+    "title": "Christmas Day classics",
+    "sport": "Christmas",
+    "dateLine": "25 December",
+    "blurb": "Seven stories that all belong to 25 December, from a kick-about in no man's land to the longest game in NFL history. Find where Christmas Day made sporting history.",
+    "meta": "7 stories · 7 clues · 1 stamp",
+    "style": "ink",
+    "poster": "25",
+    "isNew": true,
+    "season": "christmas",
+    "teasers": ["A ball in no man's land", "A cold swim for Peter Pan's cup", "Double overtime for Christmas", "Born in the back seat"],
+    "placeIds": ["xday-new-york-1984", "xday-london-serpentine", "xday-rio-jairzinho", "xday-honolulu-aloha-bowl", "xday-kansas-city-1971", "xday-chicago-henderson", "xday-truce-1914"]
+  },
+  {
+    "id": "boxing-day-blockbusters",
+    "title": "Boxing Day blockbusters",
+    "sport": "Christmas",
+    "dateLine": "26 December",
+    "blurb": "The day after Christmas is one of the busiest in sport. Find seven Boxing Day firsts, from the oldest derby in football to a rally that set off for the desert.",
+    "meta": "7 events · 7 clues · 1 stamp",
+    "style": "gold",
+    "poster": "26",
+    "isNew": true,
+    "season": "christmas",
+    "teasers": ["The Test after Christmas", "The first derby", "Next stop, the desert", "Fifty-three thousand"],
+    "placeIds": ["bxd-melbourne-test", "bxd-paris-dakar-1978", "bxd-sydney-johnson-1908", "bxd-liverpool-1920", "bxd-sheffield-1860", "bxd-hobart-finish", "bxd-sunbury-king-george"]
+  },
+  {
+    "id": "christmas-on-the-map",
+    "title": "Christmas on the map",
+    "sport": "Christmas",
+    "dateLine": "Seven festive places",
+    "blurb": "Seven places with Christmas in their name or their story, and the sport that happened there. Find Santa's football club, a famous bite and a marathon where it all began.",
+    "meta": "7 places · 7 clues · 1 stamp",
+    "style": "turf",
+    "poster": "XMAS",
+    "isNew": true,
+    "season": "christmas",
+    "teasers": ["Santa's own team", "The bite", "Sixteen yellows, four reds", "Letters to a real address"],
+    "placeIds": ["xmap-bethlehem", "xmap-rovaniemi", "xmap-natal", "xmap-durban", "xmap-nuremberg", "xmap-bari", "xmap-santa-claus"]
   }
 ]

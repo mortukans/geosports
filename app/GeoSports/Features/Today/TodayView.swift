@@ -18,6 +18,12 @@ struct TodayView: View {
                 } else {
                     kickOffCard.riseIn(0.15)
                 }
+                if !app.seasonal.isEmpty {
+                    SpecialsShelf(specials: app.seasonal, title: "specials.christmas.title", sub: "specials.christmas.sub", symbol: "snowflake",
+                                  progress: { app.progress($0) }, open: { app.openSpecial = $0 })
+                        .padding(.horizontal, -16)
+                        .accessibilityIdentifier("today.christmas")
+                }
                 SpecialsShelf(specials: app.shelf, progress: { app.progress($0) }, open: { app.openSpecial = $0 }, seeAll: { showAllSpecials = true })
                     .padding(.horizontal, -16)
                 bottomCards.riseIn(0.5)

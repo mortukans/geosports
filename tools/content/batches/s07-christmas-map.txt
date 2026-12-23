@@ -1,0 +1,42 @@
+# Special: Christmas on the map (seasonal, mixed sports): sport in places with a Christmas story
+xmap-bethlehem | Athletics | 2 | 15 | Bethlehem | West Bank | Manger Square | 2013 | Palestine Marathon | Bethlehem
+C: Since 2013 a marathon has been run through the streets of the town where the Christmas story begins.
+T: The right to movement
+S: The first edition of this marathon was held on 21 April 2013. Two Danish entrepreneurs, Lærke Hein and Signe Fischer, had the idea after a race in Gaza was cancelled because women were not allowed to run. The event draws attention to restrictions on freedom of movement and returned in 2026 after two years away.
+V: 21 April 2013; Lærke Hein and Signe Fischer; Danish; would not permit women to run; freedom of movement; returned in 2026
+
+xmap-rovaniemi | Football | 2 | 20 | Rovaniemi | Finland | Keskuskenttä | 1992 | FC Santa Claus | Rovaniemi
+C: A football club called FC Santa Claus plays in this city beside the Arctic Circle.
+T: Santa's own team
+S: FC Santa Claus was formed in 1992, when two local clubs, Reipas and Lappi, merged. The team has spent 14 seasons in the third tier and nearly reached the second in 2010, when it lost a promotion playoff. The city centre lies about six kilometres south of the Arctic Circle.
+V: 1992; Reipas; Lappi; 14 seasons; 2010; promotion playoff; 6 kilometres; south of the Arctic Circle
+
+xmap-natal | Football | 3 | 20 | Natal | Brazil | Arena das Dunas | 2014 | 2014 FIFA World Cup Group D | Arena das Dunas
+C: Luis Suárez bit Giorgio Chiellini at the 2014 World Cup in this city, whose name means Christmas.
+T: The bite
+S: The match between Italy and Uruguay on 24 June 2014 was goalless when Luis Suárez bit the left shoulder of Giorgio Chiellini around the 79th minute. The referee missed it, Uruguay scored soon after and Italy went out. The host city was founded on Christmas Day in 1599.
+V: 24 June 2014; 79th minute; left shoulder of Italian defender Giorgio Chiellini; missed the incident; Natal
+
+xmap-durban | Football | 3 | 20 | Durban | KwaZulu-Natal, South Africa | Moses Mabhida Stadium | 2010 | Moses Mabhida Stadium | Durban
+C: Vasco da Gama named this coast after Christmas in 1497; its city staged a 2010 World Cup semi-final.
+T: From da Gama to Puyol
+S: Vasco da Gama sailed past this coast at Christmas 1497 and called it Natal, the Portuguese word for Christmas. The name lives on in the province. In 2010 the new Moses Mabhida Stadium hosted seven World Cup matches, including the semi-final in which Spain beat Germany.
+V: Christmas 1497; Portuguese word for Christmas; 2010 FIFA World Cup; semi-final
+
+xmap-bari | Football | 4 | 15 | Bari | Italy | Stadio San Nicola | 1991 | 1991 European Cup final | Stadio San Nicola
+C: Red Star Belgrade won the 1991 European Cup in the city that keeps the relics of Saint Nicholas.
+T: Saint Nicholas's stadium
+S: Red Star Belgrade and Marseille could not be separated after extra time on 29 May 1991, and Red Star won 5-3 on penalties. The stadium, designed by Renzo Piano for the 1990 World Cup, is named after Saint Nicholas, whose story grew into Santa Claus. His relics reached the city in 1087.
+V: 29 May 1991; 5-3; penalties; Renzo Piano; Saint Nicholas Stadium; Marseille
+
+xmap-nuremberg | Football | 3 | 15 | Nuremberg | Germany | Frankenstadion | 2006 | Battle of Nuremberg (2006 FIFA World Cup) | Max-Morlock-Stadion
+C: Sixteen yellow and four red cards were shown in one 2006 World Cup match in this Christmas market city.
+T: Sixteen yellows, four reds
+S: Portugal and the Netherlands met in the round of 16 on 25 June 2006, and it soon turned ugly. Russian referee Valentin Ivanov showed 16 yellow cards and four red ones, a record for a FIFA tournament. Portugal won 1-0. The city's Christmas market is one of the best known in the world.
+V: round of 16; 25 June 2006; Valentin Ivanov; four red cards and 16 yellow cards; new record; 1-0
+
+xmap-santa-claus | Other | 5 | 30 | Santa Claus | Indiana, USA | Birthplace of Jay Cutler | 1983 | Jay Cutler | Santa Claus, Indiana
+C: Chicago Bears quarterback Jay Cutler was born in this small Midwestern town with a very festive name.
+T: Letters to a real address
+S: Jay Cutler was born here in 1983 and played 12 seasons in the NFL. He is the Chicago Bears' leader in passing yards and touchdowns. The town has the only post office in the world with this name, and it receives thousands of letters from children each year. Its streets have Christmas names too.
+V: born in Santa Claus, Indiana, in 1983; 12 seasons; franchise leader in passing yards, passing touchdowns; world's only post office; thousands of letters; street names in Christmas Lake Village

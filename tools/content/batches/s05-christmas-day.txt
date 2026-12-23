@@ -1,0 +1,42 @@
+# Special: Christmas Day classics (seasonal, mixed sports)
+xday-truce-1914 | Football | 3 | 15 | Ploegsteert | Belgium | No man's land, Ypres Salient | 1914 | Christmas truce | Ploegsteert
+C: Soldiers left their trenches near this Western Front village on Christmas Day 1914 and kicked a ball about.
+T: A ball in no man's land
+S: Around Christmas 1914, soldiers on both sides of the Western Front stopped fighting without orders. They met in no man's land, swapped food and souvenirs, and sang carols. Many accounts describe football, mostly kick-abouts with made-up balls such as a bully-beef tin, rather than one organised match between the two armies.
+V: kick-abouts with made-up footballs; bully-beef tin; souvenirs; Ploegsteert
+
+xday-new-york-1984 | Basketball | 1 | 15 | New York | New York, USA | Madison Square Garden | 1984 | NBA Christmas games | Madison Square Garden
+C: Bernard King scored 60 points on Christmas Day 1984 at the arena that staged the NBA's first Christmas game.
+T: Sixty points and a defeat
+S: The NBA has played on 25 December since 1947, when the Knicks beat the Providence Steamrollers 89-75 on this court. In 1984 Bernard King scored 60 points here for the Knicks against the New Jersey Nets. It was the most by any player on Christmas Day, but his team still lost.
+V: 1947; Providence Steamrollers; Madison Square Garden 89-75; 60 points; most ever scored by a player on Christmas Day; 1984
+
+xday-kansas-city-1971 | Other | 3 | 15 | Kansas City | Missouri, USA | Municipal Stadium | 1971 | 1971–72 NFL playoffs | Municipal Stadium (Kansas City, Missouri)
+C: The longest NFL game ever played ran for more than 82 minutes in this city on Christmas Day 1971.
+T: Double overtime for Christmas
+S: The Miami Dolphins beat the Chiefs 27-24 in a playoff that needed 82 minutes and 40 seconds of play. Garo Yepremian settled it with a 37-yard field goal in the second overtime period. It was the first season with NFL games on Christmas Day, and the Chiefs' last game at Municipal Stadium.
+V: 82 minutes, 40 seconds; Garo Yepremian; 37-yard field goal; second overtime; first time that the NFL scheduled games on Christmas Day; last game at Municipal Stadium; 27-24
+
+xday-london-serpentine | Swimming | 2 | 15 | London | UK | The Serpentine, Hyde Park | 1913 | The Serpentine
+C: Swimmers race 100 yards in a cold park lake here every Christmas morning for the Peter Pan Cup.
+T: Barrie's Christmas cup
+S: Members of the Serpentine Swimming Club have raced over 100 yards on Christmas morning since 1864. In 1913 J. M. Barrie, the creator of Peter Pan, gave the race its cup. You cannot simply turn up and dive in: only swimmers who regularly take part in the club's winter Saturday races may enter.
+V: 1864; 100-yard; every Christmas morning; In 1913, the Peter Pan Cup; Barrie; only open to regular participants; Hyde Park, London
+
+xday-honolulu-aloha-bowl | Other | 2 | 20 | Honolulu | Hawaii, USA | Aloha Stadium | 1982 | Aloha Bowl | Aloha Stadium
+C: College football teams spent many a Christmas morning on a Pacific island, playing a bowl game in this city.
+T: Touchdowns before turkey
+S: The Aloha Bowl was a college football game set up in 1982 by Mackay Yanagisawa, a sportsman from Oahu. Apart from the 1983 to 1986 editions, it was traditionally played on Christmas morning. The last one was held in 2000, and a new Christmastime game, the Hawaii Bowl, followed in 2002.
+V: established in 1982 by Mackay Yanagisawa; 1983-1986; traditionally played on Christmas morning in Honolulu; 2000; Hawaii Bowl; 2002
+
+xday-chicago-henderson | Baseball | 3 | 15 | Chicago | Illinois, USA | On the way to the hospital | 1958 | Rickey Henderson | Chicago
+C: Baseball's greatest base stealer was born in this city on Christmas Day 1958, in the back seat of a car.
+T: Born fast
+S: Rickey Henderson arrived on 25 December 1958 in the back of an Oldsmobile, before his parents could reach the hospital. He went on to steal 1,406 bases in the major leagues, nearly 50 percent more than Lou Brock's previous record of 938. He is also first on the all-time list for runs scored.
+V: December 25, 1958; back seat of an Oldsmobile; 1,406; nearly 50% higher; 938 by Lou Brock; first all-time in runs scored
+
+xday-rio-jairzinho | Football | 2 | 15 | Rio de Janeiro | Brazil | Birthplace of Jairzinho | 1944 | Jairzinho | Rio de Janeiro
+C: Jairzinho, who scored in every match of the 1970 World Cup, was born here on Christmas Day 1944.
+T: The Hurricane's birthday
+S: Jair Ventura Filho was born on 25 December 1944. At the 1970 World Cup he scored in every game his country played on the way to the title, which earned him the nickname Furacão da Copa, the World Cup Hurricane. He played on the wing for Botafogo, the club where he followed Garrincha.
+V: born on 25 December 1944 in Rio de Janeiro; scored in every game; Furacão da Copa; Hurricane; Botafogo; Garrincha

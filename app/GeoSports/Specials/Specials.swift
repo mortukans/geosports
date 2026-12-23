@@ -19,23 +19,29 @@ enum SpecialStyle {
 /// Horizontal shelf under the hero card on Today.
 struct SpecialsShelf: View {
     let specials: [SpecialDef]
+    var title: LocalizedStringKey = "specials.title"
+    var sub: LocalizedStringKey = "specials.sub"
+    var symbol: String?
     var progress: (SpecialDef) -> AppState.SpecialProgress
     var open: (SpecialDef) -> Void
-    var seeAll: () -> Void
+    var seeAll: (() -> Void)?
     @State private var appeared = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                Text("specials.title").font(GS.Font.display(30)).textCase(.uppercase)
+                if let symbol { Image(systemName: symbol).font(.system(size: 20, weight: .bold)).foregroundStyle(GS.Palette.turf).accessibilityHidden(true) }
+                Text(title).font(GS.Font.display(30)).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.7)
                 Text("specials.free").font(GS.Font.label).tracking(1.1).textCase(.uppercase).padding(.horizontal, 8).frame(height: 22)
                     .background(GS.Palette.floodlight, in: Capsule())
                 Spacer()
-                Button("specials.seeAll", action: seeAll).font(.system(size: 15, weight: .semibold)).tint(GS.Palette.turf)
-                    .accessibilityIdentifier("specials.seeAll")
+                if let seeAll {
+                    Button("specials.seeAll", action: seeAll).font(.system(size: 15, weight: .semibold)).tint(GS.Palette.turf)
+                        .accessibilityIdentifier("specials.seeAll")
+                }
             }
             .padding(.horizontal, 16)
-            Text("specials.sub").font(.system(size: 13.5)).foregroundStyle(GS.Palette.mute).padding(.horizontal, 16)
+            Text(sub).font(.system(size: 13.5)).foregroundStyle(GS.Palette.mute).padding(.horizontal, 16)
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 12) {
                     ForEach(Array(specials.enumerated()), id: \.element.id) { i, s in
@@ -139,7 +145,7 @@ struct SpecialCard: View {
                 .overlay { if SpecialPins.has(special) { PulsingHostDots() } }
                 .clipShape(RoundedRectangle(cornerRadius: 18))
                 .overlay(alignment: .topLeading) {
-                    if special.isNew && progress.played == 0 {
+                    if special.showsNew(on: DayClock.today) && progress.played == 0 {
                         Text("specials.new").font(GS.Font.label).tracking(1.1).textCase(.uppercase).padding(.horizontal, 8).frame(height: 22)
                             .background(GS.Palette.floodlight, in: Capsule()).foregroundStyle(GS.Palette.ink).padding(10)
                     }
@@ -323,7 +329,7 @@ struct AllSpecialsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 12) {
-                    ForEach(app.content.specials) { s in
+                    ForEach(app.allSpecials) { s in
                         let p = app.progress(s)
                         Button {
                             dismiss()
