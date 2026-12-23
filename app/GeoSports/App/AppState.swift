@@ -20,6 +20,9 @@ final class AppState {
     var showLogin = false
     var openSpecial: SpecialDef?
     var toast: String?
+    /// The pop-up on the front page (Promo.swift).
+    var promo: Promo?
+    @ObservationIgnored var promoChecking = false
     /// Bumped when the app comes back to the front, so "today" is re-read after midnight.
     var clockTick = 0
 

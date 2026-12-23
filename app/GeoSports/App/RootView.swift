@@ -94,6 +94,7 @@ struct MainTabs: View {
             .animation(.easeInOut(duration: 0.15), value: app.tab)
             GSTabBar()
         }
+        .overlay { PromoOverlay() }
         .overlay(alignment: .top) { GS.Palette.chalk.frame(height: 0).background(GS.Palette.chalk.ignoresSafeArea(edges: .top)) }
         .ignoresSafeArea(.keyboard)
     }

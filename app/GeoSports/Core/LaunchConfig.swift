@@ -5,6 +5,7 @@
 //    -seed demo|done|fresh   demo = two weeks of played Matchdays; done = demo + today finished; fresh = empty
 //    -pro YES                Season Ticket on
 //    -tab today|table|archive|me
+//    -promo christmas|update   the pop-up on Today (never shown in UI tests otherwise)
 //    -open paywall|settings|login|special|savearun|reminder|bug|feature|share|scoring|specials
 
 import Foundation

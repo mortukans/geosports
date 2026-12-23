@@ -33,4 +33,27 @@ final class RemindersTests: XCTestCase {
         XCTAssertTrue(body.contains("3"), body)
         XCTAssertTrue(body.contains(String(DayClock.number(for: "2026-12-20"))), body)
     }
+
+    func testChristmasNewsRidesOnTheDailyReminder() {
+        let open = Reminders.plan(run: RunState(), hour: 18, minute: 0, christmasOpen: true, now: at("2026-12-26", 9))
+        XCTAssertEqual(open.count, Reminders.horizon, "still one a day")
+        XCTAssertEqual(open.filter { $0.body.contains("Christmas") }.map(\.id), ["daily-2026-12-27", "daily-2027-01-03"])
+        let done = Reminders.plan(run: RunState(), hour: 18, minute: 0, christmasOpen: false, now: at("2026-12-26", 9))
+        XCTAssertFalse(done.contains { $0.body.contains("Christmas") }, "all three stamps collected")
+    }
+
+    func testUpdateCheck() {
+        XCTAssertTrue(AppUpdate.isNewer("1.0.10", than: "1.0.9"))
+        XCTAssertTrue(AppUpdate.isNewer("1.1", than: "1.0.9"))
+        XCTAssertFalse(AppUpdate.isNewer("1.1.0", than: "1.1"))
+        XCTAssertFalse(AppUpdate.isNewer("1.0.2", than: "1.0.3"), "TestFlight is ahead of the store")
+        let json = Data(#"{"resultCount":1,"results":[{"version":"1.0.4","releaseNotes":"New","minimumOsVersion":"17.0","price":0}]}"#.utf8)
+        XCTAssertEqual(AppUpdate.decode(json)?.version, "1.0.4")
+        XCTAssertNil(AppUpdate.decode(Data(#"{"resultCount":0,"results":[]}"#.utf8)))
+    }
+
+    @MainActor func testChristmasPopUpIsOncePerSeason() {
+        XCTAssertEqual(AppState.christmasSeenKey("2026-12-25"), AppState.christmasSeenKey("2027-01-06"))
+        XCTAssertNotEqual(AppState.christmasSeenKey("2026-12-25"), AppState.christmasSeenKey("2027-12-25"))
+    }
 }

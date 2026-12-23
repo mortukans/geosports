@@ -57,6 +57,13 @@
 "specials.chip" = "Special · Free";
 "specials.seeAll" = "See all ›";
 "specials.sub" = "The biggest moments in sport, as bundles of clues. A new one every month.";
+/* Pop-up on Today */
+"promo.christmas.title" = "Christmas Specials are here";
+"promo.christmas.cta" = "Play now";
+"promo.update.version" = "Version %@";
+"promo.update.title" = "A new version is out";
+"promo.update.body" = "Update GeoSports to get the latest Specials and fixes.";
+"promo.update.cta" = "Update";
 "specials.christmas.title" = "Christmas Specials";
 "specials.christmas.sub" = "Three festive bundles of sporting history. Free for everyone.";
 "specials.new" = "New";
@@ -348,6 +355,8 @@
 "reminder.push.3" = "Matchday %d: five new sport places. Can you beat yesterday?";
 "reminder.push.run" = "Matchday %1$d is live. Your %2$d-day run is on the line.";
 "reminder.push.newRun" = "Matchday %d is live. A fresh run starts today.";
+"reminder.push.christmas" = "Three free Christmas Specials are open in GeoSports, and Matchday %d is live.";
+"reminder.push.christmas.run" = "Matchday %1$d is live and your %2$d-day run is on the line. Three free Christmas Specials are open too.";
 "reminder.denied" = "Notifications are off for GeoSports. Turn them on in the Settings app.";
 "state.offline.title" = "The floodlights are out.";
 "state.offline.body" = "Connect to play today's five. We'll keep trying in the background.";

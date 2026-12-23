@@ -169,6 +169,26 @@ final class ScreensUITests: XCTestCase {
         XCTAssertFalse(after.staticTexts["Christmas Specials"].exists, "the row is gone after 6 January")
     }
 
+    /// The pop-ups on the front page: Christmas opens a Special, the update offer can be put off.
+    func test03c_PopUps() {
+        let app = launch(["-promo", "christmas"])
+        XCTAssertTrue(app.buttons["promo.cta"].waitForExistence(timeout: 20))
+        settle(1.5)
+        Shot.save(app, "02e_popup_christmas")
+        app.buttons["promo.cta"].tap()
+        XCTAssertTrue(app.buttons["special.play"].waitForExistence(timeout: 10), "Play now opens a Christmas Special")
+        app.terminate()
+
+        let update = launch(["-promo", "update"])
+        XCTAssertTrue(update.buttons["promo.later"].waitForExistence(timeout: 20))
+        settle(1.5)
+        Shot.save(update, "02e_popup_update")
+        update.buttons["promo.later"].tap()
+        settle(1.0)
+        XCTAssertFalse(update.buttons["promo.later"].exists)
+        XCTAssertTrue(update.buttons["today.kickoff"].isHittable)
+    }
+
     // MARK: 09–14 — around the game
 
     func test04_Tabs() {
