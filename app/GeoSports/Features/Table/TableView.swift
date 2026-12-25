@@ -4,14 +4,26 @@
 
 import SwiftUI
 
+/// The rows of the last answer, and the table (scope, period and day) they belong to.
+struct LoadedTable {
+    private var key = ""
+    private var rows: [LeaderRow] = []
+    /// Nil while another table's points are all there is: those never show under this heading.
+    func rows(for wanted: String) -> [LeaderRow]? { key == wanted ? rows : nil }
+    /// A late answer for a table the player has already left is dropped.
+    mutating func accept(_ new: [LeaderRow], for asked: String, showing: String) {
+        if asked == showing { key = asked; rows = new }
+    }
+}
+
 struct TableView: View {
     @Environment(AppState.self) private var app
     @State private var scope = 0          // 0 friends, 1 world
     @State private var period = 0         // 0 today, 1 week, 2 season
     @State private var showScoring = false
-    @State private var rows: [LeaderRow]?
-    /// The table (scope and period) that `rows` belongs to.
-    @State private var rowsKey = ""
+    @State private var loadedTable = LoadedTable()
+    private var tableKey: String { "\(scope)-\(period)-\(app.today)" }
+    private var shownRows: [LeaderRow]? { loadedTable.rows(for: tableKey) }
     @State private var loadFailed = false
     @State private var addingFriend = false
     @State private var codeInput = ""
@@ -124,19 +136,17 @@ struct TableView: View {
 
     private func load() async {
         if Self.demo {                                    // store screenshots: a filled table without a server
-            rows = Self.demoRows(you: app.displayName, today: period == 0, yourPoints: app.todayResult?.total ?? 0)
+            loadedTable.accept(Self.demoRows(you: app.displayName, today: period == 0, yourPoints: app.todayResult?.total ?? 0), for: tableKey, showing: tableKey)
             return
         }
-        guard let online = app.online, scope == 0 || app.isPro else { rows = nil; return }
+        guard let online = app.online, scope == 0 || app.isPro else { return }
         loadFailed = false
-        let key = "\(scope)-\(period)"
+        let key = tableKey
         do {
             let r = try await online.leaderboard(scope: scope == 0 ? "friends" : "world", period: periodKey)
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { rows = r }
-            rowsKey = key
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { loadedTable.accept(r, for: key, showing: tableKey) }
         } catch {
-            guard !Task.isCancelled else { return }
-            if rowsKey != key { rows = nil }          // never show another table's points under this heading
+            guard !Task.isCancelled, key == tableKey else { return }
             loadFailed = true
         }
     }
@@ -192,7 +202,7 @@ struct TableView: View {
 
     private var statusLine: some View {
         Group {
-            if loadFailed { Text("table.offline") } else if rows == nil { Text("table.loading") }
+            if loadFailed { Text("table.offline") } else if shownRows == nil { Text("table.loading") }
         }
         .font(.system(size: 14)).foregroundStyle(GS.Palette.mute).frame(maxWidth: .infinity)
     }
@@ -203,7 +213,7 @@ struct TableView: View {
                 Text(verbatim: L("table.yourCode", code)).font(GS.Font.data).foregroundStyle(GS.Palette.ink)
                     .textSelection(.enabled)
             }
-            if rows.map({ $0.count <= 1 }) ?? false {
+            if shownRows.map({ $0.count <= 1 }) ?? false {
                 Text("table.empty.friends").font(.system(size: 15)).foregroundStyle(GS.Palette.mute)
             }
             Button { addingFriend = true } label: {
@@ -219,7 +229,7 @@ struct TableView: View {
     @ViewBuilder private var friends: some View {
         if live {
             VStack(alignment: .leading, spacing: 14) {
-                if let rows { onlineRows(rows) } else { localFriends.opacity(0.6) }
+                if let shownRows { onlineRows(shownRows) } else { localFriends.opacity(0.6) }
                 statusLine
                 friendCard
             }
@@ -284,7 +294,7 @@ struct TableView: View {
             .background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: GS.Radius.card))
         } else if live {
             VStack(spacing: 14) {
-                if let rows { onlineRows(rows) }
+                if let shownRows { onlineRows(shownRows) }
                 statusLine
             }
         } else {

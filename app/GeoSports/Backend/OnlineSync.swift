@@ -49,20 +49,35 @@ final class OnlineSync {
         Task {
             defer { flushing = false; if again { again = false; flush() } }
             do {
-                _ = try await client.ensureSession()
-                try await pushProfile()
-                try await pushGuesses()
-                try await pushFeedback()
+                let uid = try await client.ensureSession().userID
+                claimBookkeeping(for: uid)
+                try await pushProfile(uid)
+                try await pushGuesses(uid)
+                try await pushFeedback(uid)
                 lastError = nil
+            } catch SupabaseError.accountChanged {
+                again = true                                 // start over with the account of now
             } catch {
                 lastError = (error as? LocalizedError)?.errorDescription ?? "\(error)"
             }
         }
     }
 
+    /// What was sent, and the friend code, belong to one account. When the server gave this phone another one
+    /// (the old one was deleted on another phone), everything is sent again.
+    private func claimBookkeeping(for uid: String) {
+        guard store.db.online.userID != uid else { return }
+        let known = store.db.online.userID != nil            // nil: saved by 1.0.2 or older, or nothing sent yet
+        store.mutate { if known { $0.online = OnlineState() }; $0.online.userID = uid }
+        friendCode = store.db.online.friendCode
+    }
+
+    /// After every answer: it may only be written down if the player is still on the account that asked.
+    private func stillOn(_ uid: String) throws { if client.userID != uid { throw SupabaseError.accountChanged } }
+
     private func guessKey(_ g: GuessRecord) -> String { "\(g.context)|\(g.placeID)" }
 
-    private func pushGuesses() async throws {
+    private func pushGuesses(_ uid: String) async throws {
         let done = Set(store.db.online.syncedGuesses)
         for g in store.db.guesses where !done.contains(guessKey(g)) {
             do {
@@ -71,6 +86,7 @@ final class OnlineSync {
             } catch let e as SupabaseError where e.isFinal {
                 // e.g. a place this server doesn't know (older content): skip it rather than block the outbox
             }
+            try stillOn(uid)
             store.mutate { $0.online.syncedGuesses.append(self.guessKey(g)) }
         }
     }
@@ -80,7 +96,7 @@ final class OnlineSync {
         return [p.username, p.givenName ?? "", p.sports.joined(separator: ",")].joined(separator: "|")
     }
 
-    private func pushProfile() async throws {
+    private func pushProfile(_ uid: String) async throws {
         let sig = profileSignature
         guard sig != store.db.online.pushedProfile || friendCode == nil else { return }
         let p = store.db.profile
@@ -90,16 +106,17 @@ final class OnlineSync {
         do {
             struct Out: Decodable { let friendCode: String? }
             let out = try await client.rpc("update_profile", params, as: Out.self)
+            try stillOn(uid)
             friendCode = out.friendCode
             store.mutate { $0.online.pushedProfile = sig; $0.online.friendCode = out.friendCode }
         } catch SupabaseError.server(let code, let message) where code == 409 || message.contains("taken") {
+            try stillOn(uid)
             store.mutate { $0.profile.username = "" }
             notice?(L("online.usernameTaken"))
         }
     }
 
-    private func pushFeedback() async throws {
-        guard let uid = client.userID else { return }
+    private func pushFeedback(_ uid: String) async throws {
         let folder = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
             .appendingPathComponent("feedback", isDirectory: true)
         for (i, f) in store.db.feedback.enumerated() where !f.sent {
@@ -108,6 +125,7 @@ final class OnlineSync {
                 guard let url = folder?.appendingPathComponent(name), let data = try? Data(contentsOf: url) else { continue }
                 let path = "\(uid)/\(name)"
                 try await client.upload(bucket: "feedback", path: path, data: data, contentType: "image/jpeg")
+                try stillOn(uid)
                 paths.append(path)
             }
             var row: [String: Any] = ["ticket": f.ticket, "user_id": uid, "kind": f.kind, "body": f.body, "screen": f.screen, "via": f.via,
@@ -117,6 +135,7 @@ final class OnlineSync {
             if let imp = f.importance { row["importance"] = imp }
             if let d = f.device { row["device"] = d }
             try await client.insert("feedback", row)
+            try stillOn(uid)                                 // deleted account: the list is empty now
             store.mutate { $0.feedback[i].sent = true }
         }
     }
@@ -126,6 +145,10 @@ final class OnlineSync {
     /// Sign in with Apple → Supabase. Moves the guest's results to the account and pulls the account's history.
     func signInWithApple(_ credential: ASAuthorizationAppleIDCredential, rawNonce: String) async throws {
         guard let tokenData = credential.identityToken, let token = String(data: tokenData, encoding: .utf8) else { throw SupabaseError.decoding }
+        try await signIn(idToken: token, authorizationCode: credential.authorizationCode.flatMap { String(data: $0, encoding: .utf8) }, rawNonce: rawNonce)
+    }
+
+    func signIn(idToken token: String, authorizationCode: String?, rawNonce: String) async throws {
         var mergeCode: String?
         if client.session?.isAnonymous == true {
             mergeCode = try? await client.rpc("create_merge_code", as: String.self)
@@ -133,19 +156,22 @@ final class OnlineSync {
         _ = try await client.signInWithApple(idToken: token, rawNonce: rawNonce)
         if let mergeCode { _ = try? await client.rpc("merge_guest", ["p_code": mergeCode]) }
         // keep Apple's refresh token on the server so deleting the account can revoke it (Guideline 5.1.1(v))
-        if let codeData = credential.authorizationCode, let code = String(data: codeData, encoding: .utf8) {
+        if let code = authorizationCode {
             _ = try? await client.invoke("account", ["action": "apple-code", "code": code])
         }
-        store.mutate { $0.online.pushedProfile = nil }      // send the name and sports to the account
+        // a new account: send name and sports, and every flag the merge did not bring over (pullState marks those it did)
+        store.mutate { $0.online = OnlineState(); $0.online.userID = self.client.userID }
         try? await pullState()
         flush()
     }
 
     func signOut() async {
-        await client.signOut()
+        let old = client.session
+        client.forgetSession()
         store.mutate { $0.online = OnlineState() }
         friendCode = nil
         flush()                                          // a fresh guest session
+        if let old { await client.logOut(old) }
     }
 
     /// Deletes the account on the server. Throws when offline: the local data is kept until this succeeds.
@@ -158,7 +184,9 @@ final class OnlineSync {
 
     /// Rebuilds missing local history from the server (a new phone, or an account that played elsewhere).
     func pullState() async throws {
+        let uid = client.userID
         let data = try await client.rpc("my_state")
+        guard client.userID == uid else { throw SupabaseError.accountChanged }
         guard let o = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { return }
         let iso = ISO8601DateFormatter(); iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let isoPlain = ISO8601DateFormatter()
@@ -224,4 +252,5 @@ struct OnlineState: Codable, Equatable {
     var syncedGuesses: [String] = []      // "context|placeID" already accepted by submit_guess
     var pushedProfile: String?            // signature of the last profile sent
     var friendCode: String?
+    var userID: String?                   // the account all this belongs to
 }

@@ -29,12 +29,15 @@ struct SupabaseSession: Codable, Equatable {
 
 enum SupabaseError: Error, LocalizedError {
     case notConfigured, offline, server(Int, String), decoding
+    /// The player signed in, out or deleted the account while this call was on its way.
+    case accountChanged
     var errorDescription: String? {
         switch self {
         case .notConfigured: "Online play is not set up in this build."
         case .offline: "No connection."
         case .server(_, let m): m
         case .decoding: "Unexpected answer from the server."
+        case .accountChanged: "The account changed."
         }
     }
     /// The server said no (bad input, taken name…) rather than the network failing: don't retry.
@@ -78,12 +81,14 @@ final class SupabaseClient {
             try await self.authRequest("token?grant_type=refresh_token", body: ["refresh_token": token])
         }
         refreshing = task
-        defer { refreshing = nil }
+        defer { if refreshing == task { refreshing = nil } }
         do {
             let s = try await task.value
+            guard session?.refreshToken == token else { throw SupabaseError.accountChanged }     // signed out meanwhile: stay signed out
             session = s
             return s
         } catch let e as SupabaseError where e.isFinal {
+            guard session?.refreshToken == token else { throw SupabaseError.accountChanged }
             session = nil                                   // refresh token revoked: start again as a guest
             return try await signUpGuest()
         }
@@ -105,20 +110,19 @@ final class SupabaseClient {
     /// Sign in with Apple's identity token. `rawNonce` is the nonce whose SHA-256 went into the Apple request.
     func signInWithApple(idToken: String, rawNonce: String) async throws -> SupabaseSession {
         let s = try await authRequest("token?grant_type=id_token", body: ["provider": "apple", "id_token": idToken, "nonce": rawNonce])
+        forgetSession()
         session = s
         return s
     }
 
-    func signOut() async {
-        if let s = session {
-            var r = request("auth/v1/logout", method: "POST")
-            r.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
-            _ = try? await http.data(for: r)
-        }
-        session = nil
+    /// Tells the server that a session is over. The phone has already forgotten it, so a slow answer can't end a newer one.
+    func logOut(_ s: SupabaseSession) async {
+        var r = request("auth/v1/logout", method: "POST")
+        r.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        _ = try? await http.data(for: r)
     }
 
-    func forgetSession() { session = nil }
+    func forgetSession() { session = nil; refreshing = nil }
 
     private func authRequest(_ path: String, body: [String: Any]) async throws -> SupabaseSession {
         var r = request("auth/v1/\(path)", method: "POST")
