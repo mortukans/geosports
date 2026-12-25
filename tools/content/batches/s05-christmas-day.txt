@@ -6,9 +6,9 @@ S: Around Christmas 1914, soldiers on both sides of the Western Front stopped fi
 V: kick-abouts with made-up footballs; bully-beef tin; souvenirs; Ploegsteert
 
 xday-new-york-1984 | Basketball | 1 | 15 | New York | New York, USA | Madison Square Garden | 1984 | NBA Christmas games | Madison Square Garden
-C: Bernard King scored 60 points on Christmas Day 1984 at the arena that staged the NBA's first Christmas game.
+C: Bernard King scored 60 points on Christmas Day 1984 in the city that staged the NBA's first Christmas game.
 T: Sixty points and a defeat
-S: The NBA has played on 25 December since 1947, when the Knicks beat the Providence Steamrollers 89-75 on this court. In 1984 Bernard King scored 60 points here for the Knicks against the New Jersey Nets. It was the most by any player on Christmas Day, but his team still lost.
+S: The NBA has played on 25 December since 1947, when the Knicks beat the Providence Steamrollers 89-75 at the old Madison Square Garden. In 1984 Bernard King scored 60 points at today's Garden for the Knicks against the New Jersey Nets. It was the most by any player on Christmas Day, but his team still lost.
 V: 1947; Providence Steamrollers; Madison Square Garden 89-75; 60 points; most ever scored by a player on Christmas Day; 1984
 
 xday-kansas-city-1971 | Other | 3 | 15 | Kansas City | Missouri, USA | Municipal Stadium | 1971 | 1971–72 NFL playoffs | Municipal Stadium (Kansas City, Missouri)
@@ -17,11 +17,11 @@ T: Double overtime for Christmas
 S: The Miami Dolphins beat the Chiefs 27-24 in a playoff that needed 82 minutes and 40 seconds of play. Garo Yepremian settled it with a 37-yard field goal in the second overtime period. It was the first season with NFL games on Christmas Day, and the Chiefs' last game at Municipal Stadium.
 V: 82 minutes, 40 seconds; Garo Yepremian; 37-yard field goal; second overtime; first time that the NFL scheduled games on Christmas Day; last game at Municipal Stadium; 27-24
 
-xday-london-serpentine | Swimming | 2 | 15 | London | UK | The Serpentine, Hyde Park | 1913 | The Serpentine
+xday-london-serpentine | Swimming | 2 | 15 | London | UK | The Serpentine, Hyde Park | 1864 | The Serpentine
 C: Swimmers race 100 yards in a cold park lake here every Christmas morning for the Peter Pan Cup.
 T: Barrie's Christmas cup
-S: Members of the Serpentine Swimming Club have raced over 100 yards on Christmas morning since 1864. In 1913 J. M. Barrie, the creator of Peter Pan, gave the race its cup. You cannot simply turn up and dive in: only swimmers who regularly take part in the club's winter Saturday races may enter.
-V: 1864; 100-yard; every Christmas morning; In 1913, the Peter Pan Cup; Barrie; only open to regular participants; Hyde Park, London
+S: Members of the Serpentine Swimming Club have raced over 100 yards on Christmas morning since 1864. J. M. Barrie, the creator of Peter Pan, gave the race its cup in the early 1900s. You cannot simply turn up and dive in: only swimmers who regularly take part in the club's winter Saturday races may enter.
+V: 1864; 100-yard; every Christmas morning; Barrie; only open to regular participants; Hyde Park, London
 
 xday-honolulu-aloha-bowl | Other | 2 | 20 | Honolulu | Hawaii, USA | Aloha Stadium | 1982 | Aloha Bowl | Aloha Stadium
 C: College football teams spent many a Christmas morning on a Pacific island, playing a bowl game in this city.

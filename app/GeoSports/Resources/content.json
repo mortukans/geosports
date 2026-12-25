@@ -8691,7 +8691,7 @@
     {
       "id": "xday-new-york-1984",
       "sport": "Basketball",
-      "clue": "Bernard King scored 60 points on Christmas Day 1984 at the arena that staged the NBA's first Christmas game.",
+      "clue": "Bernard King scored 60 points on Christmas Day 1984 in the city that staged the NBA's first Christmas game.",
       "answer": "New York",
       "place": "New York, USA",
       "venue": "Madison Square Garden",
@@ -8700,7 +8700,7 @@
       "lon": -73.9936,
       "radiusKm": 15,
       "storyTitle": "Sixty points and a defeat",
-      "story": "The NBA has played on 25 December since 1947, when the Knicks beat the Providence Steamrollers 89-75 on this court. In 1984 Bernard King scored 60 points here for the Knicks against the New Jersey Nets. It was the most by any player on Christmas Day, but his team still lost.",
+      "story": "The NBA has played on 25 December since 1947, when the Knicks beat the Providence Steamrollers 89-75 at the old Madison Square Garden. In 1984 Bernard King scored 60 points at today's Garden for the Knicks against the New Jersey Nets. It was the most by any player on Christmas Day, but his team still lost.",
       "sourceName": "Wikipedia",
       "sourceURL": "https://en.wikipedia.org/wiki/NBA_Christmas_games",
       "difficulty": 1
@@ -8729,12 +8729,12 @@
       "answer": "London",
       "place": "UK",
       "venue": "The Serpentine, Hyde Park",
-      "year": "1913",
+      "year": "1864",
       "lat": 51.5053,
       "lon": -0.1694,
       "radiusKm": 15,
       "storyTitle": "Barrie's Christmas cup",
-      "story": "Members of the Serpentine Swimming Club have raced over 100 yards on Christmas morning since 1864. In 1913 J. M. Barrie, the creator of Peter Pan, gave the race its cup. You cannot simply turn up and dive in: only swimmers who regularly take part in the club's winter Saturday races may enter.",
+      "story": "Members of the Serpentine Swimming Club have raced over 100 yards on Christmas morning since 1864. J. M. Barrie, the creator of Peter Pan, gave the race its cup in the early 1900s. You cannot simply turn up and dive in: only swimmers who regularly take part in the club's winter Saturday races may enter.",
       "sourceName": "Wikipedia",
       "sourceURL": "https://en.wikipedia.org/wiki/The_Serpentine",
       "difficulty": 2
@@ -9006,7 +9006,7 @@
       "lon": 11.1258,
       "radiusKm": 15,
       "storyTitle": "Sixteen yellows, four reds",
-      "story": "Portugal and the Netherlands met in the round of 16 on 25 June 2006, and it soon turned ugly. Russian referee Valentin Ivanov showed 16 yellow cards and four red ones, a record for a FIFA tournament. Portugal won 1-0. The city's Christmas market is one of the best known in the world.",
+      "story": "Portugal and the Netherlands met in the round of 16 on 25 June 2006, and it soon turned ugly. Russian referee Valentin Ivanov showed 16 yellow cards and four red ones. No World Cup match has seen more players sent off. Portugal won 1-0. The city's Christmas market is one of the best known in the world.",
       "sourceName": "Wikipedia",
       "sourceURL": "https://en.wikipedia.org/wiki/Battle_of_Nuremberg_(2006_FIFA_World_Cup)",
       "difficulty": 3

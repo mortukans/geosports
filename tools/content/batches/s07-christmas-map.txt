@@ -32,7 +32,7 @@ V: 29 May 1991; 5-3; penalties; Renzo Piano; Saint Nicholas Stadium; Marseille
 xmap-nuremberg | Football | 3 | 15 | Nuremberg | Germany | Frankenstadion | 2006 | Battle of Nuremberg (2006 FIFA World Cup) | Max-Morlock-Stadion
 C: Sixteen yellow and four red cards were shown in one 2006 World Cup match in this Christmas market city.
 T: Sixteen yellows, four reds
-S: Portugal and the Netherlands met in the round of 16 on 25 June 2006, and it soon turned ugly. Russian referee Valentin Ivanov showed 16 yellow cards and four red ones, a record for a FIFA tournament. Portugal won 1-0. The city's Christmas market is one of the best known in the world.
+S: Portugal and the Netherlands met in the round of 16 on 25 June 2006, and it soon turned ugly. Russian referee Valentin Ivanov showed 16 yellow cards and four red ones. No World Cup match has seen more players sent off. Portugal won 1-0. The city's Christmas market is one of the best known in the world.
 V: round of 16; 25 June 2006; Valentin Ivanov; four red cards and 16 yellow cards; new record; 1-0
 
 xmap-santa-claus | Other | 5 | 30 | Santa Claus | Indiana, USA | Birthplace of Jay Cutler | 1983 | Jay Cutler | Santa Claus, Indiana
