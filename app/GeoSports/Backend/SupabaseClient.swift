@@ -46,15 +46,14 @@ final class SupabaseClient {
     let config: SupabaseConfig
     private(set) var session: SupabaseSession? { didSet { Keychain.save(session) } }
     private var refreshing: Task<SupabaseSession, Error>?
-    private let http: URLSession = {
-        let c = URLSessionConfiguration.default
+    private var signingUp: Task<SupabaseSession, Error>?
+    private let http: URLSession
+
+    init(config: SupabaseConfig, http c: URLSessionConfiguration = .default) {
+        self.config = config
         c.timeoutIntervalForRequest = 15
         c.waitsForConnectivity = false
-        return URLSession(configuration: c)
-    }()
-
-    init(config: SupabaseConfig) {
-        self.config = config
+        http = URLSession(configuration: c)
         session = Keychain.load()
     }
 
@@ -69,14 +68,12 @@ final class SupabaseClient {
             if s.expiresAt > Date().addingTimeInterval(60) { return s }
             return try await refresh()
         }
-        let s = try await authRequest("signup", body: ["data": [String: String]()])
-        session = s
-        return s
+        return try await signUpGuest()
     }
 
     private func refresh() async throws -> SupabaseSession {
         if let refreshing { return try await refreshing.value }
-        guard let token = session?.refreshToken else { return try await ensureSessionFresh() }
+        guard let token = session?.refreshToken else { return try await signUpGuest() }
         let task = Task { () throws -> SupabaseSession in
             try await self.authRequest("token?grant_type=refresh_token", body: ["refresh_token": token])
         }
@@ -88,12 +85,19 @@ final class SupabaseClient {
             return s
         } catch let e as SupabaseError where e.isFinal {
             session = nil                                   // refresh token revoked: start again as a guest
-            return try await ensureSessionFresh()
+            return try await signUpGuest()
         }
     }
 
-    private func ensureSessionFresh() async throws -> SupabaseSession {
-        let s = try await authRequest("signup", body: ["data": [String: String]()])
+    /// One guest per install: calls that arrive while the first sign-up is on its way share it, otherwise the
+    /// player's flags and friend code would end up on two different guests.
+    private func signUpGuest() async throws -> SupabaseSession {
+        if let signingUp { return try await signingUp.value }
+        let task = Task { try await self.authRequest("signup", body: ["data": [String: String]()]) }
+        signingUp = task
+        defer { signingUp = nil }
+        let s = try await task.value
+        if let current = session { return current }          // signed in with Apple in the meantime
         session = s
         return s
     }
