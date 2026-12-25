@@ -22,21 +22,23 @@ enum Reminders {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// Pure: what should be pending right now. `run.lastDay == today` means today's Matchday is already done.
+    /// Pure: what should be pending right now. Days up to `run.lastDay` are already done.
     static func plan(run: RunState, hour: Int, minute: Int, christmasOpen: Bool = false, now: Date = DayClock.now) -> [Planned] {
         let today = DayClock.key(for: now)
         var out: [Planned] = []
         for offset in 0..<horizon {
             let day = DayClock.add(today, days: offset)
+            if let last = run.lastDay, day <= last { continue }      // done; after a flight west that can be tomorrow too
             if offset == 0 {
-                if run.lastDay == today { continue }
                 let c = DayClock.calendar.dateComponents([.hour, .minute], from: now)
                 if (c.hour ?? 0, c.minute ?? 0) >= (hour, minute) { continue }   // time already passed today
             }
             let p = day.split(separator: "-").compactMap { Int($0) }
             guard p.count == 3 else { continue }
-            // the year is Gregorian; without a calendar the phone reads it in its own (2026 is long past in Thailand's)
-            let fire = DateComponents(calendar: Calendar(identifier: .gregorian), year: p[0], month: p[1], day: p[2], hour: hour, minute: minute)
+            // Written in the phone's own calendar (2026 is long past in Thailand's), and without a calendar object:
+            // that would carry today's time zone along, and after a flight 9:00 would ring in the middle of the night.
+            guard let date = DayClock.calendar.date(from: DateComponents(year: p[0], month: p[1], day: p[2], hour: hour, minute: minute)) else { continue }
+            let fire = Calendar.current.dateComponents([.era, .year, .month, .day, .hour, .minute], from: date)
             out.append(Planned(id: prefix + day, fire: fire, body: body(run: run, day: day, christmasOpen: christmasOpen)))
         }
         return out
@@ -87,7 +89,7 @@ enum Reminders {
 extension AppState {
     /// Re-plan the daily reminders from the saved settings and run.
     func syncReminders() {
-        guard !LaunchConfig.isUITest, !LaunchConfig.isUnitTest else { return }
+        guard !LaunchConfig.isUITest || LaunchConfig.value("-remindAt") != nil, !LaunchConfig.isUnitTest else { return }
         let db = store.db
         // not `christmasOpen`: late November already plans the first days of December
         let unfinished = content.specials.contains { $0.season == "christmas" && db.stamps[$0.id] == nil }

@@ -83,6 +83,7 @@ final class AppState {
             default: seed = Database()
             }
             if LaunchConfig.value("-pro") == "YES" { seed?.isProOverride = true }
+            if let t = LaunchConfig.value("-remindAt")?.split(separator: ":").compactMap({ Int($0) }), t.count == 2 { seed?.reminderHour = t[0]; seed?.reminderMinute = t[1] }
             if let o = LaunchConfig.value("-gsOnboarded") { UserDefaults.standard.set(o == "YES", forKey: "onboarded") }
             // a style chosen in one screenshot test must not leak into the next launch (-mapStyle in the
             // arguments still wins, from the argument domain)

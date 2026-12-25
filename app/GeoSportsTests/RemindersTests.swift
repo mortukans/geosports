@@ -33,12 +33,38 @@ final class RemindersTests: XCTestCase {
         let tomorrow = DayClock.add(DayClock.key(for: Date()), days: 1)
         let plan = Reminders.plan(run: RunState(), hour: 9, minute: 0, now: Date())
         let p = try XCTUnwrap(plan.first { $0.id == "daily-" + tomorrow })
-        var bare = p.fire; bare.calendar = nil
+        let d = tomorrow.split(separator: "-").compactMap { Int($0) }
+        let bare = DateComponents(year: d[0], month: d[1], day: d[2], hour: 9, minute: 0)          // what 1.0.2 sends
         print("REMINDER-CALENDAR", Calendar.current.identifier, "fixed:", String(describing: UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false).nextTriggerDate()),
-              "before the fix:", String(describing: UNCalendarNotificationTrigger(dateMatching: bare, repeats: false).nextTriggerDate()))
+              "1.0.2:", String(describing: UNCalendarNotificationTrigger(dateMatching: bare, repeats: false).nextTriggerDate()))
         let next = try XCTUnwrap(UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false).nextTriggerDate())
         XCTAssertEqual(DayClock.key(for: next), tomorrow)
         XCTAssertEqual(DayClock.calendar.component(.hour, from: next), 9)
+    }
+
+    /// The phone keeps a stored copy of the reminder; read in another time zone it must still mean 9 in the morning there.
+    func testTheHourFollowsThePhoneToAnotherTimeZone() throws {
+        let home = TimeZone.current
+        defer { NSTimeZone.default = home }
+        let away = try XCTUnwrap(TimeZone(secondsFromGMT: home.secondsFromGMT() > 0 ? -9 * 3600 : 9 * 3600))
+        let p = try XCTUnwrap(Reminders.plan(run: RunState(), hour: 9, minute: 0, now: Date()).last)
+        let stored = try NSKeyedArchiver.archivedData(withRootObject: UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false), requiringSecureCoding: true)
+        NSTimeZone.default = away
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = away
+        func hour(_ d: Data) throws -> Int? {
+            let t = try NSKeyedUnarchiver.unarchivedObject(ofClass: UNCalendarNotificationTrigger.self, from: d)
+            print("REMINDER-CALENDAR tz", Calendar.current.identifier, "zone kept:", String(describing: t?.dateComponents.calendar?.timeZone), "next:", String(describing: t?.nextTriggerDate()))
+            return t?.nextTriggerDate().map { cal.component(.hour, from: $0) }
+        }
+        XCTAssertEqual(try hour(stored), 9)
+    }
+
+    /// Finished the 26th in Tokyo, landed in Los Angeles on the 25th: both days are played, nothing to remind of.
+    func testNoReminderForDaysFinishedBeforeFlyingWest() {
+        var run = RunState(); run.finish(day: "2026-12-25"); run.finish(day: "2026-12-26")
+        let plan = Reminders.plan(run: run, hour: 18, minute: 0, now: at("2026-12-25", 9))
+        XCTAssertEqual(plan.first?.id, "daily-2026-12-27")
+        XCTAssertEqual(plan.count, Reminders.horizon - 2)
     }
 
     func testRunAtStakeNamesTheRun() {

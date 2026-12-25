@@ -6,6 +6,7 @@
 //    -pro YES                Season Ticket on
 //    -tab today|table|archive|me
 //    -promo christmas|update   the pop-up on Today (never shown in UI tests otherwise)
+//    -remindAt 18:05          UI tests only: really schedule the daily reminder, at this time
 //    -open paywall|settings|login|special|savearun|reminder|bug|feature|share|scoring|specials
 
 import Foundation
