@@ -5,7 +5,7 @@ const APP_ID = '6845632962';
 const [versionString, buildNo] = process.argv.slice(2);
 if (!versionString || !buildNo) throw new Error('usage: submit-update.mjs <version> <buildNumber>');
 const WHATS_NEW = {   // edit per release; locales without an entry use en-US
-  'en-US': "A smarter daily reminder: it only shows up on days you haven't played yet, and tells you when your run is on the line. Turn it on in Settings and pick your time. Plus small fixes.",
+  'en-US': "Christmas Specials are here: three free bundles of festive sporting history, open until 6 January. Find the longest NFL game, the first football derby and Santa's own football club. Plus fixes: Today moves on to the new Matchday at midnight, and daily reminders work with every phone calendar.",
 };
 
 const vers = await asc('GET', `/apps/${APP_ID}/appStoreVersions?filter[platform]=IOS&limit=10`);
