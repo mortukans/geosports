@@ -5,7 +5,7 @@ T: The right to movement
 S: The first edition of this marathon was held on 21 April 2013. Two Danish entrepreneurs, Lærke Hein and Signe Fischer, had the idea after a race in Gaza was cancelled because women were not allowed to run. The event draws attention to restrictions on freedom of movement and returned in 2026 after two years away.
 V: 21 April 2013; Lærke Hein and Signe Fischer; Danish; would not permit women to run; freedom of movement; returned in 2026
 
-xmap-rovaniemi | Football | 2 | 20 | Rovaniemi | Finland | Keskuskenttä | 1992 | FC Santa Claus | Rovaniemi
+xmap-rovaniemi | Football | 2 | 20 | Rovaniemi | Finland | Saarenkylän Stadion | 1992 | FC Santa Claus | Rovaniemi
 C: A football club called FC Santa Claus plays in this city beside the Arctic Circle.
 T: Santa's own team
 S: FC Santa Claus was formed in 1992, when two local clubs, Reipas and Lappi, merged. The team has spent 14 seasons in the third tier and nearly reached the second in 2010, when it lost a promotion playoff. The city centre lies about six kilometres south of the Arctic Circle.
