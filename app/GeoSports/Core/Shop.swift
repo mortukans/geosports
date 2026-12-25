@@ -29,7 +29,10 @@ final class Shop {
     func start() {
         guard updates == nil else { return }
         updates = Task { [weak self] in
-            for await _ in Transaction.updates { await self?.refresh() }
+            for await update in Transaction.updates {        // renewals, refunds, Ask to Buy approvals
+                if case .verified(let t) = update { await t.finish() }
+                await self?.refresh()
+            }
         }
         Task { await load(); await refresh() }
     }
@@ -57,7 +60,10 @@ final class Shop {
         entitlementsChecked = true
     }
 
-    func purchase(_ product: Product) async -> Bool {
+    enum PurchaseOutcome { case bought, notFinished, failed }
+
+    /// `notFinished`: cancelled by the player or waiting for approval (Ask to Buy) — nothing to report as an error.
+    func purchase(_ product: Product) async -> PurchaseOutcome {
         purchasing = true
         defer { purchasing = false }
         do {
@@ -65,11 +71,13 @@ final class Shop {
             if case .success(let verification) = result, case .verified(let t) = verification {
                 await t.finish()
                 await refresh()
-                return isPro
+                return isPro ? .bought : .notFinished
             }
-            return false
+            return .notFinished
+        } catch StoreKitError.userCancelled {
+            return .notFinished
         } catch {
-            return false
+            return .failed
         }
     }
 

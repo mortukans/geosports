@@ -243,7 +243,7 @@
 "paywall.terms.trial" = "Free for 7 days, then %@ a year. Renews automatically. Cancel any time in Settings.";
 "paywall.terms.yearly" = "%@ a year. Renews automatically. Cancel any time in Settings.";
 "paywall.terms" = "%@ a month. Renews automatically. Cancel any time in Settings.";
-"paywall.notOnSale" = "The Season Ticket isn't on sale yet in this build.";
+"paywall.notOnSale" = "The App Store can't be reached right now. Check your connection and open this page again.";
 "paywall.loading" = "Loading prices from the App Store.";
 "paywall.failed" = "The purchase didn't go through. You were not charged.";
 "paywall.restore" = "Restore";

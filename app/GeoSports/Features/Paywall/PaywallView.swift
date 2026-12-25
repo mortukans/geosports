@@ -69,6 +69,7 @@ struct PaywallView: View {
             .padding(.trailing, 16).padding(.top, 8)
         }
         .onAppear { app.feedback.currentScreen = "pro" }
+        .task { if shop.loaded && !shop.onSale { await shop.load() } }        // the app was opened offline: ask for the prices again
         .sensoryFeedback(.selection, trigger: yearly) { _, _ in Haptics.enabled }
     }
 
@@ -127,7 +128,11 @@ struct PaywallView: View {
     private func buy() async {
         guard let p = product else { return }
         failed = false
-        if await shop.purchase(p) { dismiss() } else if !shop.isPro { failed = false }
+        switch await shop.purchase(p) {
+        case .bought: dismiss()
+        case .notFinished: break
+        case .failed: failed = true
+        }
     }
 }
 
