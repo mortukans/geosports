@@ -25,6 +25,7 @@ final class AppState {
     @ObservationIgnored var promoChecking = false
     /// Bumped when the app comes back to the front, so "today" is re-read after midnight.
     var clockTick = 0
+    @ObservationIgnored private var clockWatch: NSObjectProtocol?
 
     init(content: GameContent, store: LocalStore, shop: Shop) {
         self.content = content; self.store = store; self.shop = shop
@@ -35,6 +36,17 @@ final class AppState {
         api.onGuess = { [weak self] in self?.online?.flush() }
         feedback.submit = { [weak self] submission in self?.saveFeedback(submission) ?? "GS-0000" }
         feedback.notice = { [weak self] text in self?.showToast(text) }
+    }
+
+    /// Midnight or a new time zone while the app is open: Today moves on to the new Matchday by itself.
+    func watchClock() {
+        guard clockWatch == nil else { return }
+        clockWatch = NotificationCenter.default.addObserver(forName: UIApplication.significantTimeChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.clockTick += 1
+                self?.syncReminders()
+            }
+        }
     }
 
     /// Feedback goes to the in-app database for now (an outbox); it is sent on when the online backend arrives.
@@ -79,6 +91,7 @@ final class AppState {
         let app = AppState(content: content, store: LocalStore(persistent: !testing, seed: seed), shop: Shop())
         if let t = LaunchConfig.value("-tab"), let tab = Tab(rawValue: t) { app.tab = tab }
         if !LaunchConfig.isUnitTest { app.shop.start() }
+        app.watchClock()
         app.online?.flush()
         return app
     }

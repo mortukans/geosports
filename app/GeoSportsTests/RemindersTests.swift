@@ -1,4 +1,6 @@
 import XCTest
+import UIKit
+import UserNotifications
 @testable import GeoSports
 
 final class RemindersTests: XCTestCase {
@@ -24,6 +26,19 @@ final class RemindersTests: XCTestCase {
     func testTodaySkippedWhenTimePassed() {
         let plan = Reminders.plan(run: RunState(), hour: 9, minute: 0, now: at("2026-12-20", 9, 30))
         XCTAssertEqual(plan.first?.id, "daily-2026-12-21")
+    }
+
+    /// The dated triggers must be read as Gregorian on every phone (the Mac test script also runs this with Thai settings).
+    func testRemindersFireOnPhonesWithAnotherCalendar() throws {
+        let tomorrow = DayClock.add(DayClock.key(for: Date()), days: 1)
+        let plan = Reminders.plan(run: RunState(), hour: 9, minute: 0, now: Date())
+        let p = try XCTUnwrap(plan.first { $0.id == "daily-" + tomorrow })
+        var bare = p.fire; bare.calendar = nil
+        print("REMINDER-CALENDAR", Calendar.current.identifier, "fixed:", String(describing: UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false).nextTriggerDate()),
+              "before the fix:", String(describing: UNCalendarNotificationTrigger(dateMatching: bare, repeats: false).nextTriggerDate()))
+        let next = try XCTUnwrap(UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false).nextTriggerDate())
+        XCTAssertEqual(DayClock.key(for: next), tomorrow)
+        XCTAssertEqual(DayClock.calendar.component(.hour, from: next), 9)
     }
 
     func testRunAtStakeNamesTheRun() {
@@ -55,5 +70,84 @@ final class RemindersTests: XCTestCase {
     @MainActor func testChristmasPopUpIsOncePerSeason() {
         XCTAssertEqual(AppState.christmasSeenKey("2026-12-25"), AppState.christmasSeenKey("2027-01-06"))
         XCTAssertNotEqual(AppState.christmasSeenKey("2026-12-25"), AppState.christmasSeenKey("2027-12-25"))
+    }
+}
+
+@MainActor
+final class ClockAndSessionTests: XCTestCase {
+    override func tearDown() async throws { DayClock.nowOverride = nil; DayClock.calendar.timeZone = .autoupdatingCurrent }
+
+    private func makeApp() -> AppState {
+        AppState(content: GameContent.load(), store: LocalStore(persistent: false), shop: Shop())
+    }
+
+    func testTodayMovesOnAtMidnightWhileTheAppIsOpen() {
+        DayClock.nowOverride = DayClock.date(for: "2026-12-31")
+        let app = makeApp()
+        app.watchClock()
+        let tick = app.clockTick
+        XCTAssertEqual(app.todayNumber, 22)
+        DayClock.nowOverride = DayClock.date(for: "2027-01-01")
+        NotificationCenter.default.post(name: UIApplication.significantTimeChangeNotification, object: nil)
+        XCTAssertEqual(app.clockTick, tick + 1, "Today is redrawn")
+        XCTAssertEqual(app.today, "2027-01-01")
+        XCTAssertEqual(app.todayNumber, 23)
+        XCTAssertEqual(app.seasonal.count, 3, "still Christmas after New Year")
+    }
+
+    func testTheChristmasWindowFollowsThePlayersOwnCalendarDay() {
+        // 2027-01-06 11:00 UTC: already the 7th on Kiritimati (UTC+14), still the 6th in Honolulu (UTC-10)
+        DayClock.nowOverride = ISO8601DateFormatter().date(from: "2027-01-06T11:00:00Z")
+        let app = makeApp()
+        DayClock.calendar.timeZone = TimeZone(identifier: "Pacific/Kiritimati")!
+        XCTAssertEqual(app.today, "2027-01-07")
+        XCTAssertTrue(app.seasonal.isEmpty)
+        DayClock.calendar.timeZone = TimeZone(identifier: "Pacific/Honolulu")!
+        XCTAssertEqual(app.today, "2027-01-06")
+        XCTAssertEqual(app.seasonal.count, 3)
+        DayClock.nowOverride = ISO8601DateFormatter().date(from: "2026-12-01T05:00:00Z")
+        XCTAssertTrue(app.seasonal.isEmpty, "30 November in Honolulu")
+    }
+
+    func testAPopUpLeftOpenGoesAwayWithTheSeason() {
+        DayClock.nowOverride = DayClock.date(for: "2027-01-06")
+        let app = makeApp()
+        app.promo = .christmas
+        app.dropStalePromo()
+        XCTAssertEqual(app.promo, .christmas)
+        DayClock.nowOverride = DayClock.date(for: "2027-01-07")
+        app.dropStalePromo()
+        XCTAssertNil(app.promo)
+    }
+
+    func testCallsAtTheSameTimeShareOneGuest() async throws {
+        let c = URLSessionConfiguration.ephemeral
+        c.protocolClasses = [FakeAuth.self]
+        let client = SupabaseClient(config: SupabaseConfig(url: URL(string: "https://example.invalid")!, anonKey: "k"), http: c)
+        client.forgetSession()
+        defer { client.forgetSession() }
+        FakeAuth.signups = 0
+        async let a = client.ensureSession()
+        async let b = client.ensureSession()
+        let (x, y) = try await (a, b)
+        XCTAssertEqual(x.userID, y.userID)
+        XCTAssertEqual(client.userID, x.userID)
+        XCTAssertEqual(FakeAuth.signups, 1)
+    }
+}
+
+/// Answers every sign-up with a new guest, a little later, like the real server.
+private final class FakeAuth: URLProtocol {
+    nonisolated(unsafe) static var signups = 0
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        Self.signups += 1
+        let body = Data(#"{"access_token":"a","refresh_token":"r","expires_in":3600,"user":{"id":"guest-\#(Self.signups)","is_anonymous":true}}"#.utf8)
+        Thread.sleep(forTimeInterval: 0.2)
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: body)
+        client?.urlProtocolDidFinishLoading(self)
     }
 }

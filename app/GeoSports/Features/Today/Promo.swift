@@ -58,6 +58,11 @@ extension AppState {
     /// In season, and at least one Christmas stamp is still missing.
     var christmasOpen: Bool { seasonal.contains { store.db.stamps[$0.id] == nil } }
 
+    /// A Christmas pop-up left open when the season ended (or the last stamp was collected) has nothing to show.
+    func dropStalePromo() {
+        if promo == .christmas && !christmasOpen { promo = nil }
+    }
+
     /// Called whenever the app comes to the front. Players still in onboarding see nothing.
     func checkPromo() async {
         if LaunchConfig.isUITest {
@@ -68,6 +73,7 @@ extension AppState {
             }
             return
         }
+        dropStalePromo()
         guard !LaunchConfig.isUnitTest, promo == nil, !promoChecking, UserDefaults.standard.bool(forKey: "onboarded") else { return }
         promoChecking = true
         defer { promoChecking = false }
