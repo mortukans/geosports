@@ -349,5 +349,6 @@ final class ScreensUITests: XCTestCase {
         let wall = launch(["-open", "paywall"])
         settle(2.5)
         Shot.save(wall, "12_season_ticket_no_ads")
+        XCTAssertTrue(wall.buttons["Restore"].isHittable && wall.buttons["Privacy"].isHittable, "Restore and the legal links are on screen, on every iPhone")
     }
 }
