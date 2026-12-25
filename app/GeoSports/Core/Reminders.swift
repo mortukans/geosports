@@ -35,7 +35,8 @@ enum Reminders {
             }
             let p = day.split(separator: "-").compactMap { Int($0) }
             guard p.count == 3 else { continue }
-            let fire = DateComponents(year: p[0], month: p[1], day: p[2], hour: hour, minute: minute)
+            // the year is Gregorian; without a calendar the phone reads it in its own (2026 is long past in Thailand's)
+            let fire = DateComponents(calendar: Calendar(identifier: .gregorian), year: p[0], month: p[1], day: p[2], hour: hour, minute: minute)
             out.append(Planned(id: prefix + day, fire: fire, body: body(run: run, day: day, christmasOpen: christmasOpen)))
         }
         return out

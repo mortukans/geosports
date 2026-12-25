@@ -12,7 +12,7 @@ enum DayClock {
 
     static var calendar: Calendar = {
         var c = Calendar(identifier: .gregorian)
-        c.timeZone = .current
+        c.timeZone = .autoupdatingCurrent // follows the phone when the player travels with the app open
         c.firstWeekday = 2 // Monday
         return c
     }()
