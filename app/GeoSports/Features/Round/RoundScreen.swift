@@ -119,7 +119,11 @@ struct RoundScreen: View {
         case .fit(let a, let b):
             revealShown = false
             // between the clue card (with room for the flag's pole above) and the result sheet
-            let top: CGFloat = 54 + 200 + 52, bottom = max(top + 140, size.height - 412)
+            var top: CGFloat = 54 + 200 + 52, bottom = size.height - 412
+            if bottom < top + 140 {          // small iPhones: use the real gap, or flag and answer end up under the sheet
+                top = (cardBottom > 0 ? cardBottom : 224) + 50
+                bottom = max(top + 40, size.height - bottomInset - 300)
+            }
             let rect = CGRect(x: 50, y: top, width: size.width - 100, height: bottom - top)
             var target = MapCamera.fit(a.coordinate, b.coordinate, in: rect, viewSize: size, wraps: true)
             target.scale = max(target.scale, model.map.minScale)
@@ -450,11 +454,13 @@ struct StoryView: View {
 
     private var header: some View {
         ZStack(alignment: .bottomTrailing) {
-            TurfStripes()
-            if !result.year.isEmpty {
-                Text(verbatim: result.year).font(GS.Font.display(150)).foregroundStyle(GS.Palette.floodlight.opacity(0.28))
-                    .lineLimit(1).fixedSize().offset(x: 14, y: 46)
-                    .accessibilityHidden(true)
+            // the year is an overlay: as a sibling it was taller than the header and pushed the text to its edges
+            TurfStripes().overlay(alignment: .bottomTrailing) {
+                if !result.year.isEmpty {
+                    Text(verbatim: result.year).font(GS.Font.display(150)).foregroundStyle(GS.Palette.floodlight.opacity(0.28))
+                        .lineLimit(1).fixedSize().offset(x: 14, y: 60)
+                        .accessibilityHidden(true)
+                }
             }
             VStack(alignment: .leading, spacing: 8) {
                 GSLabel(L("story.label", result.sport), color: GS.Palette.floodlight)
