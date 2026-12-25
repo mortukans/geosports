@@ -46,17 +46,31 @@ final class Shop {
         loaded = true
     }
 
-    func refresh() async {
-        var active = false
-        var until: Date?
+    struct Entitlement { var active = false; var until: Date? }
+
+    /// What the App Store says right now (tests put their own answer here).
+    @ObservationIgnored var readEntitlement: @MainActor () async -> Entitlement = {
+        var e = Entitlement()
         for await entitlement in Transaction.currentEntitlements {
-            if case .verified(let t) = entitlement, Self.ids.contains(t.productID), t.revocationDate == nil {
-                active = true
-                until = t.expirationDate
+            if case .verified(let t) = entitlement, Shop.ids.contains(t.productID), t.revocationDate == nil {
+                e = Entitlement(active: true, until: t.expirationDate)
             }
         }
-        isPro = active
-        expires = until
+        return e
+    }
+
+    @ObservationIgnored private var asked = 0
+    @ObservationIgnored private var applied = 0
+
+    /// Runs from several places at once (return to the app, restore, purchase): an older check never overrules a newer one.
+    func refresh() async {
+        asked += 1
+        let mine = asked
+        let e = await readEntitlement()
+        guard mine > applied else { return }
+        applied = mine
+        isPro = e.active
+        expires = e.until
         entitlementsChecked = true
     }
 

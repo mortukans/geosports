@@ -132,6 +132,9 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: GeoSportsTests
+        excludes: ["*.storekit"]
+      - path: GeoSportsTests/SeasonTicket.storekit
+        buildPhase: resources
     dependencies:
       - target: GeoSports
     settings:
