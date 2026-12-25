@@ -75,10 +75,11 @@ struct TodayView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         GSLabel(text: "today.five", color: GS.Palette.floodlight)
                         Text(verbatim: L("today.matchday", app.todayNumber)).font(GS.Font.display(40)).textCase(.uppercase)
-                            .foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                            .foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)      // two lines pushed KICK OFF under the tab bar on small iPhones
                             .accessibilityIdentifier("today.number")
                     }
-                    Spacer()
+                    .layoutPriority(1)
+                    Spacer(minLength: 8)
                     Text("today.five.sub").font(.system(size: 13.5)).foregroundStyle(.white.opacity(0.9))
                         .multilineTextAlignment(.trailing).frame(maxWidth: 110, alignment: .trailing)
                 }

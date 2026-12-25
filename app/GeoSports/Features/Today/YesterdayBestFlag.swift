@@ -153,7 +153,7 @@ struct FloatingGlobe: View {
 
 /// The lime flag planted on the small globe, drawn (pole, pennant, foot) so it sits exactly on its spot.
 /// `drop` 0 → 1 drops it from 40 pt above with a little squash as it lands.
-private struct PlantedFlagMark: View, Animatable {
+struct PlantedFlagMark: View, Animatable {
     let foot: CGPoint
     var drop: CGFloat
     var animatableData: CGFloat { get { drop } set { drop = newValue } }

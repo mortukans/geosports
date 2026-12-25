@@ -364,7 +364,10 @@ struct FlagStage: View {
                     .scaleEffect(tapScale(p))
                     .opacity(tapOpacity(p))
                     .position(flag)
-                FlagPin(plantID: Int(t.date.timeIntervalSinceReferenceDate / 6), flutter: false).offset(x: flag.x - 2, y: flag.y - 46)
+                // drawn from `p`: a FlagPin replaying its own keyframes in here jumped to the map's corner
+                PlantedFlagMark(foot: flag, drop: CGFloat(ramp(p, 0.13, 0.19)))
+                    .frame(width: 390, height: 520)
+                    .scaleEffect(1.25, anchor: UnitPoint(x: flag.x / 390, y: flag.y / 520))
                     .opacity(p > 0.13 && p < 0.95 ? 1 : 0)
                 Text(verbatim: "328 KM").font(GS.Font.data.weight(.bold)).foregroundStyle(.white)
                     .padding(.horizontal, 9).padding(.vertical, 4).background(GS.Palette.ink, in: RoundedRectangle(cornerRadius: 8))
@@ -458,7 +461,7 @@ struct SportsPicker: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(verbatim: L("onb.sports.kicker", picked.count)).font(GS.Font.label).tracking(1.3).textCase(.uppercase).foregroundStyle(GS.Palette.turf)
                 .contentTransition(.numericText())
-            Text("onb.sports.title").font(GS.Font.display(46)).textCase(.uppercase)
+            Text("onb.sports.title").font(GS.Font.display(46)).textCase(.uppercase).lineLimit(1).minimumScaleFactor(0.7)
             Text("onb.sports.body").font(.system(size: 15.5)).foregroundStyle(GS.Palette.mute)
             FlowLayout(spacing: 8) {
                 ForEach(Array(Self.all.enumerated()), id: \.offset) { i, s in
