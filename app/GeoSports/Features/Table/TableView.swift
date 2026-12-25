@@ -10,6 +10,8 @@ struct TableView: View {
     @State private var period = 0         // 0 today, 1 week, 2 season
     @State private var showScoring = false
     @State private var rows: [LeaderRow]?
+    /// The table (scope and period) that `rows` belongs to.
+    @State private var rowsKey = ""
     @State private var loadFailed = false
     @State private var addingFriend = false
     @State private var codeInput = ""
@@ -127,11 +129,15 @@ struct TableView: View {
         }
         guard let online = app.online, scope == 0 || app.isPro else { rows = nil; return }
         loadFailed = false
+        let key = "\(scope)-\(period)"
         do {
             let r = try await online.leaderboard(scope: scope == 0 ? "friends" : "world", period: periodKey)
             withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { rows = r }
+            rowsKey = key
         } catch {
-            if !Task.isCancelled { loadFailed = true }
+            guard !Task.isCancelled else { return }
+            if rowsKey != key { rows = nil }          // never show another table's points under this heading
+            loadFailed = true
         }
     }
 
